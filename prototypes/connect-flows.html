@@ -1,0 +1,624 @@
+<title>consigaa Connect Flows</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: option switcher on top, then a two-column bench: the student's AI app on the left, what the server holds on the right */
+:root {
+  --bg: #f2f5f2; --surface: #ffffff; --ink: #16201b; --muted: #5a6962; --line: #d7e0da;
+  --accent: #1d6b55; --accent-soft: #dcefe7; --accent-ink: #ffffff;
+  --app-bg: #fafaf9; --app-line: #e4e4e0; --app-bubble: #eeeeea;
+  --ok: #1c7a3d; --warn: #9a5a00; --warn-soft: #fbefd9; --bad: #b42318; --bad-soft: #fbe4e1;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111714; --surface: #18201c; --ink: #e6eee9; --muted: #9aaba2; --line: #2b3832;
+  --accent: #5cc0a0; --accent-soft: #1d3a30; --accent-ink: #0d1512;
+  --app-bg: #1b1d1c; --app-line: #2e3230; --app-bubble: #262a28;
+  --ok: #6fcf8f; --warn: #e6ad55; --warn-soft: #3a2c14; --bad: #f08a7e; --bad-soft: #3d1d1a;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111714; --surface: #18201c; --ink: #e6eee9; --muted: #9aaba2; --line: #2b3832;
+  --accent: #5cc0a0; --accent-soft: #1d3a30; --accent-ink: #0d1512;
+  --app-bg: #1b1d1c; --app-line: #2e3230; --app-bubble: #262a28;
+  --ok: #6fcf8f; --warn: #e6ad55; --warn-soft: #3a2c14; --bad: #f08a7e; --bad-soft: #3d1d1a;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1 { font-family: var(--display); font-size: clamp(26px, 4vw, 36px); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 68ch; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* option switcher */
+.opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.opt { text-align: left; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; }
+.opt b { font-family: var(--display); font-weight: 600; font-size: 16px; }
+.opt span { color: var(--muted); font-size: 13px; }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt .tag { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+
+/* the student's AI app (generic, unbranded) */
+.app { background: var(--app-bg); border: 1px solid var(--app-line); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; height: 600px; position: relative; }
+.appbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--app-line); }
+.appbar .name { font-weight: 600; margin-right: auto; }
+.appbar .name small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.navbtn { background: none; border: 1px solid transparent; border-radius: 8px; padding: 5px 10px; color: var(--muted); }
+.navbtn[aria-current="true"] { border-color: var(--app-line); color: var(--ink); background: var(--surface); }
+.screen { overflow: auto; min-height: 0; }
+
+.chat { display: grid; grid-template-rows: 1fr auto; height: 100%; min-height: 0; }
+.msgs { overflow: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.empty { margin: auto; text-align: center; color: var(--muted); max-width: 36ch; }
+.msg { max-width: 88%; padding: 10px 13px; border-radius: 12px; }
+.msg.user { align-self: flex-end; background: var(--app-bubble); }
+.msg.ai { align-self: flex-start; background: transparent; padding-left: 0; }
+.tool { display: inline-flex; gap: 6px; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--app-line); border-radius: 6px; padding: 2px 8px; margin-bottom: 6px; }
+.tool i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.card { border: 1px solid var(--app-line); background: var(--surface); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; }
+.card.warn { border-color: var(--warn); background: var(--warn-soft); }
+.card.bad { border-color: var(--bad); background: var(--bad-soft); }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.dots i:nth-child(2) { animation-delay: .15s } .dots i:nth-child(3) { animation-delay: .3s }
+@keyframes blink { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--app-line); }
+.chip { background: var(--surface); border: 1px solid var(--app-line); color: var(--ink); border-radius: 999px; padding: 7px 12px; font-size: 13.5px; }
+.chip:hover { border-color: var(--accent); }
+.chip:disabled { opacity: .5; cursor: default; }
+.sample { font-size: 11px; color: var(--muted); }
+
+.conns { padding: 20px; display: grid; gap: 14px; }
+.conns h2 { font-family: var(--display); font-size: 20px; margin: 0; }
+.conn { display: flex; gap: 14px; align-items: center; border: 1px solid var(--app-line); background: var(--surface); border-radius: 12px; padding: 14px; flex-wrap: wrap; }
+.conn .logo { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 20px; }
+.conn .info { flex: 1; min-width: 160px; }
+.conn .info b { display: block; }
+.conn .info span { color: var(--muted); font-size: 13.5px; }
+.status { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.status.on { color: var(--ok); background: var(--accent-soft); }
+.status.off { color: var(--muted); background: var(--app-bubble); }
+
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 14px; font-weight: 500; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost { background: transparent; }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.btn:disabled { opacity: .6; cursor: default; }
+
+/* consigaa sign-in window, opened by the AI app */
+.popup-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--ink) 35%, transparent); display: grid; place-items: center; padding: 16px; }
+.popup { width: min(400px, 100%); max-height: 100%; overflow: auto; background: var(--surface); border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 18px 50px -20px rgba(0,0,0,.45); }
+.urlbar { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.urlbar .lock { width: 10px; height: 12px; border: 1.5px solid var(--muted); border-radius: 2px; position: relative; }
+.signin { padding: 20px 22px 22px; display: grid; gap: 14px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.brand em { font-style: normal; color: var(--accent); }
+.signin p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.field { display: grid; gap: 4px; }
+.field label { font-size: 13px; font-weight: 600; }
+.field input { font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--muted); }
+.keep { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.keep input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); }
+.keep label { font-weight: 600; font-size: 14px; }
+.keep small { grid-column: 2; color: var(--muted); font-size: 12.5px; }
+.stores { font-size: 13px; background: var(--accent-soft); border-radius: 8px; padding: 9px 11px; color: var(--ink); }
+.proto { font-size: 11.5px; color: var(--warn); }
+.fine { font-size: 11.5px; color: var(--muted); }
+.row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* behind the scenes */
+.side { display: grid; gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.panel h3 { margin: 0; font-family: var(--display); font-size: 17px; font-weight: 600; }
+.eyebrow { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 14px; }
+dt { color: var(--muted); }
+dd { margin: 0; font-weight: 500; display: flex; align-items: center; gap: 7px; }
+dd .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.off { background: var(--line); } .dot.bad { background: var(--bad); }
+.count { font-variant-numeric: tabular-nums; font-family: var(--display); font-size: 22px; }
+.controls { display: grid; gap: 8px; }
+.controls .btn { text-align: left; display: grid; gap: 1px; }
+.controls .btn small { color: var(--muted); font-weight: 400; font-size: 12px; }
+.log { font-family: var(--mono); font-size: 12px; line-height: 1.55; max-height: 220px; overflow: auto; display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.log li { border-left: 2px solid var(--line); padding-left: 9px; color: var(--muted); }
+.log li.hi { border-color: var(--accent); color: var(--ink); }
+.log li.warn { border-color: var(--warn); color: var(--ink); }
+.try { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* option C additions */
+.views { display: flex; flex-wrap: wrap; gap: 8px; }
+.view { border: 1.5px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
+.view[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.stack { display: grid; gap: 10px; min-width: 0; }
+.devices { display: inline-flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px; justify-self: start; }
+.device { border: none; background: none; color: var(--muted); border-radius: 7px; padding: 6px 14px; font-weight: 500; }
+.device[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.site { padding: 0; display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+.site-body { padding: 32px 26px; display: grid; gap: 14px; align-content: start; }
+.site-body h2 { font-family: var(--display); font-size: 26px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.site-body p { margin: 0; color: var(--muted); max-width: 46ch; }
+.dlbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--app-line); background: var(--surface); font-size: 13.5px; }
+.dlbar .file { font-family: var(--mono); font-size: 12.5px; margin-right: auto; }
+.off-screen { height: 100%; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); background: color-mix(in srgb, var(--ink) 8%, var(--app-bg)); }
+.off-screen div { display: grid; gap: 12px; justify-items: center; }
+.ext { padding: 20px; display: grid; gap: 14px; }
+.ext h2 { font-family: var(--display); font-size: 20px; margin: 0; }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-size: 14px; color: var(--muted); }
+.steps li::before { content: counter(s); width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.steps li.done { color: var(--ink); }
+.steps li.done::before { content: "✓"; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps .req { grid-column: 1 / -1; font-size: 12.5px; }
+.steps .req::before { display: none; }
+
+@media (max-width: 900px) { .bench { grid-template-columns: 1fr; } .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .opts { grid-template-columns: 1fr; } .app { height: 560px; } }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: .7; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>How a student connects consigaa</h1>
+    <p class="lede">Use the app on the left like a student would. The buttons on the right let time pass, and the right side shows what is stored and where at each moment. All data is fake.</p>
+  </header>
+
+  <div class="views" role="group" aria-label="Prototype">
+    <button class="view" data-view="c" aria-pressed="true">Option C: runs on your computer</button>
+    <button class="view" data-view="old" aria-pressed="false">Earlier: password on a consigaa page (rejected)</button>
+  </div>
+
+  <section id="view-c">
+    <div class="bench">
+      <div class="stack">
+        <div class="devices" role="group" aria-label="Device">
+          <button class="device" data-c="device" data-to="computer" id="c-dev-computer">Computador</button>
+          <button class="device" data-c="device" data-to="phone" id="c-dev-phone">Celular</button>
+        </div>
+        <section class="app" aria-label="The student's device">
+          <div class="appbar" id="c-bar"></div>
+          <div class="screen" id="c-screen"></div>
+          <div id="c-popup"></div>
+        </section>
+      </div>
+      <aside class="side">
+        <section class="panel" aria-live="polite">
+          <div class="eyebrow">Behind the scenes</div>
+          <h3>Option C: consigaa runs on the student's computer</h3>
+          <dl id="c-store"></dl>
+        </section>
+        <section class="panel">
+          <div class="eyebrow">Setup the student goes through</div>
+          <ol class="steps" id="c-steps"></ol>
+        </section>
+        <section class="panel">
+          <div class="eyebrow">Make time pass</div>
+          <div class="controls">
+            <button class="btn" data-c="expire">Skip a few hours without using it<small>The SIGAA session expires. Real lifetime not measured yet.</small></button>
+            <button class="btn" data-c="power" id="c-power">Turn the computer off<small>Lid closed, battery dead, or just at home.</small></button>
+            <button class="btn" data-c="uninstall">Student uninstalls consigaa<small>From the desktop app's extension settings.</small></button>
+            <button class="btn ghost" data-c="reset">Start over</button>
+          </div>
+          <p class="try">Suggested run: install it on the computer, ask something, skip a few hours, ask again. Then switch to Celular and ask. Then turn the computer off and try both devices.</p>
+        </section>
+        <section class="panel">
+          <div class="eyebrow">Log</div>
+          <ul class="log" id="c-log"></ul>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section id="view-old" hidden>
+  <div class="opts" role="group" aria-label="Connection options" id="opts"></div>
+
+  <div class="bench">
+    <section class="app" aria-label="The student's AI app">
+      <div class="appbar">
+        <span class="name">Seu app de IA<small>mock</small></span>
+        <button class="navbtn" data-action="nav" data-to="chat" id="nav-chat">Chat</button>
+        <button class="navbtn" data-action="nav" data-to="settings" id="nav-settings">Conectores</button>
+      </div>
+      <div class="screen" id="screen"></div>
+      <div id="popup"></div>
+    </section>
+
+    <aside class="side">
+      <section class="panel" aria-live="polite">
+        <div class="eyebrow">Behind the scenes</div>
+        <h3 id="opt-title"></h3>
+        <dl id="store"></dl>
+      </section>
+      <section class="panel">
+        <div class="eyebrow">Make time pass</div>
+        <div class="controls">
+          <button class="btn" data-action="expire" id="c-expire">Skip a few hours without using it<small>The SIGAA session expires. Real lifetime not measured yet.</small></button>
+          <button class="btn" data-action="restart" id="c-restart">consigaa server restarts<small>A deploy or a crash.</small></button>
+          <button class="btn" data-action="disconnect" id="c-disconnect">Student disconnects consigaa<small>From the AI app's connector settings.</small></button>
+          <button class="btn ghost" data-action="reset" id="c-reset">Start over</button>
+        </div>
+        <p class="try">Suggested run: connect, ask something, skip a few hours, ask again, restart the server, ask again. Then switch option and compare how many times you typed the password.</p>
+      </section>
+      <section class="panel">
+        <div class="eyebrow">Server log</div>
+        <ul class="log" id="log"></ul>
+      </section>
+    </aside>
+  </div>
+  </section>
+</div>
+
+<script>
+const OPTS = {
+  a: { tag: "Option a", title: "Store the password, locked", short: "Password stored encrypted. Reconnects on its own.",
+       stores: "Guardamos sua senha cifrada. Ela só abre quando você faz uma pergunta, e a gente usa pra reconectar sozinho quando o SIGAA encerrar a sessão." },
+  b: { tag: "Option b", title: "Use the password once, discard it", short: "Only the SIGAA session is kept. Log in again when it expires.",
+       stores: "Usamos sua senha só pra entrar agora e descartamos. Quando o SIGAA encerrar a sessão, você vai precisar entrar de novo." },
+  c: { tag: "Option c", title: "Password in memory only", short: "Reconnects on its own until the server restarts.",
+       stores: "Sua senha fica só na memória do servidor, nunca em disco. Se o servidor reiniciar, você vai precisar entrar de novo." },
+  d: { tag: "Option d", title: "“Keep me connected” checkbox", short: "The student picks (a) or (b) when signing in.",
+       stores: null }
+};
+
+const QUESTIONS = [
+  { id: "faltas", q: "Quantas faltas eu tenho em Cálculo II?", tool: "frequencia(turma=\"Cálculo II\")",
+    a: "Você tem <b>8 faltas</b> em Cálculo II (60h). O limite é 25% das aulas, cerca de 18, então ainda dá pra faltar umas 10." },
+  { id: "noticia", q: "O professor postou alguma notícia hoje?", tool: "noticias(desde=\"hoje\")",
+    a: "Sim, 1 notícia hoje em <b>Estruturas de Dados</b>, às 09:12: “A aula de quinta será no laboratório 3.”" },
+  { id: "avaliacao", q: "Onde é a próxima avaliação?", tool: "avaliacoes(proximas=1)",
+    a: "A próxima é a <b>2ª avaliação de Física I</b>, terça (09/12) às 10:30, na sala B-207." },
+  { id: "nota", q: "Quanto preciso na 3ª unidade pra passar direto?", tool: "notas(turma=\"Cálculo II\")",
+    a: "Suas notas em Cálculo II são 5,5 e 6,0. Pra fechar média 6,0 você precisa de <b>6,5</b> na 3ª unidade, e nenhuma unidade pode ficar abaixo de 4,0." }
+];
+
+const fresh = () => ({ screen: "settings", popup: false, signing: false, connected: false, mode: null,
+  pwd: "none", session: "none", msgs: [], log: [], logins: 0, pending: null, busy: false });
+let opt = "d";
+let S = fresh();
+const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 900;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function log(text, kind) { S.log.unshift({ text, kind }); }
+
+function renderOpts() {
+  $("opts").innerHTML = Object.entries(OPTS).map(([k, o]) =>
+    `<button class="opt" data-action="opt" data-opt="${k}" aria-pressed="${k === opt}"><span class="tag">${o.tag}</span><b>${o.title}</b><span>${o.short}</span></button>`).join("");
+}
+
+function renderScreen() {
+  $("nav-chat").setAttribute("aria-current", S.screen === "chat");
+  $("nav-settings").setAttribute("aria-current", S.screen === "settings");
+  if (S.screen === "settings") {
+    $("screen").innerHTML = `<div class="conns"><h2>Conectores</h2>
+      <div class="conn"><div class="logo">c</div>
+        <div class="info"><b>consigaa</b><span>Suas notas, faltas e notícias do SIGAA</span></div>
+        ${S.connected
+          ? `<span class="status on">Conectado</span><button class="btn small" data-action="disconnect">Desconectar</button>`
+          : `<span class="status off">Não conectado</span><button class="btn primary small" data-action="open-login">Conectar</button>`}
+      </div>
+      ${S.connected ? `<button class="btn" data-action="nav" data-to="chat">Ir pro chat</button>` : `<p class="sample">Mock of a generic AI chat app. Adding the connector URL happened before this screen.</p>`}
+    </div>`;
+  } else {
+    const msgs = S.msgs.length ? S.msgs.map(renderMsg).join("") :
+      `<div class="empty">${S.connected ? "consigaa está conectado. Escolha uma pergunta abaixo." : "Escolha uma pergunta abaixo, ou conecte o consigaa em Conectores."}</div>`;
+    $("screen").innerHTML = `<div class="chat"><div class="msgs" id="msgs">${msgs}</div>
+      <div class="chips">${QUESTIONS.map(q => `<button class="chip" data-action="ask" data-q="${q.id}" ${S.busy ? "disabled" : ""}>${esc(q.q)}</button>`).join("")}</div></div>`;
+    const m = $("msgs"); m.scrollTop = m.scrollHeight;
+  }
+}
+
+function renderMsg(m) {
+  if (m.role === "user") return `<div class="msg user">${esc(m.text)}</div>`;
+  if (m.kind === "thinking") return `<div class="msg ai"><div class="tool"><i></i>consigaa · ${esc(m.tool)}</div><div class="dots" aria-label="Consultando"><i></i><i></i><i></i></div></div>`;
+  if (m.kind === "answer") return `<div class="msg ai"><div class="tool"><i></i>consigaa · ${esc(m.tool)}</div><div>${m.html}</div><div class="sample">Dados de exemplo${m.relogin ? " · reconectou sozinho antes de responder" : ""}</div></div>`;
+  if (m.kind === "notconnected") return `<div class="msg ai"><div class="card"><div>Pra responder isso eu preciso do consigaa, que ainda não está conectado.</div><div><button class="btn primary small" data-action="open-login">Conectar consigaa</button></div></div></div>`;
+  if (m.kind === "reconnect") return `<div class="msg ai"><div class="card warn"><div><b>Sua conexão com o SIGAA expirou.</b> Entre de novo pra eu continuar.</div><div><button class="btn primary small" data-action="open-login" ${m.done ? "disabled" : ""}>${m.done ? "Reconectado" : "Entrar de novo"}</button></div></div></div>`;
+  return "";
+}
+
+function renderPopup() {
+  if (!S.popup) { $("popup").innerHTML = ""; return; }
+  const o = OPTS[opt];
+  const storeBox = opt === "d"
+    ? `<div class="keep"><input type="checkbox" id="keep"><label for="keep">Manter conectado</label><small>Guardamos sua senha cifrada pra reconectar sozinho quando o SIGAA encerrar a sessão. Sem marcar, usamos a senha só agora e você entra de novo quando a sessão expirar.</small></div>`
+    : `<div class="stores">${o.stores}</div>`;
+  $("popup").innerHTML = `<div class="popup-scrim"><div class="popup" role="dialog" aria-modal="true" aria-labelledby="si-title">
+    <div class="urlbar"><span class="lock" aria-hidden="true"></span>consigaa.exemplo/conectar</div>
+    <form class="signin" id="signin">
+      <div class="brand" id="si-title">consi<em>gaa</em></div>
+      <p>Entre com seu usuário e senha do SIGAA pra seu app de IA ler suas turmas, notas, faltas e notícias. Só leitura: nada é alterado no SIGAA.</p>
+      <div class="field"><label for="u">Usuário do SIGAA</label><input id="u" value="aluno.exemplo" readonly></div>
+      <div class="field"><label for="p">Senha</label><input id="p" type="password" value="exemplo-123" readonly></div>
+      ${storeBox}
+      <div class="proto">Protótipo: os campos vêm preenchidos com dados de exemplo e nada é enviado.</div>
+      <div class="row"><button type="button" class="btn ghost" data-action="close-login">Cancelar</button>
+        <button type="submit" class="btn primary" id="si-submit" ${S.signing ? "disabled" : ""}>${S.signing ? "Entrando no SIGAA…" : "Entrar"}</button></div>
+      <div class="fine">Projeto independente, sem vínculo com a UFRN.</div>
+    </form></div></div>`;
+  $("signin").addEventListener("submit", e => { e.preventDefault(); signIn(); });
+}
+
+function renderSide() {
+  const o = OPTS[opt];
+  let title = `${o.tag}: ${o.title}`;
+  if (opt === "d" && S.mode) title += S.mode === "a" ? " (kept connected)" : " (not kept)";
+  $("opt-title").textContent = title;
+  const pwd = { none: ["off", "Not stored"], encrypted: ["ok", "Stored, encrypted. Opens only with the student's token"], memory: ["warn", "In server memory only"] }[S.pwd];
+  const ses = { none: ["off", "None"], active: ["ok", "Active"], expired: ["bad", "Expired"] }[S.session];
+  $("store").innerHTML = `
+    <dt>AI app connection</dt><dd><span class="dot ${S.connected ? "ok" : "off"}"></span>${S.connected ? "Connected" : "Not connected"}</dd>
+    <dt>SIGAA password</dt><dd><span class="dot ${pwd[0]}"></span>${pwd[1]}</dd>
+    <dt>SIGAA session</dt><dd><span class="dot ${ses[0]}"></span>${ses[1]}</dd>
+    <dt>Times the student typed the password</dt><dd><span class="count">${S.logins}</span></dd>`;
+  $("log").innerHTML = S.log.length ? S.log.map(l => `<li class="${l.kind || ""}">${esc(l.text)}</li>`).join("") : `<li>Nothing yet.</li>`;
+}
+
+function render() { renderOpts(); renderScreen(); renderPopup(); renderSide(); }
+
+function signIn() {
+  if (S.signing) return;
+  const keep = opt === "d" ? $("keep").checked : null;
+  S.signing = true; renderPopup();
+  setTimeout(() => {
+    S.signing = false; S.popup = false; S.logins++;
+    S.connected = true;
+    S.mode = opt === "d" ? (keep ? "a" : "b") : opt;
+    S.pwd = { a: "encrypted", b: "none", c: "memory" }[S.mode];
+    S.session = "active";
+    log("Student typed the SIGAA password on the consigaa page.", "hi");
+    log("consigaa → SIGAA: login OK, session created.");
+    log({ a: "Password encrypted with a key from the student's token, then saved.", b: "Password discarded. Only the SIGAA session is saved.", c: "Password kept in server memory, never written to disk." }[S.mode]);
+    log("AI app received a consigaa token.");
+    S.msgs.forEach(m => { if (m.kind === "reconnect") m.done = true; });
+    S.screen = "chat";
+    const q = S.pending; S.pending = null;
+    render();
+    if (q) answer(q, false);
+  }, delay);
+}
+
+function ask(id) {
+  if (S.busy) return;
+  const q = QUESTIONS.find(x => x.id === id);
+  S.msgs.push({ role: "user", text: q.q });
+  if (!S.connected) { S.pending = id; S.msgs.push({ role: "ai", kind: "notconnected" }); render(); return; }
+  if (S.session !== "active") {
+    if (S.pwd !== "none") {
+      log(`SIGAA session ${S.session === "expired" ? "expired" : "missing"}. consigaa logs in again with the ${S.pwd === "encrypted" ? "password unlocked by the student's token" : "password in memory"}.`, "hi");
+      S.session = "active";
+      return answer(id, true);
+    }
+    log("No SIGAA session and no password. Asking the student to log in again.", "warn");
+    S.pending = id; S.msgs.push({ role: "ai", kind: "reconnect" }); render(); return;
+  }
+  answer(id, false);
+}
+
+function answer(id, relogin) {
+  const q = QUESTIONS.find(x => x.id === id);
+  S.busy = true;
+  const m = { role: "ai", kind: "thinking", tool: q.tool };
+  S.msgs.push(m); render();
+  setTimeout(() => {
+    log(`consigaa → SIGAA: read data for ${q.tool}.`);
+    Object.assign(m, { kind: "answer", html: q.a, relogin });
+    S.busy = false; render();
+  }, delay);
+}
+
+const actions = {
+  opt: el => { opt = el.dataset.opt; S = fresh(); render(); },
+  nav: el => { S.screen = el.dataset.to; render(); },
+  "open-login": () => { S.popup = true; render(); $("si-submit").focus(); },
+  "close-login": () => { S.popup = false; S.pending = null; render(); },
+  ask: el => ask(el.dataset.q),
+  expire: () => {
+    if (S.session === "active") { S.session = "expired"; log("Hours pass. SIGAA ends the session.", "warn"); }
+    else log("Hours pass. No active SIGAA session to expire.");
+    render();
+  },
+  restart: () => {
+    log("consigaa server restarts.", "warn");
+    if (S.mode === "c") { S.pwd = "none"; S.session = "none"; log("Password and session were only in memory. Both are gone.", "warn"); }
+    else if (S.connected) log("Saved data survives the restart.");
+    render();
+  },
+  disconnect: () => {
+    if (!S.connected) { log("Nothing to disconnect."); render(); return; }
+    Object.assign(S, { connected: false, mode: null, pwd: "none", session: "none", screen: "settings", pending: null });
+    log("Student disconnected. consigaa deleted the password, session and token.", "hi");
+    render();
+  },
+  reset: () => { S = fresh(); render(); }
+};
+
+/* ---------- Option C: local extension in the desktop AI app ---------- */
+const cFresh = () => ({ device: "computer", stage: "site", tab: "chat", computerOn: true, session: "none",
+  logins: 0, desk: [], phone: [], log: [], busy: false });
+let C = cFresh();
+const STAGES = ["site", "downloaded", "install", "config", "ready"];
+const past = s => STAGES.indexOf(C.stage) > STAGES.indexOf(s);
+function clog(text, kind) { C.log.unshift({ text, kind }); }
+
+function cRender() {
+  $("c-dev-computer").setAttribute("aria-pressed", C.device === "computer");
+  $("c-dev-phone").setAttribute("aria-pressed", C.device === "phone");
+  $("c-power").firstChild.textContent = C.computerOn ? "Turn the computer off" : "Turn the computer on";
+  $("c-popup").innerHTML = "";
+  const bar = $("c-bar"), scr = $("c-screen");
+
+  if (C.device === "phone") {
+    bar.innerHTML = `<span class="name">Seu app de IA<small>celular · mock</small></span>`;
+    scr.innerHTML = chatHTML(C.phone, "Este é o app no celular, na mesma conta.");
+    return cAfter();
+  }
+  if (!C.computerOn) {
+    bar.innerHTML = `<span class="name">Computador<small>desligado</small></span>`;
+    scr.innerHTML = `<div class="off-screen"><div><span>O computador está desligado.</span><button class="btn" data-c="power">Ligar</button></div></div>`;
+    return cAfter();
+  }
+  if (C.stage === "site" || C.stage === "downloaded") {
+    bar.innerHTML = `<span class="name">Navegador<small>consigaa.exemplo</small></span>`;
+    scr.innerHTML = `<div class="site"><div></div><div class="site-body">
+        <div class="brand">consi<em>gaa</em></div>
+        <h2>Pergunte ao seu app de IA sobre suas notas, faltas e avaliações</h2>
+        <p>Funciona no app de desktop. Roda no seu computador: sua senha do SIGAA não vai pra nenhum servidor.</p>
+        <div><button class="btn primary" data-c="download">Baixar pro app de desktop</button></div>
+        <p class="fine">Projeto independente, sem vínculo com a UFRN.</p>
+      </div>
+      ${C.stage === "downloaded" ? `<div class="dlbar"><span class="file">consigaa.mcpb · 4 MB</span><button class="btn primary small" data-c="open-file">Abrir</button></div>` : `<div></div>`}</div>`;
+    return cAfter();
+  }
+  bar.innerHTML = `<span class="name">Seu app de IA<small>computador · mock</small></span>
+    <button class="navbtn" data-c="tab" data-to="chat" aria-current="${C.tab === "chat"}">Chat</button>
+    <button class="navbtn" data-c="tab" data-to="ext" aria-current="${C.tab === "ext"}">Extensões</button>`;
+  if (C.tab === "ext" || C.stage !== "ready") {
+    scr.innerHTML = `<div class="ext"><h2>Extensões</h2>
+      <div class="conn"><div class="logo">c</div>
+        <div class="info"><b>consigaa</b><span>Roda neste computador</span></div>
+        ${C.stage === "ready" ? `<span class="status on">Ativada</span><button class="btn small" data-c="uninstall">Desinstalar</button>` : `<span class="status off">Instalando</span>`}
+      </div></div>`;
+  } else {
+    scr.innerHTML = chatHTML(C.desk, "consigaa está ativado neste computador. Escolha uma pergunta abaixo.");
+  }
+  if (C.stage === "install") {
+    $("c-popup").innerHTML = `<div class="popup-scrim"><div class="popup" role="dialog" aria-modal="true" aria-labelledby="c-inst"><div class="signin">
+      <div class="brand" id="c-inst">Instalar consigaa?</div>
+      <p>Esta extensão vai rodar no seu computador, dentro do app de IA. Desenvolvedor: consigaa (projeto independente).</p>
+      <div class="card warn"><div>Instale só extensões de fontes em que você confia. Elas rodam com acesso ao seu computador.</div></div>
+      <div class="row"><button type="button" class="btn ghost" data-c="cancel-install">Cancelar</button><button type="button" class="btn primary" data-c="install" id="c-install-btn">Instalar</button></div>
+    </div></div></div>`;
+  }
+  if (C.stage === "config") {
+    $("c-popup").innerHTML = `<div class="popup-scrim"><div class="popup" role="dialog" aria-modal="true" aria-labelledby="c-cfg"><form class="signin" id="c-cfg-form">
+      <div class="brand" id="c-cfg">Configurar consigaa</div>
+      <p>O app de IA guarda isso no chaveiro do seu computador (Keychain no Mac, Gerenciador de Credenciais no Windows). Só o consigaa rodando aqui consegue ler.</p>
+      <div class="field"><label for="cu">Usuário do SIGAA</label><input id="cu" value="aluno.exemplo" readonly></div>
+      <div class="field"><label for="cp">Senha do SIGAA</label><input id="cp" type="password" value="exemplo-123" readonly></div>
+      <div class="proto">Protótipo: os campos vêm preenchidos com dados de exemplo e nada é enviado.</div>
+      <div class="row"><button type="submit" class="btn primary" id="c-save">Salvar e ativar</button></div>
+    </form></div></div>`;
+    $("c-cfg-form").addEventListener("submit", e => { e.preventDefault(); cAct.save(); });
+  }
+  cAfter();
+}
+
+function chatHTML(msgs, emptyText) {
+  const body = msgs.length ? msgs.map(renderMsg).join("") : `<div class="empty">${emptyText}</div>`;
+  return `<div class="chat"><div class="msgs" id="c-msgs">${body}</div>
+    <div class="chips">${QUESTIONS.map(q => `<button class="chip" data-c="ask" data-q="${q.id}" ${C.busy ? "disabled" : ""}>${esc(q.q)}</button>`).join("")}</div></div>`;
+}
+
+function cAfter() {
+  const m = $("c-msgs"); if (m) m.scrollTop = m.scrollHeight;
+  const installed = C.stage === "ready";
+  const ses = { none: ["off", "None"], active: ["ok", "Active, on the student's computer"], expired: ["bad", "Expired"] }[C.session];
+  $("c-store").innerHTML = `
+    <dt>consigaa runs</dt><dd><span class="dot ${installed ? (C.computerOn ? "ok" : "bad") : "off"}"></span>${installed ? (C.computerOn ? "On the student's computer" : "Stopped (computer off)") : "Not installed"}</dd>
+    <dt>SIGAA password</dt><dd><span class="dot ${installed ? "ok" : "off"}"></span>${installed ? "In the computer's keychain" : "Not stored"}</dd>
+    <dt>SIGAA session</dt><dd><span class="dot ${ses[0]}"></span>${ses[1]}</dd>
+    <dt>consigaa's servers hold</dt><dd><span class="dot ok"></span>Nothing. There is no server.</dd>
+    <dt>Times the student typed the password</dt><dd><span class="count">${C.logins}</span></dd>`;
+  const steps = [["Baixar o arquivo no site do consigaa", past("site")], ["Abrir o arquivo baixado", past("downloaded")],
+    ["Confirmar a instalação no app de IA", past("install")], ["Digitar usuário e senha do SIGAA no app de IA", past("config")]];
+  $("c-steps").innerHTML = steps.map(([t, d]) => `<li class="${d ? "done" : ""}">${t}</li>`).join("") +
+    `<li class="req">Requires the AI app's desktop version (Mac or Windows) installed and signed in.</li>`;
+  $("c-log").innerHTML = C.log.length ? C.log.map(l => `<li class="${l.kind || ""}">${esc(l.text)}</li>`).join("") : `<li>Nothing yet.</li>`;
+}
+
+function cAnswer(list, q, relogin) {
+  C.busy = true;
+  const m = { role: "ai", kind: "thinking", tool: q.tool + " · local" };
+  list.push(m); cRender();
+  setTimeout(() => {
+    clog(`Student's computer → SIGAA: read data for ${q.tool}.`);
+    Object.assign(m, { kind: "answer", html: q.a, relogin });
+    C.busy = false; cRender();
+  }, delay);
+}
+
+const cAct = {
+  device: el => { C.device = el.dataset.to; cRender(); },
+  tab: el => { C.tab = el.dataset.to; cRender(); },
+  download: () => { C.stage = "downloaded"; clog("Downloaded consigaa.mcpb from the consigaa site."); cRender(); },
+  "open-file": () => { C.stage = "install"; clog("The file opens the desktop AI app's install dialog."); cRender(); $("c-install-btn").focus(); },
+  "cancel-install": () => { C.stage = "downloaded"; cRender(); },
+  install: () => { C.stage = "config"; clog("Extension installed on the computer."); cRender(); $("c-save").focus(); },
+  save: () => {
+    C.stage = "ready"; C.tab = "chat"; C.logins++; C.session = "none";
+    clog("Student typed the SIGAA password in the AI app's own settings.", "hi");
+    clog("Password saved in the computer's keychain. Nothing leaves the computer.");
+    cRender();
+  },
+  ask: el => {
+    if (C.busy) return;
+    const q = QUESTIONS.find(x => x.id === el.dataset.q);
+    if (C.device === "phone") {
+      C.phone.push({ role: "user", text: q.q });
+      C.phone.push({ role: "ai", kind: "local-missing" });
+      clog(C.stage === "ready" ? "Phone app has no access to consigaa: it only runs inside the computer's app." : "Phone app has no consigaa.", "warn");
+      return cRender();
+    }
+    C.desk.push({ role: "user", text: q.q });
+    if (C.session !== "active") {
+      clog(`${C.session === "expired" ? "SIGAA session expired." : "No SIGAA session yet."} consigaa logs in from the computer with the password in the keychain.`, "hi");
+      C.session = "active";
+      return cAnswer(C.desk, q, C.logins > 0 && C.desk.length > 1);
+    }
+    cAnswer(C.desk, q, false);
+  },
+  expire: () => {
+    if (C.session === "active") { C.session = "expired"; clog("Hours pass. SIGAA ends the session.", "warn"); }
+    else clog("Hours pass. No active SIGAA session to expire.");
+    cRender();
+  },
+  power: () => {
+    C.computerOn = !C.computerOn;
+    if (!C.computerOn) { if (C.session === "active") C.session = "expired"; clog("Computer turned off. consigaa stops with it.", "warn"); }
+    else clog("Computer turned on.");
+    cRender();
+  },
+  uninstall: () => {
+    if (C.stage !== "ready") { clog("Nothing to uninstall."); return cRender(); }
+    Object.assign(C, { stage: "site", session: "none", tab: "chat", device: "computer" });
+    clog("Extension uninstalled. Its keychain entry is removed.", "hi");
+    cRender();
+  },
+  reset: () => { C = cFresh(); cRender(); }
+};
+
+const baseRenderMsg = renderMsg;
+renderMsg = function (m) {
+  if (m.kind === "local-missing") {
+    const txt = C.stage === "ready"
+      ? "<b>Não consigo acessar seus dados do SIGAA daqui.</b> O consigaa está instalado só no app do seu computador. Pergunte por lá."
+      : "<b>Não tenho acesso aos seus dados do SIGAA.</b>";
+    return `<div class="msg ai"><div class="card warn"><div>${txt}</div></div></div>`;
+  }
+  return baseRenderMsg(m);
+};
+
+document.addEventListener("click", e => {
+  const v = e.target.closest("[data-view]");
+  if (v) {
+    document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b === v));
+    $("view-c").hidden = v.dataset.view !== "c";
+    $("view-old").hidden = v.dataset.view !== "old";
+    return;
+  }
+  const c = e.target.closest("[data-c]");
+  if (c && cAct[c.dataset.c]) return cAct[c.dataset.c](c);
+  const el = e.target.closest("[data-action]");
+  if (el && actions[el.dataset.action]) actions[el.dataset.action](el);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && S.popup) actions["close-login"](); });
+render();
+cRender();
+</script>

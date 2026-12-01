@@ -1,0 +1,65 @@
+# consigaa v1 plan
+
+A UFRN Discente opens Claude Desktop and asks about their own academic life: "quantas faltas eu tenho em Cálculo II?", "quanto preciso na 3ª unidade?", "algum professor postou algo hoje?", "quando é a próxima avaliação?". Vocabulary follows [GLOSSARY.md](../GLOSSARY.md).
+
+## Decided
+
+Product:
+
+- For Discentes only, read only. consigaa never changes anything in SIGAA.
+- Public, open source (MIT) and unofficial, with no UFRN branding.
+- Ships as a `.mcpb` file for Claude Desktop (macOS and Windows) that runs on the student's computer. No consigaa server. See [ADR 0001](adr/0001-runs-on-the-students-computer.md). This is the easiest safe path for v1, not the end state.
+- The SIGAA username and password are entered in Claude Desktop's own install screen and kept in the computer's keychain.
+
+Data:
+
+- SIGAA is the only data source, read by replaying its web requests. No contact with UFRN and no use of `api.ufrn.br`.
+- Data is fetched live when the student asks, with a short in-memory cache while Claude Desktop is open.
+- Current semester only.
+
+Questions v1 answers, each for one Turma or for all of them:
+
+- Turmas of the semester.
+- Frequência: faltas and the limit.
+- Unidade grades and what the student needs to pass.
+- Notícias posted by the Docente.
+- Calendar (general and per Turma): important for v1, but its source in SIGAA is not verified yet. See open facts.
+
+Rules:
+
+- consigaa's own code applies the Instituição's Regulamento (UFRN: Resolução 016/2023-CONSEPE). Built later in v1, not first.
+- Covers only in-person undergraduate disciplines. EaD, estágio, TCC and approved/failed-only components get raw data without a calculation.
+
+Code:
+
+- Python, packaged as an `uv`-type `.mcpb` so Claude Desktop installs Python itself. PyInstaller binaries are the fallback.
+- Official MCP Python SDK (FastMCP). No FastAPI.
+- One rule: the tools Claude calls never touch HTML or HTTP. Separate folders for reading SIGAA, UFRN's Regulamento, the tools, and the startup file.
+- Everything UFRN-specific (SIGAA address, login, page differences, Regulamento) stays isolated, so another Instituição can be added later.
+- At most once a day, consigaa checks GitHub for a newer release, and Claude mentions it in its answer.
+
+Reverse engineering:
+
+- Pedro records HAR files in Chrome DevTools for each student path: login, portal, one Turma, Frequência, grades, Notícias, and anything that looks like a calendar.
+- A local script strips the password and cookies from the HAR and anonymizes names, matrícula and grades.
+- The anonymized HTML pages become test fixtures, so a SIGAA change shows up as a failing test.
+
+## Deferred
+
+- Landing page in pt-BR, static hosting. Designed with Mobbin before it's built. Content:
+  - minimal SaaS-style hero with 1 clear first step;
+  - 4 step sections (install Claude Desktop, download consigaa, open the file and sign in, ask);
+  - a one-line password reassurance in the sign-in step;
+  - Pedro's testimonial;
+  - the unofficial-project notice and a source link.
+- Browser extension, hosted server or UFRN's official login as the next delivery.
+- Other Instituições.
+
+## Open facts to verify before building the parts that depend on them
+
+| Fact | How we find out |
+|---|---|
+| Where SIGAA shows a calendar, in general and per Turma | HAR recording |
+| How long a SIGAA session lasts without activity | Script run with Pedro's login |
+| Whether reinstalling a `.mcpb` keeps the saved username and password | First real install |
+| Whether `uv`-type extensions install lxml (or the chosen HTML parser) cleanly on Mac and Windows | First build |
