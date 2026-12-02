@@ -2,3 +2,5 @@
 __pycache__/
 .pytest_cache/
 *.har
+.claude/worktrees/
+.claude/settings.local.json
