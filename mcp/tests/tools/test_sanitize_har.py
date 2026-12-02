@@ -1,5 +1,6 @@
 import json
 import re
+import sys
 
 import pytest
 from bs4 import BeautifulSoup
@@ -82,7 +83,7 @@ def test_same_real_name_becomes_the_same_fake_name_everywhere(out):
 
 
 def test_first_names_in_free_text_follow_the_same_mapping(out, map_path):
-    tokens = json.loads(map_path.read_text())["name_token"]
+    tokens = json.loads(map_path.read_text(encoding="utf-8"))["name_token"]
     news = soup(out, "01-ava-index.html").find("div", class_="noticia").p.get_text()
     assert tokens["THIAGO"].title() in news
     assert tokens["EDUARDA"].title() in news
@@ -95,12 +96,12 @@ def test_same_real_name_becomes_the_same_fake_name_across_runs(tmp_path, map_pat
 
 
 def test_different_real_names_get_different_fake_names(out):
-    tokens = [t for t in json.loads((out.parent / "private" / "map.json").read_text())["name_token"].values()]
+    tokens = [t for t in json.loads((out.parent / "private" / "map.json").read_text(encoding="utf-8"))["name_token"].values()]
     assert len(tokens) == len(set(tokens))
 
 
 def test_manifest_keeps_requests_without_secrets(out):
-    manifest = json.loads((out / "manifest.json").read_text())
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     logon = dict(manifest[0]["params"])
     assert manifest[0]["method"] == "POST" and manifest[0]["url"].endswith("/sigaa/logon.do")
     assert logon["user.senha"] == "REDACTED"
@@ -118,7 +119,7 @@ def test_extra_names_cover_places_the_script_cannot_detect(tmp_path):
     entry = har["log"]["entries"][2]["response"]["content"]
     entry["text"] = entry["text"].replace("</body>", "<div>LUCIANA PEREIRA GOUVEIA</div></body>")
     sanitize(har, tmp_path / "out", fakes=Pseudonyms(), extra_names=["Luciana Pereira Gouveia"])
-    assert "GOUVEIA" not in (tmp_path / "out" / "01-ava-index.html").read_text()
+    assert "GOUVEIA" not in (tmp_path / "out" / "01-ava-index.html").read_text(encoding="utf-8")
 
 
 def test_cli_writes_pages_and_keeps_the_map_private(tmp_path, map_path, capsys):
@@ -126,4 +127,5 @@ def test_cli_writes_pages_and_keeps_the_map_private(tmp_path, map_path, capsys):
     har_file.write_text(json.dumps(real.fake_har()))
     assert main([str(har_file), "--out", str(tmp_path / "out"), "--map", str(map_path)]) == 0
     assert "2 pages written" in capsys.readouterr().out
-    assert map_path.stat().st_mode & 0o777 == 0o600
+    if sys.platform != "win32":  # Windows has no owner-only file mode
+        assert map_path.stat().st_mode & 0o777 == 0o600
