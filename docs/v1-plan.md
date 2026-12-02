@@ -34,19 +34,20 @@ Code:
 
 - Python, packaged as an `uv`-type `.mcpb` so Claude Desktop installs Python itself. PyInstaller binaries are the fallback.
 - Official MCP Python SDK (FastMCP). No FastAPI.
+- One repository, 2 top-level folders: `mcp/` holds the extension (Python project, tests and the SIGAA recording tools) and is what gets packaged as the `.mcpb`; `web/` holds the landing page. Shared docs stay at the root.
 - One rule: the tools Claude calls never touch HTML or HTTP. Separate folders for reading SIGAA, UFRN's Regulamento, the tools, and the startup file.
 - Everything UFRN-specific (SIGAA address, login, page differences, Regulamento) stays isolated, so another Instituição can be added later.
 - At most once a day, consigaa checks GitHub for a newer release, and Claude mentions it in its answer.
 
 Reverse engineering:
 
-- Pedro records HAR files in Chrome DevTools for each student path: login, portal, one Turma, Frequência, grades, Notícias, and anything that looks like a calendar.
+- Pedro records HAR files in Chrome DevTools for each student path: login, portal, one Turma, Frequência, grades, Notícias, and anything that looks like a calendar. See the [recording guide](recording-guide.md).
 - A local script strips the password and cookies from the HAR and anonymizes names, matrícula and grades.
 - The anonymized HTML pages become test fixtures, so a SIGAA change shows up as a failing test.
 
 ## Deferred
 
-- Landing page in pt-BR, static hosting. Designed with Mobbin before it's built. Content:
+- Landing page in pt-BR, static hosting, in `web/`. Designed with Mobbin before it's built. Content:
   - minimal SaaS-style hero with 1 clear first step;
   - 4 step sections (install Claude Desktop, download consigaa, open the file and sign in, ask);
   - a one-line password reassurance in the sign-in step;
