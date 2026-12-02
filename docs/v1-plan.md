@@ -61,6 +61,6 @@ Reverse engineering:
 | Fact | How we find out |
 |---|---|
 | Where SIGAA shows a calendar, in general and per Class | Answered in [sigaa-facts.md](sigaa-facts.md#where-the-calendar-is) |
-| How long a SIGAA session lasts without activity | Script run with Pedro's login |
+| How long a SIGAA session lasts without activity | Answered in [sigaa-facts.md](sigaa-facts.md#how-long-a-session-lasts-without-activity): SIGAA declares 25 minutes |
 | Whether reinstalling a `.mcpb` keeps the saved username and password | First real install |
 | Whether `uv`-type extensions install lxml (or the chosen HTML parser) cleanly on Mac and Windows | First build |
