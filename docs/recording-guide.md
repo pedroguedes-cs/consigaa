@@ -4,19 +4,19 @@ How the maintainer captures SIGAA pages to build consigaa's parsers and test fix
 
 ## What to record
 
-Record one HAR file per path, named after it (`login.har`, `portal.har`, ...). Each path starts from the portal do Discente unless it says otherwise.
+Record one HAR file per path, named after it (`login.har`, `portal.har`, ...). Each path starts from the student portal ("Portal do Discente") unless it says otherwise.
 
 | File | Path in SIGAA |
 |---|---|
-| `login.har` | Start logged out, open `https://sigaa.ufrn.br/sigaa/verTelaLogin.do`, sign in and wait for the portal do Discente. The login goes through `autenticacao.ufrn.br`. |
-| `portal.har` | Reload the portal do Discente (`F5`). |
-| `turma.har` | Click a Turma in "Turmas do Semestre" and wait for its main page. |
-| `frequencia.har` | Inside a Turma: Alunos > Frequência. |
-| `notas.har` | Inside a Turma: Alunos > Ver Notas. |
-| `noticias.har` | Inside a Turma: Turma > Notícias, then open 1 Notícia. |
-| `calendario.har` | Anything that looks like a calendar. In the portal: "Calendário Acadêmico de Graduação" and the dates in "Minhas atividades". Inside a Turma: Atividades > Avaliações, Atividades > Tarefas and Turma > Plano de Curso. |
+| `login.har` | Start logged out, open `https://sigaa.ufrn.br/sigaa/verTelaLogin.do`, sign in and wait for the student portal. The login goes through `autenticacao.ufrn.br`. |
+| `portal.har` | Reload the student portal (`F5`). |
+| `class.har` | Click a Class in "Turmas do Semestre" and wait for its main page. |
+| `attendance.har` | Inside a Class: Alunos > Frequência. |
+| `grades.har` | Inside a Class: Alunos > Ver Notas. |
+| `announcements.har` | Inside a Class: Turma > Notícias, then open 1 Announcement. |
+| `calendar.har` | Anything that looks like a calendar. In the portal: "Calendário Acadêmico de Graduação" and the dates in "Minhas atividades". Inside a Class: Atividades > Avaliações, Atividades > Tarefas and Turma > Plano de Curso. |
 
-Repeat `turma`, `frequencia`, `notas` and `noticias` for a second Turma if one of them looks different (for example, a Turma with no grades yet).
+Repeat `class`, `attendance`, `grades` and `announcements` for a second Class if one of them looks different (for example, a Class with no grades yet).
 
 ## How to record
 
@@ -41,7 +41,7 @@ cd mcp
 uv run python tools/sanitize_har.py ~/Downloads/portal.har --out tests/fixtures/sigaa/portal
 ```
 
-The output folder (`mcp/tests/fixtures/sigaa/portal` here) gets one HTML file per SIGAA page and a `manifest.json` with the request behind each page (method, URL and form fields, with secrets redacted).
+The output folder (`mcp/tests/fixtures/sigaa/portal` here) gets one HTML file per SIGAA page and a `manifest.json` with the request behind each page (method, URL and form fields, with secrets redacted). The sanitizer names each page after its SIGAA address (`00-portais-discente-discente.html`). Before committing, rename each one after what it shows (`list.html`, `opened.html`) and update its `file` in `manifest.json`.
 
 What the sanitizer does:
 
@@ -52,7 +52,7 @@ What the sanitizer does:
 
 The same real name always becomes the same fake name, across pages and across runs, because the real-to-fake map is saved in `~/.consigaa/anon-map.json`. That file holds real data: keep it on your computer.
 
-The sanitizer finds people by where SIGAA puts them (the "Nome" column, "Enviada por:", "Cadastrado por:", the orientador, forum authors). Before committing, open the pages and look for anything it missed. If a name slipped through, run it again with `--name "FULL NAME"` (repeatable). Frequência is kept as recorded.
+The sanitizer finds people by where SIGAA puts them (the "Nome" column, "Enviada por:", "Cadastrado por:", the orientador, forum authors). Before committing, open the pages and look for anything it missed. If a name slipped through, run it again with `--name "FULL NAME"` (repeatable). Attendance is kept as recorded.
 
 ## Measuring how long a session lasts
 

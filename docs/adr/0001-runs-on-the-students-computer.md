@@ -4,7 +4,7 @@ status: accepted (v1 only; expected to be superseded)
 
 # consigaa runs on the student's computer, not on a server
 
-This is a stepping stone, not the destination: running locally isn't the best experience, but it's the easiest safe way to ship v1. SIGAA has no API open to us (UFRN's official API only registers apps for UFRN staff, and we chose not to depend on the institution), so reading a Discente's data means logging into SIGAA as them. v1 ships as a local extension for a desktop AI app: the SIGAA password is entered in the AI app's own settings, kept in the computer's keychain, and used only by consigaa running on that same computer. There is no consigaa server, so there is nothing of the student's for us to hold or leak.
+This is a stepping stone, not the destination: running locally isn't the best experience, but it's the easiest safe way to ship v1. SIGAA has no API open to us (UFRN's official API only registers apps for UFRN staff, and we chose not to depend on the institution), so reading a Student's data means logging into SIGAA as them. v1 ships as a local extension for a desktop AI app: the SIGAA password is entered in the AI app's own settings, kept in the computer's keychain, and used only by consigaa running on that same computer. There is no consigaa server, so there is nothing of the student's for us to hold or leak.
 
 ## Considered Options
 
