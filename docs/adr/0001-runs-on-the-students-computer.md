@@ -8,7 +8,7 @@ This is a stepping stone, not the destination: running locally isn't the best ex
 
 ## Considered Options
 
-- **Hosted server holding the password** (stored encrypted, used once, kept in memory, or a "keep me connected" checkbox): rejected after a clickable test. A consigaa page asking for the SIGAA password feels like phishing, whatever it promises about encryption. The same password also opens Moodle and eduroam.
+- **Hosted server holding the password** (stored encrypted, used once, kept in memory, or a "keep me connected" checkbox): rejected after a [clickable test](0001-connect-flows.html). A consigaa page asking for the SIGAA password feels like phishing, whatever it promises about encryption. The same password also opens Moodle and eduroam.
 - **Browser extension syncing data to a hosted server**: keeps the password on SIGAA's own page and works from the phone, but adds a JavaScript extension plus a server holding academic data. Kept as the likely path if v1 proves the idea.
 - **UFRN's official OAuth login**: the best experience and no scraping, but it needs a UFRN staff member to register the app. Blocked by choice, not by technology.
 
