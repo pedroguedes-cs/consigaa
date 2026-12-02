@@ -1,7 +1,7 @@
 """A small HAR shaped like a real SIGAA recording, filled with invented people.
 
-The markup copies the structures seen in real SIGAA pages (portal do Discente,
-Turma virtual and the grades page), so the sanitizer is tested against the
+The markup copies the structures seen in real SIGAA pages (student portal,
+Class page and the grades page), so the sanitizer is tested against the
 places where personal data actually shows up.
 """
 

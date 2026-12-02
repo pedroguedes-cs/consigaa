@@ -1,6 +1,6 @@
 # consigaa
 
-A Claude Desktop extension that lets UFRN Discentes ask about their own academic life in SIGAA. It runs on the student's computer and only reads. What v1 does and why lives in [docs/v1-plan.md](docs/v1-plan.md).
+A Claude Desktop extension that lets UFRN Students ask about their own academic life in SIGAA. It runs on the student's computer and only reads. What v1 does and why lives in [docs/v1-plan.md](docs/v1-plan.md).
 
 ## Layout
 
@@ -13,8 +13,8 @@ Run the tests from `mcp/` with `uv run pytest`. CI runs them on Linux, macOS and
 ## Rules
 
 - Name domain concepts with the terms in [GLOSSARY.md](GLOSSARY.md), in code, tests, issues and PRs.
-- The tools Claude calls never touch HTML or HTTP. Reading SIGAA, the Regulamento, the tools and the startup file live in separate folders.
-- Keep everything UFRN-specific (SIGAA address, login, page differences, Regulamento) isolated, so another Instituição can be added later.
+- The tools Claude calls never touch HTML or HTTP. Reading SIGAA, the Regulations, the tools and the startup file live in separate folders.
+- Keep everything UFRN-specific (SIGAA address, login, page differences, Regulations) isolated, so another Institution can be added later.
 - Real SIGAA data stays off the repo: HAR files are gitignored, and only pages that went through `sanitize_har.py` become fixtures. See [docs/recording-guide.md](docs/recording-guide.md).
 
 ## Language

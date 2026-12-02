@@ -1,0 +1,9 @@
+[
+  {
+    "file": "home.html",
+    "method": "GET",
+    "url": "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf",
+    "params": [],
+    "title": "SIGAA - Sistema Integrado de Gestão de Atividades Acadêmicas"
+  }
+]

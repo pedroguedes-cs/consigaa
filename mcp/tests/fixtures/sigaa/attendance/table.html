@@ -1,0 +1,1508 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control"/>
+<meta content="no-cache" http-equiv="Pragma"/>
+<meta content="0" http-equiv="Expires"/>
+<title>SIGAA - Sistema Integrado de Gestão de Atividades Acadêmicas</title>
+<link class="component" href="/sigaa/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/basic_classes.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"/><link class="component" href="/sigaa/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/extended_classes.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" media="rich-extended-skinning" rel="stylesheet" type="text/css"/><script src="/sigaa/a4j/g/3_3_3.Finalorg.ajax4jsf.javascript.PrototypeScript.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalorg.ajax4jsf.javascript.AjaxScript.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/available.js.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/jquery/jquery.js.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/script/controlUtils.js.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/utils.js.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/browser_info.js.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/modalPanel.js.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/modalPanelBorders.js.jsf" type="text/javascript"></script><link class="component" href="/sigaa/a4j/s/3_3_3.Finalorg/richfaces/renderkit/html/css/modalPanel.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"/><script src="/sigaa/a4j/g/3_3_3.Finalorg.ajax4jsf.javascript.ImageCacheScript.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalscripts/panelbar.js.jsf" type="text/javascript"></script><link class="component" href="/sigaa/a4j/s/3_3_3.Finalcss/panelbar.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"/><script src="/sigaa/a4j/g/3_3_3.Finalorg/ajax4jsf/javascript/scripts/form.js.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalscripts/simpleTogglePanel.js.jsf" type="text/javascript"></script><link class="component" href="/sigaa/a4j/s/3_3_3.Finalcss/simpleTogglePanel.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"/><link class="component" href="/sigaa/a4j/s/3_3_3.Finalcss/toolBar.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"/><script src="/sigaa/a4j/g/3_3_3.Finalscripts/menu.js.jsf" type="text/javascript"></script><link class="component" href="/sigaa/a4j/s/3_3_3.Finalcss/dropdownmenu.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"/><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/form.js.jsf" type="text/javascript"></script><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/menu.js.jsf" type="text/javascript"></script><link class="component" href="/sigaa/a4j/s/3_3_3.Finalcss/menucomponents.xcss/DATB/eAF7sqpgb-jyGdIAFrMEaw__.jsf" rel="stylesheet" type="text/css"/><script type="text/javascript">window.RICH_FACES_EXTENDED_SKINNING_ON=true;</script><script src="/sigaa/a4j/g/3_3_3.Finalorg/richfaces/renderkit/html/scripts/skinning.js.jsf" type="text/javascript"></script><link href="/sigaa/img/sigaa.ico" rel="shortcut icon"/>
+<script src="/sigaa/javascript/prevenir-duplo-clique.js" type="text/javascript"></script>
+<script src="/shared/jsBundles/jawr_loader.js" type="text/javascript"></script>
+<script type="text/javascript">
+			JAWR.loader.style('/bundles/css/sigaa_base.css', 'all');
+			JAWR.loader.script('/bundles/js/turma_virtual_base.js');
+		</script>
+<script>
+			JAWR.loader.style('/javascript/ext-2.0.a.1/resources/css/ext-all.css', 'all');
+		</script>
+<script src="/shared/javascript/ext-2.0.a.1/ext-base.js"></script>
+<script src="/shared/javascript/ext-2.0.a.1/ext-all.js"></script>
+<script src="/sigaa/ava/javascript/turma.jsp"></script>
+<link href="/sigaa/cssBundles/gzip_N91553634/bundles/css/sigaa.css" media="all" rel="stylesheet" type="text/css"/>
+<link href="/sigaa/cssBundles/gzip_N1580561989/ava/css/turma.css" media="all" rel="stylesheet" type="text/css"/>
+<link href="/sigaa/cssBundles/gzip_N873690690/css/jquery-ui/css/jquery-ui-1.8.4.custom.css" media="all" rel="stylesheet" type="text/css"/>
+<script src="/sigaa/jsBundles/gzip_N1904321996/javascript/jquery-ui/js/jquery-1.4.2.min.js" type="text/javascript"></script>
+<script>
+			var J = jQuery.noConflict();
+			var $jq = jQuery.noConflict();
+		</script>
+<!-- FontAwesome -->
+<link href="/shared/beta/css/font-awesome.css" media="screen" rel="stylesheet" type="text/css"/>
+<!-- INICIO bot&#227;o de informar um problema -->
+<link href="/shared/informar-problema/css/informar-problema.css?ver=1.1" media="screen" rel="stylesheet" type="text/css"/>
+<script src="/shared/informar-problema/js/webcomponents.min.js?ver=1.1" type="text/javascript"></script>
+<script src="/shared/informar-problema/js/html2canvas.js?ver=1.1" type="text/javascript"></script>
+<script src="/shared/informar-problema/js/informar-problema.js?ver=1.1" type="text/javascript"></script>
+<!-- FIM bot&#227;o de informar um problema -->
+<script src="/sigaa/jsBundles/gzip_232493814/javascript/jquery-ui/js/jquery-ui-1.8.4.custom.min.js" type="text/javascript"></script>
+<script src="/sigaa/jsBundles/gzip_N1187073003/javascript/jquery-layout.js" type="text/javascript"></script>
+<script src="/sigaa/jsBundles/gzip_N1742432189/javascript/jquery-wtooltip.js" type="text/javascript"></script>
+<link href="/sigaa/primefaces_resource/1.1/skins/sam/skin.css" rel="stylesheet" type="text/css"/><link href="/sigaa/primefaces_resource/1.1/jquery/plugins/ui/jquery.ui.dialog.css" rel="stylesheet" type="text/css"/>
+<script src="/sigaa/primefaces_resource/1.1/primefaces/core/core.js" type="text/javascript"></script>
+<script src="/sigaa/primefaces_resource/1.1/primefaces/dialog/dialog.js" type="text/javascript"></script>
+<script src="/sigaa/primefaces_resource/1.1/primefaces/button/button.js" type="text/javascript"></script>
+<link href="/sigaa/ava/primefaces/redmond/skin.css" rel="stylesheet" type="text/css"/>
+<link href="/shared/css/ufrn_print.css" media="print" rel="stylesheet"/>
+<link href="/sigaa/cssBundles/gzip_N1565557408/ava/css/ava_print.css" media="print" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+
+			// String contendo o nome da turma.
+			var auxNomeTurma = null;
+	
+			/* Configura o layout com JQuery-UI. */
+			var myLayout;
+			
+			J("document").ready(function () {
+				//setTimeout('montaLayout()', 20);
+				montaLayout();
+	
+				Relogio.init(25);
+	
+				esconderLoading();
+
+		    	J( "#infoProblema" ).hover(
+    			  function() {
+    			    J( this ).addClass("ui-state-hover");
+    			  }, function() {
+    				J( this ).removeClass("ui-state-hover");
+    			  }
+    			);				
+			});
+			
+			function esconderLoading () {
+				J("#dialog").css("display","none");
+				J("#mascara").css("display","none");
+			}
+	
+			function exibirLoading () {
+				J("#dialog").css("display","block");
+				J("#mascara").css("display","block");
+			}
+			
+			var urlVideoChat = "";
+			var idVideoChat = ""
+			function exibirJanelaVideoChat (idChat, idUsuario, passKey, nomeChat, nomeUsuario, podeMinistrar, servidor){
+				urlVideoChat = '/shared/EntrarChat?chatagendado=true&idchat=' + idChat
+							+ '&idusuario=' + idUsuario + '&passkey=' + passKey
+							+ '&video=false&chatName=' + nomeChat + '&origem=turmaVirtual&nomeUsuario=' + nomeUsuario
+							+ '&podeMinistrar=' + podeMinistrar + '&servidor=' + servidor;
+				
+				idVideoChat = 'chat_'+idChat;
+				
+				window.open(urlVideoChat, idVideoChat, 'height=600,width=800,location=0,resizable=1');
+				return false;
+			}
+			
+
+			function montaLayout(){
+
+				J('#baseLayout').css('height', ( document.documentElement.clientHeight + 13 ) + "px");
+				
+				myLayout = J("#baseLayout").layout({
+					name : "asd",
+					minWidth: 500,
+					defaults: {
+						size: "auto",
+						spacing_open: 5,
+						togglerLength_open: 0,
+						resizable: false,
+						slidable: false
+					}, north: {
+						size:
+							48
+							
+					}, south: {
+						size: 25
+					}, west: {
+						size: 190
+					}, east: {
+						size: 225,
+						togglerLength_closed: -1,
+						spacing_closed: 30,
+						togglerTip_closed: "Abrir barra lateral",
+						fxName: "drop",
+						fxSpeed: "fast",
+						togglerClass: "botaoDireita"
+					}, center: {
+					}
+				});
+				
+				myLayout.addToggleBtn( "#toggleDireita", "east" );
+
+				J("#conteudo").css("z-index", "1");
+				J("#cabecalho").css("z-index", "999");
+
+				corrigeNomeTurma ();
+				
+				window.onresize = function () {
+					J('#baseLayout').height(document.documentElement.clientHeight);
+					corrigeNomeTurma ();
+				};
+				
+			}
+
+			function corrigeNomeTurma () {
+				var linkNomeTurma = J("#linkNomeTurma");
+				
+				if (linkNomeTurma != null){
+
+					if (auxNomeTurma == null)
+						auxNomeTurma = linkNomeTurma.html();
+
+					var arrayNomeTurma = auxNomeTurma.split(" ");
+					
+					var espacoRestante =
+						J("body").attr("clientWidth") - (
+							J("#menuTurmaVirtual").attr("clientWidth") +
+							J("#painelDadosUsuario").attr("clientWidth") +
+							J("#linkCodigoTurma").attr("clientWidth") +
+							J("#linkPeriodoTurma").attr("clientWidth")
+							+ 30 // Margem
+						);
+				
+					linkNomeTurma.html(arrayNomeTurma.join(" "));
+
+					var adicionarRtc = false;
+					
+					if (espacoRestante > 0 && espacoRestante < linkNomeTurma.attr("clientWidth"))
+						adicionarRtc = true;
+					
+					while (arrayNomeTurma.length > 0 && espacoRestante > 0 && espacoRestante < linkNomeTurma.attr("clientWidth")){
+						arrayNomeTurma.pop();
+						linkNomeTurma.html(arrayNomeTurma.join(" ") + (adicionarRtc ? " ..." : ""));
+					}
+				}
+			}
+
+			var subMenuEscondido = true;
+
+			var podeAlternarSubMenu = true;
+			
+			function toggleSubMenuTurma(){
+				if (podeAlternarSubMenu){ 
+					if (subMenuEscondido)
+						exibeSubMenu ();
+					else
+						escondeSubMenu ();
+				}
+
+				podeAlternarSubMenu = true;
+			}
+			
+			function exibeSubMenu (){
+				jQuery("#painel-usuario").show("fast");
+				subMenuEscondido = false;
+				document.getElementById("auxEsconderSubMenu").focus();
+				document.getElementById("formAcoesTurma:botaoExibirOpcoes").style.background = "#FFF";
+			}
+
+			function escondeSubMenu (){
+				jQuery("#painel-usuario").hide("fast");
+				subMenuEscondido = true;
+				document.getElementById("formAcoesTurma:botaoExibirOpcoes").style.background = 'url("images/ui-bg_glass_85_e8eef3_1x400.png") repeat-x scroll 50% 50% #E8EEF3';
+				setTimeout(function () {podeAlternarSubMenu = true;}, 100)
+			}
+
+			function exibirMenuModulos () {
+				dialogModulos.show();
+				return false;
+			}
+
+			// Exibe o rel&#243;gio da turma virtual.
+            function exibirHora () {
+				hora = "15:13:49";
+				fracoes = hora.split(":");
+				contadorRelogio(fracoes[0],fracoes[1],fracoes[2]);
+            }
+
+            function contadorRelogio (h,m,s) {
+
+            	if ( s == 59 ){
+					s = 0;
+					m++;
+            	} else
+                	s++;
+            	if ( m == 59 ){
+					m = 0;
+					if ( h == 23 )					
+						h = 0;
+					else
+						h++;
+            	} 
+				if (s.toString().length == 1) { s = '0'+s; }
+           	 	if (m.toString().length == 1) { m = '0'+m; }
+           	 	document.getElementById("relogioAva").innerHTML = h + ":" + m + ":" + s;
+           	 	setTimeout("contadorRelogio(" + h + "," + m + "," + s + ")",1000);	         	
+            }
+        	// Evitar que os menus laterais sejam escondidos 
+        	// quando o usu&#225;rio estiver digitando algo
+        	// Isso foi feito para permitir a navega&#231;&#227;o wordwise
+        	// por meio das teclas CTRL + <- e CTRL + ->
+        	var ctrlPressed = false;
+        	document.onkeydown = checkKey;
+        	document.onkeyup = checkKeyRelease;
+        	
+        	function checkKeyRelease(e) {
+        		e = e || window.event;
+        		if (e.keyCode == '17')
+        			ctrlPressed = false;
+        	}
+        	
+			function checkKey(e) { 
+				e = e || window.event; 
+				if (e.keyCode == '17')
+					ctrlPressed = true;
+				if (ctrlPressed && (e.keyCode == '37' || e.keyCode == '38' || e.keyCode == '39' || e.keyCode == '40')) { 
+					if (document.activeElement.tagName == 'INPUT' || document.activeElement.tagName == 'TEXTAREA')
+						e.stopImmediatePropagation(); 
+				} 
+			}
+        	
+			function abrirJanelaVideoconferencia() {
+				videoconfSS = window.open('/sigaa/ava/Videoconferencia/videoconferencia.jsf','Videoconferencia','width='+(screen.availWidth-15)+',height='+(screen.availHeight-63));
+			}
+		</script>
+<style>
+	    	.ydlg-mask {
+	    		z-index: 889 !important;
+	    	}		
+		</style>
+<script src="/shared/javascript/STICookieConsent.js"></script>
+<script>
+		    document.addEventListener("DOMContentLoaded", () => {
+		    	generateCookieConsentModal("SIGAA", "N&#243;s usamos cookies para melhorar sua experi&#234;ncia de navega&#231;&#227;o no portal. Ao utilizar o %sitename%, voc&#234; concorda com a pol&#237;&#173;tica de monitoramento de cookies. Para ter mais informa&#231;&#245;es sobre como isso &#233; feito e como remover, acesse a <a href=%cookie-policy%>Pol&#237;&#173;tica de cookies</a>. Para saber como a UFRN trata os dados, acesse a <a href=%privacy-policy%> Pol&#237;tica de Privacidade</a>. Se voc&#234; concorda, clique em %button-text%.", "https://ufrn.br/institucional/politica-de-cookies", "https://ufrn.br/institucional/politica-de-privacidade-e-termos-de-uso");
+		    })
+		</script>
+</head>
+<body onload="exibirHora()">
+<div id="baseLayout" style="width:100%;position:relative;">
+<div id="dialog">
+<br/><br/>
+<p>Por favor, aguarde enquanto a página é gerada ...</p><br/><br/>
+<img src="/sigaa/img/loading.gif"/>
+</div>
+<div id="mascara" style="width:2000px;height:2000px;"></div>
+<div id="j_id_jsp_1662367986_4" title="Trocar de Turma"><span class="linkTurma" style="font-weight:bold;text-align:center;margin-top:10px;margin-bottom:10px;font-size:10pt;display:block;">Selecione uma das turmas abaixo para acessá-la:</span>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="formTurma" method="post" name="formTurma">
+<input name="formTurma" type="hidden" value="formTurma"/>
+<script language="Javascript" type="text/javascript">function dpf(f) {var adp = f.adp;if (adp != null) {for (var i = 0;i < adp.length;i++) {f.removeChild(adp[i]);}}};function apf(f, pvp) {var adp = new Array();f.adp = adp;var i = 0;for (k in pvp) {var p = document.createElement("input");p.type = "hidden";p.name = k;p.value = pvp[k];f.appendChild(p);adp[i++] = p;}};function jsfcljs(f, pvp, t) {apf(f, pvp);var ft = f.target;if (t) {f.target = t;}f.submit();f.target = ft;dpf(f);};</script>
+<a class="linkTurma" href="#" onclick="var a=function(){return permitirEscolhaTurma();};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formTurma'),{'formTurma:j_id_jsp_1662367986_7':'formTurma:j_id_jsp_1662367986_7','frontEndIdTurma':'13472A842F5C7114B2C1E9DF8A9B1E80811987F4'},'');}return false};return (a()==false) ? false : b();">
+<span style="display:inline-block;width:97%;height:16px;overflow:hidden;vertical-align:middle;color:#003390;font-size:9pt;background:url('/sigaa/img/avancar.gif') #F0F0F0 no-repeat right;padding:5px;">
+								DIM0549 - GRAFOS (60h) (2026.2)
+							</span>
+</a><a class="linkTurma" href="#" onclick="var a=function(){return permitirEscolhaTurma();};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formTurma'),{'formTurma:j_id_jsp_1662367986_7j_id_1':'formTurma:j_id_jsp_1662367986_7j_id_1','frontEndIdTurma':'0E540764D5318538264191D3F026E8365B60388F'},'');}return false};return (a()==false) ? false : b();">
+<span style="display:inline-block;width:97%;height:16px;overflow:hidden;vertical-align:middle;color:#003390;font-size:9pt;background:url('/sigaa/img/avancar.gif')  no-repeat right;padding:5px;">
+								DIM0606 - LINGUAGENS FORMAIS E AUTÔMATOS (60h) (2026.2)
+							</span>
+</a>
+<center>
+<div id="MensagemCarregamento">
+<br/><br/>
+<p>Por favor, aguarde enquanto carregamos a página ...</p><br/><br/>
+<img src="/sigaa/img/loading.gif"/>
+</div>
+</center>
+<input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form></div><script type="text/javascript">dialogTurmas = new PrimeFaces.widget.Dialog('j_id_jsp_1662367986_4',{autoOpen:false,minHeight:0,width:900,height:300,modal: true});</script>
+<style>
+	#panelPerfilContentDiv {
+		text-align:left;
+	}
+	
+	#panelPerfilContentDiv h1 {
+		font-size:9pt;
+		font-weight:bold;
+		padding:3px;
+		background:#DFE8F6;
+		margin-top:20px;
+		margin-bottom:10px;
+	}
+</style>
+<input id="bVisualizarPerfil" onclick="dialogPerfil.show();return false;" style="display:none;" type="submit"/>
+<div id="j_id_jsp_1662367986_14" title="Perfil do Discente"><span id="basePanelPerfil">O usuário selecionado não é um discente.</span></div><script type="text/javascript">dialogPerfil = new PrimeFaces.widget.Dialog('j_id_jsp_1662367986_14',{autoOpen:false,minHeight:0,width:530,height:400});</script>
+<input id="bVisualizarPerfil" onclick="" style="display:none;" type="submit"/>
+<div id="j_id_jsp_1662367986_36" title="Módulos do SIGAA">
+<div class="popup" id="menu_principal">
+<div id="modulos">
+<h2 alt="O usuário tem acesso aos módulos que possuí *"> Menu Principal</h2>
+<ul>
+<li class="infantil off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+				Infantil  </span></a> </li>
+<li class="fundamental off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+				Fundamental  </span></a> </li>
+<li class="encceja off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+				Encceja  </span></a> </li>
+<li class="medio off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Médio </span></a> </li>
+<li class="tecnico off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Técnico</span></a>
+</li>
+<li class="tecnicoIntegrado off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Técnico Integrado</span></a>
+</li>
+<li class="graduacao off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Graduação   </span></a>
+</li>
+<li class="lato_sensu off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+				Lato Sensu </span></a>
+</li>
+<li class="stricto_sensu off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Stricto Sensu </span></a>
+</li>
+<li class="formacao_complementar off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Formação Complementar</span></a>
+<li class="acoes_associadas off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Ações Acadêmicas Integradas </span></a>
+</li>
+<li class="ead off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Ensino a Distância </span></a>
+<li class="pesquisa off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Pesquisa</span></a>
+</li>
+<li class="extensao off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Extensão  </span></a>
+</li>
+<li class="monitoria off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Monitoria </span></a>
+</li>
+</li>
+<li class="sae off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Assistência ao Estudante </span></a>
+</li>
+<li class="ouvidoria off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Ouvidoria </span></a>
+</li>
+<li class="ambiente_virtual off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Ambientes Virtuais </span></a>
+</li>
+<li class="prodocente off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Produção Intelectual</span></a>
+</li>
+<li class="biblioteca off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Biblioteca</span></a>
+</li>
+<li class="diploma off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Diplomas </span></a>
+</li>
+<li class="central_estagios off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Central de Estágios</span></a>
+</li>
+<li class="saude off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Residências em Saúde</span></a>
+</li>
+<li class="vestibular off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Processo Seletivo </span></a>
+</li>
+<li class="nee off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+				NEE </span></a>
+</li>
+<li class="portal_avaliacao off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				AEG</span></a>
+</li>
+<li class="administracao off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Administração do Sistema </span></a>
+</li>
+<li class="pap off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Prog. de Atual. Pedagógica
+			</span></a>
+</li>
+<li class="relacoes_internacionais off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Relações Internacionais
+			</span></a>
+</li>
+<li class="metropole_digital off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Instituto Metrópole Digital</span></a>
+</li>
+<li class="ensino_rede off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Ensino em Rede</span></a>
+</li>
+<li class="gerenciador_salas off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Gerenciamento de Salas</span></a>
+</li>
+<br clear="all"/>
+</li></ul>
+<h2> Outros Sistemas </h2>
+<ul class="outros_sistemas">
+<li class="sipac off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Administrativo	
+				(SIPAC) <br/>
+</span></a>
+</li>
+<li class="sigrh off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Recursos Humanos
+				 (SIGRH) <br/>
+</span></a>
+</li>
+<li class="planejamento off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				 Planejamento (SIGPP)
+			</span></a>
+</li>
+<li class="sigadmin off">
+<a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+			SIGAdmin 
+			</span></a>
+</li>
+</ul>
+<br clear="all"/>
+</div>
+<div id="portais">
+<h2> Portais </h2>
+<ul>
+<li class="docente off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+			Portal do Docente  </span></a> </li>
+<li class="discente on">
+<a href="/sigaa/verPortalDiscente.do">
+				Portal do Discente 
+			</a>
+</li>
+<li class="portal_lato off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+			Portal Coord. <br/> Lato Sensu  </span></a></li>
+<li class="portal_stricto off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+			Portal Coord. <br/> Stricto Sensu</span></a></li>
+<li class="portal_graduacao off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+			Portal Coord. Graduação </span></a></li>
+<li class="tutor off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+				Portal Coord. Polo  </span></a> </li>
+<li class="tutor off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+				Portal do Tutor </span></a> </li>
+<li class="tutor off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+				Portal do Professor Mediador </span></a> </li>
+<li class="portal_reitor off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				CPDI </span></a></li>
+<li class="portal_reitor off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Portal da Reitoria </span></a> </li>
+<li class="portal_relatorios off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Relatórios de Gestão</span></a> </li>
+<li class="portal_concedente_estagio off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Portal do Concedente de Estágio</span></a> </li>
+<li class="portal_rede off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção"> 
+			Portal Coord. <br/> Ensino Rede</span></a></li>
+<li class="portal_familiar off"> <a href="#"><span class="tooltip" title="Você não possui permissão para acessar esta opção">
+				Portal do Familiar</span></a> </li>
+</ul>
+</div>
+</div>
+</div><script type="text/javascript">dialogModulos = new PrimeFaces.widget.Dialog('j_id_jsp_1662367986_36',{autoOpen:false,minHeight:0,width:1000,height:465,modal: true});</script>
+<style>
+
+	#panelNeeContentDiv {
+		text-align:left;
+	}
+	
+	#panelNeeContentDiv h1 {
+		font-size:9pt;
+		font-weight:bold;
+		padding:3px;
+		background:#DFE8F6;
+		margin-top:20px;
+		margin-bottom:10px;
+	}
+	
+	#panelEmailNeeHeader{
+		color: #15428B;
+	}
+</style>
+<script type="text/javascript">
+	function validarDados() {
+		var mensagem = '';
+		if(document.getElementById('form_nee:titulo').value.trim() == '')
+			mensagem += "Informe o T&#237;tulo do E-mail.<br>";
+		if(document.getElementById('form_nee:conteudo').value.trim() == '')
+			mensagem += "Informe o Conte&#250;do do E-mail."
+		
+		if(mensagem != ''){
+			Ext.Msg.show({
+			    title: 'Mensagem n&#227;o enviada',
+			    msg: mensagem,
+			    width: 400,
+			    buttons: Ext.MessageBox.OK,
+			    icon: Ext.MessageBox.ERROR
+			});
+			return false;
+		}else
+			return true;
+	}
+	function enviarMensagem() {
+		document.getElementById("form_nee").reset();
+		document.getElementById('btEmailNee').click();
+	}
+</script>
+<input id="bVisualizarParecerNee" name="bVisualizarParecerNee" style="display:none;" type="submit" value=""/><script type="text/javascript">Richfaces.componentControl.attachAvailable('#bVisualizarParecerNee','onclick','#panelNee','show')</script><div id="panelNee" style="display: none;"><input autocomplete="off" id="panelNeeOpenedState" name="panelNeeOpenedState" type="hidden"/><div class="rich-modalpanel panelPerfil" id="panelNeeContainer" style="position: absolute; display: none; z-index: 100; background-color: inherit;"><div class="rich-mpnl-mask-div-opaque rich-mpnl-mask-div" id="panelNeeDiv" style="z-index: -1;"><button class="rich-mpnl-button" id="panelNeeFirstHref"></button></div><div class="rich-mpnl-panel"><div class="rich-mp-container" id="panelNeeCDiv" style="position: absolute; left: 0px; top: 0px; z-index: 9;"><div class="rich-mpnl-shadow" id="panelNeeShadowDiv"></div><div class="rich-mpnl-content" id="panelNeeContentDiv"><div class="rich-mpnl-text rich-mpnl-controls"><img class="hidelink" id="hidelink_parecer" src="/sigaa/img/close.png"/><script type="text/javascript">Richfaces.componentControl.attachAvailable('#hidelink_parecer','onclick','#panelNee','hide')</script></div><table border="0" cellpadding="0" cellspacing="0" class="rich-mp-content-table" id="panelNeeContentTable" style="width: 500px;height: 1px;"><tr style="height: 1%;"><td class="rich-mpnl-header-cell"><div class="rich-mpnl-text rich-mpnl-header" id="panelNeeHeader" style="white-space: nowrap;">Parecer sobre as Necessidades Educacionais Específicas do Discente</div></td></tr><tr style="height: 99%"><td class="rich-mpnl-body" valign="top">
+<div style="width:100%; height: 350px; overflow: auto;">
+<table width="100%">
+<tr>
+<td>
+<strong style="font-weight:bold;"></strong>
+<h1>Dados do Discente</h1>
+<strong style="font-weight:bold;">Curso:</strong> <em> </em><br/>
+<strong style="font-weight:bold;">Matrícula:</strong> <em></em> <br/>
+<strong style="font-weight:bold;">Usuário:</strong> <em>Sem cadastro no sistema </em><br/>
+<strong style="font-weight:bold;">E-mail:</strong> <em>Desconhecido</em>
+</td>
+</tr>
+<tr>
+<td>
+<h1>Tipos de Necessidades Educacionais Específicas </h1>
+</td>
+</tr>
+<tr>
+<td>
+<h1>Parecer da SIA a respeito da Necessidade Educacional do Aluno</h1>
+<span id="parecerComissao"></span>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="multipart/form-data" id="parecerpdf" method="post" name="parecerpdf">
+<input name="parecerpdf" type="hidden" value="parecerpdf"/>
+<a dir="rtl" href="/sigaa/verArquivo?idArquivo=&amp;key=REDACTED" target="_blank">
+</a>
+<input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<br/><br/>
+</td>
+</tr>
+<tr>
+<td>
+<a href="#" id="j_id_jsp_1662367986_52" name="j_id_jsp_1662367986_52" onclick="enviarMensagem();;A4J.AJAX.Submit(null,event,{'similarityGroupingId':'j_id_jsp_1662367986_52','parameters':{'j_id_jsp_1662367986_52':'j_id_jsp_1662367986_52'} ,'containerId':'j_id_jsp_1662367986_0','actionUrl':'/sigaa/ava/FrequenciaAluno/mapa.jsf'} );return false;">
+<img alt="Enviar Mensagem Para a SIA" src="/sigaa/img/email_go.png" title="Enviar Mensagem Para a SIA"/> 
+						Enviar Mensagem para a SIA 
+					</a>
+</td>
+</tr>
+</table>
+</div>
+<div style="width:100%;text-align:center;height:25px;background:#DFE8F6;vertical-align:middle;padding-top:5px;">
+<input id="bFecharNee" name="bFecharNee" type="submit" value="Fechar"/><script type="text/javascript">Richfaces.componentControl.attachAvailable('#bFecharNee','onclick','#panelNee','hide')</script>
+</div>
+</td></tr></table></div></div></div><div class="rich-mpnl-mask-div rich-mpnl-mask-div-transparent" id="panelNeeCursorDiv" style="z-index: -200;"><button class="rich-mpnl-button" id="panelNeeLastHref"></button></div><script type="text/javascript">new ModalPanel('panelNee',
+				{
+					width: -1,
+					height: -1,
+
+					minWidth: 500,
+					minHeight: -1,
+
+					resizeable: false,
+					moveable: true,
+
+					left: "auto",
+					top: "auto",
+
+					zindex: 100,onresize: '',onmove: '',onshow: '',onhide: '',onbeforeshow: '',onbeforehide: '',
+					domElementAttachment: "",				
+					keepVisualState: false,
+					showWhenRendered: false,
+					selectBehavior: "disable",
+
+					autosized: true,
+					overlapEmbedObjects: false});</script></div><script type="text/javascript"></script></div><input id="btEmailNee" name="btEmailNee" style="display:none;" type="submit" value=""/><script type="text/javascript">Richfaces.componentControl.attachAvailable('#btEmailNee','onclick','#panelEmailNee','show')</script><div id="panelEmailNee" style="display: none;"><input autocomplete="off" id="panelEmailNeeOpenedState" name="panelEmailNeeOpenedState" type="hidden"/><div class="rich-modalpanel panelPerfil" id="panelEmailNeeContainer" style="position: absolute; display: none; z-index: 100; background-color: inherit;"><div class="rich-mpnl-mask-div-opaque rich-mpnl-mask-div" id="panelEmailNeeDiv" style="z-index: -1;"><button class="rich-mpnl-button" id="panelEmailNeeFirstHref"></button></div><div class="rich-mpnl-panel"><div class="rich-mp-container" id="panelEmailNeeCDiv" style="position: absolute; left: 0px; top: 0px; z-index: 9;"><div class="rich-mpnl-shadow" id="panelEmailNeeShadowDiv"></div><div class="rich-mpnl-content" id="panelEmailNeeContentDiv" style="background:#DFE8F6;"><div class="rich-mpnl-text rich-mpnl-controls"><img class="hidelink" id="hidelink_email" src="/sigaa/img/close.png"/><script type="text/javascript">Richfaces.componentControl.attachAvailable('#hidelink_email','onclick','#panelEmailNee','hide')</script></div><table border="0" cellpadding="0" cellspacing="0" class="rich-mp-content-table" id="panelEmailNeeContentTable" style="width: 500px;height: 1px;"><tr style="height: 1%;"><td class="rich-mpnl-header-cell"><div class="rich-mpnl-text rich-mpnl-header" id="panelEmailNeeHeader" style="white-space: nowrap;">
+			Enviar mensagem para a SIA</div></td></tr><tr style="height: 99%"><td class="rich-mpnl-body" valign="top">
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="form_nee" method="post" name="form_nee">
+<input name="form_nee" type="hidden" value="form_nee"/>
+<div style="width:100%; height: 175px; overflow: auto; background:#DFE8F6;">
+<table style="width: 100%">
+<tbody>
+<tr>
+<th rowspan="2"><img src="/sigaa/img/mail_write.gif" style="padding:10px;"/></th>
+<th><strong style="font-weight:bold; vertical-align:top; padding:10px;">Destinatário:</strong></th>
+<td><em style="vertical-align:top;">pessoa4@example.com</em></td>
+</tr>
+<tr>
+<th style="text-align: left;"><strong style="font-weight:bold; vertical-align:top; padding:10px;">Título:</strong></th>
+<td><input id="form_nee:titulo" maxlength="260" name="form_nee:titulo" size="80" type="text"/></td>
+</tr>
+<tr>
+<td colspan="3"><textarea id="form_nee:conteudo" name="form_nee:conteudo" rows="8" style="width:99%; resize: none"></textarea></td>
+</tr>
+</tbody>
+</table>
+</div>
+<input id="form_nee:btEnviarEmailNee" name="form_nee:btEnviarEmailNee" onclick="return validarDados();" style="display:none;" type="submit" value="Enviar"/><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<div style="width:100%;text-align:center;height:10px;vertical-align:middle;">
+<input id="btEnviarEmailNee2" name="btEnviarEmailNee2" onclick="document.getElementById('form_nee:btEnviarEmailNee').click();" type="submit" value="Enviar"/><input id="btFecharEmailNee" name="btFecharEmailNee" type="submit" value="Fechar"/><script type="text/javascript">Richfaces.componentControl.attachAvailable('#btFecharEmailNee','onclick','#panelEmailNee','hide')</script>
+</div>
+</td></tr></table></div></div></div><div class="rich-mpnl-mask-div rich-mpnl-mask-div-transparent" id="panelEmailNeeCursorDiv" style="z-index: -200;"><button class="rich-mpnl-button" id="panelEmailNeeLastHref"></button></div><script type="text/javascript">new ModalPanel('panelEmailNee',
+				{
+					width: -1,
+					height: -1,
+
+					minWidth: 500,
+					minHeight: -1,
+
+					resizeable: false,
+					moveable: true,
+
+					left: "auto",
+					top: "auto",
+
+					zindex: 100,onresize: '',onmove: '',onshow: '',onhide: '',onbeforeshow: '',onbeforehide: '',
+					domElementAttachment: "",				
+					keepVisualState: false,
+					showWhenRendered: false,
+					selectBehavior: "disable",
+
+					autosized: true,
+					overlapEmbedObjects: false});</script></div><script type="text/javascript"></script></div>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="formMenu" method="post" name="formMenu">
+<input name="formMenu" type="hidden" value="formMenu"/>
+<div class="ui-layout-west" id="barraEsquerda">
+<table cellspacing="0" style="width:100%;border-bottom:1px solid #99BBE8;"><tr><td style="color:#15428B;background:url('/sigaa/ava/img/painel_bg.png');height:24px;text-align:center;font-weight:bold;font-size:8pt;">Menu Turma Virtual</td></tr></table>
+<div class="rich-panelbar rich-panelbar-b" id="formMenu:j_id_jsp_1662367986_71" style="padding: 0px; height: 100%; width: 100%; "><div class="rich-panelbar rich-panelbar-interior" id="formMenu:j_id_jsp_1662367986_72"><div class="rich-panelbar-header itemMenuHeaderTurma" style=";">Turma</div><div class="rich-panelbar-header-act itemMenuHeaderTurma" style=";;;;display: none;">Turma</div><div class="rich-panelbar-content-exterior" style="display: none; width: 100%;"><table cellpadding="0" cellspacing="0" style="height: 100%;" width="100%"><tbody><tr><td class="rich-panelbar-content" style=";overflow:hidden;"><a href="#" onclick="var a=function(){return prevenirDuploClique();};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_73':'formMenu:j_id_jsp_1662367986_73'},'');}return false};return (a()==false) ? false : b();">
+<div class="itemMenu">Principal</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_76':'formMenu:j_id_jsp_1662367986_76'},'');}return false">
+<div class="itemMenu">Gerenciar Perfil</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_77':'formMenu:j_id_jsp_1662367986_77'},'');}return false">
+<div class="itemMenu">Plano de Curso</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_82':'formMenu:j_id_jsp_1662367986_82'},'');}return false">
+<div class="itemMenu">Participantes</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_83':'formMenu:j_id_jsp_1662367986_83'},'');}return false">
+<div class="itemMenu">Visualizar Programa</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_85':'formMenu:j_id_jsp_1662367986_85'},'');}return false">
+<div class="itemMenu">Fóruns</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_88':'formMenu:j_id_jsp_1662367986_88'},'');}return false">
+<div class="itemMenu">Notícias</div>
+</a></td></tr></tbody></table></div></div><div class="rich-panelbar rich-panelbar-interior" id="formMenu:j_id_jsp_1662367986_94"><div class="rich-panelbar-header itemMenuHeaderAlunos" style=";">Alunos</div><div class="rich-panelbar-header-act itemMenuHeaderAlunos" style=";;;;display: none;">Alunos</div><div class="rich-panelbar-content-exterior" style="display: none; width: 100%;"><table cellpadding="0" cellspacing="0" style="height: 100%;" width="100%"><tbody><tr><td class="rich-panelbar-content" style=";overflow:hidden;"><a href="#" onclick="var a=function(){return prevenirDuploClique();};var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_97':'formMenu:j_id_jsp_1662367986_97'},'');}return false};return (a()==false) ? false : b();">
+<div class="itemMenu">Frequência</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_98':'formMenu:j_id_jsp_1662367986_98'},'');}return false">
+<div class="itemMenu">Ver Grupo</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_99':'formMenu:j_id_jsp_1662367986_99'},'');}return false">
+<div class="itemMenu">Ver Notas</div>
+</a></td></tr></tbody></table></div></div><div class="rich-panelbar rich-panelbar-interior" id="formMenu:j_id_jsp_1662367986_116"><div class="rich-panelbar-header itemMenuHeaderMateriais" style=";">Materiais</div><div class="rich-panelbar-header-act itemMenuHeaderMateriais" style=";;;;display: none;">Materiais</div><div class="rich-panelbar-content-exterior" style="display: none; width: 100%;"><table cellpadding="0" cellspacing="0" style="height: 100%;" width="100%"><tbody><tr><td class="rich-panelbar-content" style=";overflow:hidden;"><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_117':'formMenu:j_id_jsp_1662367986_117'},'');}return false">
+<div class="itemMenu">Conteúdo/Página web</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_121':'formMenu:j_id_jsp_1662367986_121'},'');}return false">
+<div class="itemMenu">Referências</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_123':'formMenu:j_id_jsp_1662367986_123'},'');}return false">
+<div class="itemMenu">Vídeos</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_124':'formMenu:j_id_jsp_1662367986_124'},'');}return false">
+<div class="itemMenu">Arquivos</div>
+</a></td></tr></tbody></table></div></div><div class="rich-panelbar rich-panelbar-interior" id="formMenu:j_id_jsp_1662367986_125"><div class="rich-panelbar-header itemMenuHeaderAtividades" style=";">Atividades</div><div class="rich-panelbar-header-act itemMenuHeaderAtividades" style=";;;;display: none;">Atividades</div><div class="rich-panelbar-content-exterior" style="display: none; width: 100%;"><table cellpadding="0" cellspacing="0" style="height: 100%;" width="100%"><tbody><tr><td class="rich-panelbar-content" style=";overflow:hidden;"><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_126':'formMenu:j_id_jsp_1662367986_126'},'');}return false">
+<div class="itemMenu">Avaliações</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_127':'formMenu:j_id_jsp_1662367986_127'},'');}return false">
+<div class="itemMenu">Enquetes</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_128':'formMenu:j_id_jsp_1662367986_128'},'');}return false">
+<div class="itemMenu">Tarefas</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_130':'formMenu:j_id_jsp_1662367986_130'},'');}return false">
+<div class="itemMenu">Questionários</div>
+</a></td></tr></tbody></table></div></div><div class="rich-panelbar rich-panelbar-interior" id="formMenu:j_id_jsp_1662367986_141"><div class="rich-panelbar-header itemMenuHeaderRelatorios" style=";">Estatística</div><div class="rich-panelbar-header-act itemMenuHeaderRelatorios" style=";;;;display: none;">Estatística</div><div class="rich-panelbar-content-exterior" style="display: none; width: 100%;"><table cellpadding="0" cellspacing="0" style="height: 100%;" width="100%"><tbody><tr><td class="rich-panelbar-content" style=";overflow:hidden;"><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_142':'formMenu:j_id_jsp_1662367986_142'},'');}return false">
+<div class="itemMenu">Situação dos Discentes</div>
+</a><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_148':'formMenu:j_id_jsp_1662367986_148'},'');}return false">
+<div class="itemMenu">Linha do Tempo</div>
+</a></td></tr></tbody></table></div></div><div class="rich-panelbar rich-panelbar-interior" id="formMenu:j_id_jsp_1662367986_149"><div class="rich-panelbar-header itemMenuHeaderAjuda" style=";">Ajuda</div><div class="rich-panelbar-header-act itemMenuHeaderAjuda" style=";;;;display: none;">Ajuda</div><div class="rich-panelbar-content-exterior" style="display: none; width: 100%;"><table cellpadding="0" cellspacing="0" style="height: 100%;" width="100%"><tbody><tr><td class="rich-panelbar-content" style=";overflow:hidden;"><a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formMenu'),{'formMenu:j_id_jsp_1662367986_150':'formMenu:j_id_jsp_1662367986_150'},'_BLANK');}return false">
+<div class="itemMenu">Manual da Turma Virtual</div>
+</a></td></tr></tbody></table></div></div><input autocomplete="off" id="formMenu:j_id_jsp_1662367986_71_panelBarInput" name="formMenu:j_id_jsp_1662367986_71" type="hidden" value="formMenu:j_id_jsp_1662367986_94"/><script type="text/javascript">new Richfaces.PanelBar('formMenu:j_id_jsp_1662367986_71',{'mousemove':'','items':[{'onleave':'','onenter':'','id':'formMenu:j_id_jsp_1662367986_72'} ,{'onleave':'','onenter':'','id':'formMenu:j_id_jsp_1662367986_94'} ,{'onleave':'','onenter':'','id':'formMenu:j_id_jsp_1662367986_116'} ,{'onleave':'','onenter':'','id':'formMenu:j_id_jsp_1662367986_125'} ,{'onleave':'','onenter':'','id':'formMenu:j_id_jsp_1662367986_141'} ,{'onleave':'','onenter':'','id':'formMenu:j_id_jsp_1662367986_149'} ] ,'ajax':false,'mouseout':'','onclick':'','mouseover':'','onitemchange':'','onitemchanged':''} );</script></div>
+</div>
+
+	
+--<input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<div class="ui-layout-east" id="barraDireita">
+<table cellspacing="0" style="width:100%;border-bottom:1px solid #99BBE8;"><tr><td id="toggleDireita" style="color:#15428B;background:url('/sigaa/ava/img/painel_bg.png');height:24px;text-align:right;font-weight:bold;font-size:8pt;padding-right:5px;"><img src="/sigaa/ava/img/painel_seta_dir.png"/></td></tr></table>
+<style>
+	.progress {
+		margin: 5px 0; 
+		background-image: linear-gradient(to bottom,#ebebeb 0,#f5f5f5 100%); 
+		background-repeat: repeat-x; 
+		height: 19px; 
+		border-radius: 4px; 
+		box-sizing: border-box;
+	}
+	
+	.progress-bar {
+		background: silver; 
+		float:left; 
+		height:100%; 
+		font-size:12px; 
+		line-height: 19px; 
+		color:white; 
+		text-align:center; 
+		box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15); 
+		border-radius:4px;
+	}
+</style>
+<!-- Caixa sobre andamento de aulas. -->
+<div class="rich-stglpanel blocoDireita" id="j_id_jsp_1662367986_152"><script type="text/javascript">SimpleTogglePanelManager.add(new SimpleTogglePanel("j_id_jsp_1662367986_152", 
+            													"true",{onexpand: '',oncollapse: ''}
+            													
+            							 ));</script><form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" id="j_id_jsp_1662367986_152:_form" method="post" name="j_id_jsp_1662367986_152:_form" style="margin:0; padding:0; display: inline;"><div class="rich-stglpanel-header headerBloco" id="j_id_jsp_1662367986_152_header" onclick="SimpleTogglePanelManager.toggleOnClient(event,'j_id_jsp_1662367986_152');"><div class="rich-stglpanel-marker"><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_152_switch_on"><img src="/sigaa/ava/img/painel_seta_cima.png"/></div><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_152_switch_off" style="display: none"><img src="/sigaa/ava/img/painel_seta_baixo.png"/></div></div>Andamento das Aulas </div><div style="display: none;"><input autocomplete="off" id="j_id_jsp_1662367986_152_input" name="j_id_jsp_1662367986_152" type="hidden" value="true"/></div><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/></form><div class="rich-stglpanel-body" id="j_id_jsp_1662367986_152_body">
+<div>
+				Aulas (Ministradas/Total): <i>50 / 64</i>
+</div>
+<div style="width:100%;">
+<div class="progress">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="60" class="progress-bar" role="progressbar" style="width: 78.125%;">
+						
+							78%
+						
+					</div>
+</div>
+<div style="text-align:center; font-size:10px;">% de Carga Horária Ministrada</div>
+</div>
+</div></div><div class="rich-stglpanel blocoDireita" id="j_id_jsp_1662367986_155"><script type="text/javascript">SimpleTogglePanelManager.add(new SimpleTogglePanel("j_id_jsp_1662367986_155", 
+            													"true",{onexpand: '',oncollapse: ''}
+            													
+            							 ));</script><form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" id="j_id_jsp_1662367986_155:_form" method="post" name="j_id_jsp_1662367986_155:_form" style="margin:0; padding:0; display: inline;"><div class="rich-stglpanel-header headerBloco" id="j_id_jsp_1662367986_155_header" onclick="SimpleTogglePanelManager.toggleOnClient(event,'j_id_jsp_1662367986_155');"><div class="rich-stglpanel-marker"><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_155_switch_on"><img src="/sigaa/ava/img/painel_seta_cima.png"/></div><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_155_switch_off" style="display: none"><img src="/sigaa/ava/img/painel_seta_baixo.png"/></div></div>Notícias </div><div style="display: none;"><input autocomplete="off" id="j_id_jsp_1662367986_155_input" name="j_id_jsp_1662367986_155" type="hidden" value="true"/></div><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/></form><div class="rich-stglpanel-body" id="j_id_jsp_1662367986_155_body">
+        
+			
+		
+		
+			
+		
+		
+        
+			
+				02/12/2026 10:25<br/>
+<i>Mudanças nos dias das apresentações </i> <br/>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_158" method="post" name="j_id_jsp_1662367986_158">
+<input name="j_id_jsp_1662367986_158" type="hidden" value="j_id_jsp_1662367986_158"/>
+<input name="id" type="hidden" value="192617168"/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_158'),{'j_id_jsp_1662367986_158:j_id_jsp_1662367986_159':'j_id_jsp_1662367986_158:j_id_jsp_1662367986_159'},'');}return false">(Visualizar)</a><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<br/>
+			
+				02/12/2026 10:25<br/>
+<i>Mudanças nos dias das apresentações </i> <br/>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_158j_id_1" method="post" name="j_id_jsp_1662367986_158j_id_1">
+<input name="j_id_jsp_1662367986_158j_id_1" type="hidden" value="j_id_jsp_1662367986_158j_id_1"/>
+<input name="id" type="hidden" value="192617165"/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_158j_id_1'),{'j_id_jsp_1662367986_158j_id_1:j_id_jsp_1662367986_159j_id_1':'j_id_jsp_1662367986_158j_id_1:j_id_jsp_1662367986_159j_id_1'},'');}return false">(Visualizar)</a><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<br/>
+			
+				30/11/2026 11:33<br/>
+<i>Dia e ordem das apresentações </i> <br/>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_158j_id_2" method="post" name="j_id_jsp_1662367986_158j_id_2">
+<input name="j_id_jsp_1662367986_158j_id_2" type="hidden" value="j_id_jsp_1662367986_158j_id_2"/>
+<input name="id" type="hidden" value="192576242"/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_158j_id_2'),{'j_id_jsp_1662367986_158j_id_2:j_id_jsp_1662367986_159j_id_2':'j_id_jsp_1662367986_158j_id_2:j_id_jsp_1662367986_159j_id_2'},'');}return false">(Visualizar)</a><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<br/>
+			
+				24/11/2026 11:41<br/>
+<i>Retorno de aula em 30/11 </i> <br/>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_158j_id_3" method="post" name="j_id_jsp_1662367986_158j_id_3">
+<input name="j_id_jsp_1662367986_158j_id_3" type="hidden" value="j_id_jsp_1662367986_158j_id_3"/>
+<input name="id" type="hidden" value="192490264"/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_158j_id_3'),{'j_id_jsp_1662367986_158j_id_3:j_id_jsp_1662367986_159j_id_3':'j_id_jsp_1662367986_158j_id_3:j_id_jsp_1662367986_159j_id_3'},'');}return false">(Visualizar)</a><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<br/>
+			
+				24/11/2026 11:37<br/>
+<i>Sobre o projeto da unidade 3 </i> <br/>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_158j_id_4" method="post" name="j_id_jsp_1662367986_158j_id_4">
+<input name="j_id_jsp_1662367986_158j_id_4" type="hidden" value="j_id_jsp_1662367986_158j_id_4"/>
+<input name="id" type="hidden" value="192490221"/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_158j_id_4'),{'j_id_jsp_1662367986_158j_id_4:j_id_jsp_1662367986_159j_id_4':'j_id_jsp_1662367986_158j_id_4:j_id_jsp_1662367986_159j_id_4'},'');}return false">(Visualizar)</a><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<br/>
+</div></div><div class="rich-stglpanel blocoDireita" id="j_id_jsp_1662367986_160"><script type="text/javascript">SimpleTogglePanelManager.add(new SimpleTogglePanel("j_id_jsp_1662367986_160", 
+            													"true",{onexpand: '',oncollapse: ''}
+            													
+            							 ));</script><form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" id="j_id_jsp_1662367986_160:_form" method="post" name="j_id_jsp_1662367986_160:_form" style="margin:0; padding:0; display: inline;"><div class="rich-stglpanel-header headerBloco" id="j_id_jsp_1662367986_160_header" onclick="SimpleTogglePanelManager.toggleOnClient(event,'j_id_jsp_1662367986_160');"><div class="rich-stglpanel-marker"><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_160_switch_on"><img src="/sigaa/ava/img/painel_seta_cima.png"/></div><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_160_switch_off" style="display: none"><img src="/sigaa/ava/img/painel_seta_baixo.png"/></div></div>Enquete </div><div style="display: none;"><input autocomplete="off" id="j_id_jsp_1662367986_160_input" name="j_id_jsp_1662367986_160" type="hidden" value="true"/></div><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/></form><div class="rich-stglpanel-body" id="j_id_jsp_1662367986_160_body">
+<center>Nenhuma enquete encontrada</center>
+</div></div><div class="rich-stglpanel blocoDireita" id="j_id_jsp_1662367986_170"><script type="text/javascript">SimpleTogglePanelManager.add(new SimpleTogglePanel("j_id_jsp_1662367986_170", 
+            													"true",{onexpand: '',oncollapse: ''}
+            													
+            							 ));</script><form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" id="j_id_jsp_1662367986_170:_form" method="post" name="j_id_jsp_1662367986_170:_form" style="margin:0; padding:0; display: inline;"><div class="rich-stglpanel-header headerBloco" id="j_id_jsp_1662367986_170_header" onclick="SimpleTogglePanelManager.toggleOnClient(event,'j_id_jsp_1662367986_170');"><div class="rich-stglpanel-marker"><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_170_switch_on"><img src="/sigaa/ava/img/painel_seta_cima.png"/></div><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_170_switch_off" style="display: none"><img src="/sigaa/ava/img/painel_seta_baixo.png"/></div></div>Atividades </div><div style="display: none;"><input autocomplete="off" id="j_id_jsp_1662367986_170_input" name="j_id_jsp_1662367986_170" type="hidden" value="true"/></div><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/></form><div class="rich-stglpanel-body" id="j_id_jsp_1662367986_170_body">
+<ul class="menu-direita">
+<li style="list-style:none !important; margin-left:0px !important;">
+<span class="data">02/12</span>
+<span class="descricao">Nova Notícia: Mudanças nos dias das apresentações </span>
+</li>
+<li style="list-style:none !important; margin-left:0px !important;">
+<span class="data">02/12</span>
+<span class="descricao">Nova Notícia: Mudanças nos dias das apresentações </span>
+</li>
+<li style="list-style:none !important; margin-left:0px !important;">
+<span class="data">30/11</span>
+<span class="descricao">Nova Notícia: Dia e ordem das apresentações </span>
+</li>
+<li style="list-style:none !important; margin-left:0px !important;">
+<span class="data">30/11</span>
+<span class="descricao">Nova tarefa: Apresentação unidade 3 </span>
+</li>
+<li style="list-style:none !important; margin-left:0px !important;">
+<span class="data">24/11</span>
+<span class="descricao">Nova Notícia: Retorno de aula em 30/11 </span>
+</li>
+</ul>
+</div></div><div class="rich-stglpanel blocoDireita" id="j_id_jsp_1662367986_173"><script type="text/javascript">SimpleTogglePanelManager.add(new SimpleTogglePanel("j_id_jsp_1662367986_173", 
+            													"true",{onexpand: '',oncollapse: ''}
+            													
+            							 ));</script><form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" id="j_id_jsp_1662367986_173:_form" method="post" name="j_id_jsp_1662367986_173:_form" style="margin:0; padding:0; display: inline;"><div class="rich-stglpanel-header headerBloco" id="j_id_jsp_1662367986_173_header" onclick="SimpleTogglePanelManager.toggleOnClient(event,'j_id_jsp_1662367986_173');"><div class="rich-stglpanel-marker"><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_173_switch_on"><img src="/sigaa/ava/img/painel_seta_cima.png"/></div><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_173_switch_off" style="display: none"><img src="/sigaa/ava/img/painel_seta_baixo.png"/></div></div>Avaliações </div><div style="display: none;"><input autocomplete="off" id="j_id_jsp_1662367986_173_input" name="j_id_jsp_1662367986_173" type="hidden" value="true"/></div><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/></form><div class="rich-stglpanel-body" id="j_id_jsp_1662367986_173_body">
+<ul class="menu-direita">
+<li style="text-align: center; list-style:none !important; margin-left:0px !important"><span class="data">23/09 M34</span><br/> <span class="descricao">Prova 1 grafos</span> </li>
+<li style="text-align: center; list-style:none !important; margin-left:0px !important"><span class="data">04/11 M34</span><br/> <span class="descricao">Prova unidade 2</span> </li>
+</ul>
+</div></div><div class="rich-stglpanel blocoDireita" id="j_id_jsp_1662367986_176"><script type="text/javascript">SimpleTogglePanelManager.add(new SimpleTogglePanel("j_id_jsp_1662367986_176", 
+            													"true",{onexpand: '',oncollapse: ''}
+            													
+            							 ));</script><form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" id="j_id_jsp_1662367986_176:_form" method="post" name="j_id_jsp_1662367986_176:_form" style="margin:0; padding:0; display: inline;"><div class="rich-stglpanel-header headerBloco" id="j_id_jsp_1662367986_176_header" onclick="SimpleTogglePanelManager.toggleOnClient(event,'j_id_jsp_1662367986_176');"><div class="rich-stglpanel-marker"><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_176_switch_on"><img src="/sigaa/ava/img/painel_seta_cima.png"/></div><div class="rich-stglpnl-marker" id="j_id_jsp_1662367986_176_switch_off" style="display: none"><img src="/sigaa/ava/img/painel_seta_baixo.png"/></div></div>Mensagens dos Fóruns </div><div style="display: none;"><input autocomplete="off" id="j_id_jsp_1662367986_176_input" name="j_id_jsp_1662367986_176" type="hidden" value="true"/></div><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/></form><div class="rich-stglpanel-body" id="j_id_jsp_1662367986_176_body">
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_179" method="post" name="j_id_jsp_1662367986_179">
+<input name="j_id_jsp_1662367986_179" type="hidden" value="j_id_jsp_1662367986_179"/>
+<div id="mensagemForum" style="border-bottom: 1px solid #C4D2EB;margin-bottom: 10px">
+<span class="data">23/11</span>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179'),{'j_id_jsp_1662367986_179:j_id_jsp_1662367986_180':'j_id_jsp_1662367986_179:j_id_jsp_1662367986_180'},'');}return false">Re: Definição de grupos para projetos unidade 3</a>
+<br/>
+<span class="data"> Enviada por: </span> <span style="font-size: 0.8em">DANILO DA VASCONCELOS FERRAZ</span>
+<br/><br/>
+<i>Olá, alguém interessado em fazer o projeto com o tema Cobertura de vértices aplicada a jogos?</i>
+<br/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179'),{'j_id_jsp_1662367986_179:j_id_jsp_1662367986_182':'j_id_jsp_1662367986_179:j_id_jsp_1662367986_182'},'');}return false">
+							leia mais...
+							
+						</a>
+<br/><br/>
+</div>
+<input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_179j_id_1" method="post" name="j_id_jsp_1662367986_179j_id_1">
+<input name="j_id_jsp_1662367986_179j_id_1" type="hidden" value="j_id_jsp_1662367986_179j_id_1"/>
+<div id="mensagemForum" style="border-bottom: 1px solid #C4D2EB;margin-bottom: 10px">
+<span class="data">18/11</span>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179j_id_1'),{'j_id_jsp_1662367986_179j_id_1:j_id_jsp_1662367986_180j_id_1':'j_id_jsp_1662367986_179j_id_1:j_id_jsp_1662367986_180j_id_1'},'');}return false">Re: Re: Definição de grupos para projetos unidade 3</a>
+<br/>
+<span class="data"> Enviada por: </span> <span style="font-size: 0.8em">PORTO ROCHA DIAS</span>
+<br/><br/>
+<i>opa, a vaga ainda está aberta? se estiver posso participar?</i>
+<br/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179j_id_1'),{'j_id_jsp_1662367986_179j_id_1:j_id_jsp_1662367986_182j_id_1':'j_id_jsp_1662367986_179j_id_1:j_id_jsp_1662367986_182j_id_1'},'');}return false">
+							leia mais...
+							
+						</a>
+<br/><br/>
+</div>
+<input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_179j_id_2" method="post" name="j_id_jsp_1662367986_179j_id_2">
+<input name="j_id_jsp_1662367986_179j_id_2" type="hidden" value="j_id_jsp_1662367986_179j_id_2"/>
+<div id="mensagemForum" style="border-bottom: 1px solid #C4D2EB;margin-bottom: 10px">
+<span class="data">18/11</span>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179j_id_2'),{'j_id_jsp_1662367986_179j_id_2:j_id_jsp_1662367986_180j_id_2':'j_id_jsp_1662367986_179j_id_2:j_id_jsp_1662367986_180j_id_2'},'');}return false">Re: Definição de grupos para projetos unidade 3</a>
+<br/>
+<span class="data"> Enviada por: </span> <span style="font-size: 0.8em">ENZO TAINA DE RIBEIRO</span>
+<br/><br/>
+<i>Procurando mais um integrante para o grupo de Aplicação de grafos em segmentação de imagens. Ass: ...</i>
+<br/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179j_id_2'),{'j_id_jsp_1662367986_179j_id_2:j_id_jsp_1662367986_182j_id_2':'j_id_jsp_1662367986_179j_id_2:j_id_jsp_1662367986_182j_id_2'},'');}return false">
+							leia mais...
+							
+						</a>
+<br/><br/>
+</div>
+<input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_179j_id_3" method="post" name="j_id_jsp_1662367986_179j_id_3">
+<input name="j_id_jsp_1662367986_179j_id_3" type="hidden" value="j_id_jsp_1662367986_179j_id_3"/>
+<div id="mensagemForum" style="border-bottom: 1px solid #C4D2EB;margin-bottom: 10px">
+<span class="data">16/11</span>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179j_id_3'),{'j_id_jsp_1662367986_179j_id_3:j_id_jsp_1662367986_180j_id_3':'j_id_jsp_1662367986_179j_id_3:j_id_jsp_1662367986_180j_id_3'},'');}return false">Re: Re: Re: Definição de grupos para projetos unidade 3</a>
+<br/>
+<span class="data"> Enviada por: </span> <span style="font-size: 0.8em">FERRAZ SIQUEIRA DE RIBEIRO</span>
+<br/><br/>
+<i>Peixoto, entra nesse grupo e manda o nome completo de vocês para eu mandar para o ...</i>
+<br/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179j_id_3'),{'j_id_jsp_1662367986_179j_id_3:j_id_jsp_1662367986_182j_id_3':'j_id_jsp_1662367986_179j_id_3:j_id_jsp_1662367986_182j_id_3'},'');}return false">
+							leia mais...
+							
+						</a>
+<br/><br/>
+</div>
+<input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_179j_id_4" method="post" name="j_id_jsp_1662367986_179j_id_4">
+<input name="j_id_jsp_1662367986_179j_id_4" type="hidden" value="j_id_jsp_1662367986_179j_id_4"/>
+<div id="mensagemForum" style="">
+<span class="data">14/11</span>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179j_id_4'),{'j_id_jsp_1662367986_179j_id_4:j_id_jsp_1662367986_180j_id_4':'j_id_jsp_1662367986_179j_id_4:j_id_jsp_1662367986_180j_id_4'},'');}return false">Re: Re: Definição de grupos para projetos unidade 3</a>
+<br/>
+<span class="data"> Enviada por: </span> <span style="font-size: 0.8em">PEIXOTO PIETRA LARA VASCONCELOS</span>
+<br/><br/>
+<i>Opa ferraz, eu e um amigo temos interrese</i>
+<br/>
+<a href="#" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('j_id_jsp_1662367986_179j_id_4'),{'j_id_jsp_1662367986_179j_id_4:j_id_jsp_1662367986_182j_id_4':'j_id_jsp_1662367986_179j_id_4:j_id_jsp_1662367986_182j_id_4'},'');}return false">
+							leia mais...
+							
+						</a>
+<br/><br/>
+</div>
+<input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form></div></div>
+</div>
+<div class="ui-layout-north" id="cabecalho" style="overflow:visible;">
+<div id="info-sistema">
+<h1> <span>UFRN - SIGAA -</span></h1>
+<h3>Sistema Integrado de Gestão de Atividades Acadêmicas</h3>
+<div class="dir">
+<span class="ajuda-link" style="padding: 0 5px; margin: 0 5px; padding: 0 5px; position: absolute; right: 0; padding-right: 250px;">
+<a alt="Ajuda" href="https://docs.info.ufrn.br/doku.php?id=suporte:sigaa:visao_geral" style="font-weight: bolder; border-right: 1px solid #D99C44; padding-right: 8px;" target="_blank" title="Ajuda">
+								Ajuda?
+							</a>
+</span>
+<span class="relogioAva" id="relogioAva"></span>
+<div id="tempoSessao"></div>
+<span class="sair-sistema" id="sair-sistema">
+<a href="/sigaa/logar.do?dispatch=logOff">SAIR</a>
+</span>
+</div>
+</div>
+<div style="position:relative;">
+<div id="painel-usuario" style="height: 20px;position:absolute;z-index:888;top:23px;right:5px;border:1px solid #99BBE8;display:none;">
+<div style="position:absolute;top:-4px;right:-1px;height:4px;background:#FFF;width:24px;border-right:1px solid #99BBE8;"></div>
+<div id="menu-usuario" style="background:#FFF;">
+<ul>
+<li class="modulos">
+<span id="modulos">
+<a href="#" onclick="return exibirMenuModulos ();"> Módulos </a>
+</span>
+</li>
+<li class="caixa-postal"><a accesskey="C" href="/sigaa/abrirCaixaPostal.jsf?sistema=2">Caixa Postal</a></li>
+<li class="chamado">
+<a href="javascript://nop/" onclick="alert('Caro aluno, em caso de dúvidas em relação ao uso do SIGAA, recorra à coordenação do seu curso.\nEm caso de erro, envie uma mensagem para pessoa2@example.com (não esquecendo de informar seu número de matrícula).');">Abrir Chamado</a>
+</li>
+<li class="ajuda">
+<a href="/sigaa/manuais/index.jsp" id="show-ajuda"> Ajuda </a>
+</li>
+<li class="menus">
+<a href="/sigaa/verPortalDiscente.do">Menu Discente</a>
+</li>
+<li class="dados-pessoais">
+<a href="https://caus.ufrn.br/home/usuario/recuperar-senha" target="_blank">Alterar senha</a>
+</li>
+</ul>
+</div>
+<div style="position:absolute;bottom:-6px;height:5px;width:100%;background:url('/sigaa/ava/img/sombrasubmenu.png');"></div>
+</div>
+<div class="dados-menu" id="painelDadosUsuario" style="position:relative;margin-left:3px;height:23px;vertical-align:middle;padding-right:3px;border-right:1px solid #666666;margin-top:2px;margin-right:3px;">
+<p style="font-weight:bold;font-size:7pt;">
+							
+								CASTRO MIRANDA DAVI PINHEIRO DE TALES
+								
+					 			
+					 				<a href="/sigaa/escolhaVinculo.do?dispatch=listar" style="font-size:6pt;">
+<img alt="Alterar vínculo" src="/shared/img/group_go.png" style="width:10px;" title="Alterar vínculo"/>
+					 				Alterar Vínculo
+					 				</a>
+</p>
+<div style="font-size:6pt;">
+							CENTRO DE CIÊNCIAS EXATAS E DA TERRA
+							 (12.00)
+							
+							
+							
+								- Semestre atual: <strong style="font-weight:bold;">2026.2</strong>
+</div>
+</div>
+<div class="dados-menu" id="nomeTurma" style="position:relative;vertical-align:middle;padding-top:3px;">
+<p id="linkCodigoTurma" style="display:inline;font-weight:bold;" title="24M34 (10/08/2026 - 11/12/2026), 247M34 (12/12/2026 - 19/12/2026)">DIM0549 - </p>
+<p id="linkNomeTurma" style="display:inline;font-weight:bold;" title="24M34 (10/08/2026 - 11/12/2026), 247M34 (12/12/2026 - 19/12/2026)">GRAFOS</p>
+<p id="linkPeriodoTurma" style="display:inline;font-weight:bold;" title="24M34 (10/08/2026 - 11/12/2026), 247M34 (12/12/2026 - 19/12/2026)">
+<span title="24M34 (10/08/2026 - 11/12/2026), 247M34 (12/12/2026 - 19/12/2026)">
+					 		- T01
+					 		</span>
+<!-- Isso foi feito para evitar espa&#231;os extras entre os par&#234;nteses -->
+					(2026.2)
+					 </p>
+</div>
+<div class="naoImprimir" id="menuTurmaVirtual" style="position:absolute;right:5px;top:4px;">
+<form action="" id="formAcessarMenu" method="get" style="display:none;">
+<input id="botaoAcessarMenu" style="display:none;" type="submit"/>
+</form>
+<script>
+						function voltarPortalDiscente() {
+							if(aguardandoProcessamento) {
+								return false;
+							} else {
+								prevenirDuploClique();
+								return clicarLinkMenu ('verPortalDiscente');
+							}
+						}
+						function clicarLinkMenu (endereco){
+							J("#formAcessarMenu").attr("action", "/sigaa/"+endereco+".do");
+							J("#formAcessarMenu").submit();
+							return false;
+						}
+
+						function exibirPaginados () {
+							J("#formAcoesTurma\\:linkExibirPaginados").click();
+							return false;
+						}
+
+						function exibirEmLista () {
+							J("#formAcoesTurma\\:linkExibirEmLista").click();
+							return false;
+						}
+					</script>
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="formAcoesTurma" method="post" name="formAcoesTurma" style="text-align:right;">
+<input name="formAcoesTurma" type="hidden" value="formAcoesTurma"/>
+<a href="#" id="formAcoesTurma:linkExibirPaginados" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formAcoesTurma'),{'formAcoesTurma:linkExibirPaginados':'formAcoesTurma:linkExibirPaginados','paginados':'true'},'');}return false" style="display:none;"></a><a href="#" id="formAcoesTurma:linkExibirEmLista" onclick="if(typeof jsfcljs == 'function'){jsfcljs(document.getElementById('formAcoesTurma'),{'formAcoesTurma:linkExibirEmLista':'formAcoesTurma:linkExibirEmLista'},'');}return false" style="display:none;"></a><button id="formAcoesTurma:botaoPortalDiscente" name="formAcoesTurma:botaoPortalDiscente" onclick="return voltarPortalDiscente();;null" style="height:20px;margin:0px;border-radius:5px 0px 0px 5px;padding-left:0px;width:25px;border-right:0px;" title="Menu Discente" type="submit">pf-button</button><script type="text/javascript">widget_formAcoesTurma_botaoPortalDiscente = new PrimeFaces.widget.CommandButton('formAcoesTurma:botaoPortalDiscente', {text:false,icons:{primary:'botaoPortal'}});</script><button id="formAcoesTurma:botaoImprimir" name="formAcoesTurma:botaoImprimir" onclick="imprimir();;PrimeFaces.ajax.AjaxRequest('/sigaa/ava/FrequenciaAluno/mapa.jsf',{formId:'formAcoesTurma',global:true},{'formAcoesTurma:botaoImprimir':'formAcoesTurma:botaoImprimir'});return false;" style="height:20px;margin:0px;border-radius:0px;padding-left:0px;width:25px;border-right:0px;" title="Imprimir página" type="submit">pf-button</button><script type="text/javascript">widget_formAcoesTurma_botaoImprimir = new PrimeFaces.widget.CommandButton('formAcoesTurma:botaoImprimir', {text:false,icons:{primary:'botaoImprimir'}});</script><button id="formAcoesTurma:visualizarPaginadas" name="formAcoesTurma:visualizarPaginadas" onclick="return exibirPaginados();;null" style="height:20px;margin:0px;margin-right:5px;border-radius:0px 5px 5px 0px;padding-left:0px;width:25px;" title="Visualizar aulas paginadas" type="submit">pf-button</button><script type="text/javascript">widget_formAcoesTurma_visualizarPaginadas = new PrimeFaces.widget.CommandButton('formAcoesTurma:visualizarPaginadas', {text:false,icons:{primary:'botaoAulasPaginadas'}});</script><button id="formAcoesTurma:botaoTrocarTurma" name="formAcoesTurma:botaoTrocarTurma" onclick="dialogTurmas.show();;PrimeFaces.ajax.AjaxRequest('/sigaa/ava/FrequenciaAluno/mapa.jsf',{formId:'formAcoesTurma',global:true},{'formAcoesTurma:botaoTrocarTurma':'formAcoesTurma:botaoTrocarTurma'});return false;" style="height:20px;margin:0px;border-radius:5px 0px 0px 5px;border-right:0px;" title="Trocar de turma" type="submit">Trocar de Turma</button><script type="text/javascript">widget_formAcoesTurma_botaoTrocarTurma = new PrimeFaces.widget.CommandButton('formAcoesTurma:botaoTrocarTurma', {text:true,icons:{primary:'botaoTrocarTurma'}});</script><button id="formAcoesTurma:botaoExibirOpcoes" name="formAcoesTurma:botaoExibirOpcoes" onclick="toggleSubMenuTurma();return false;;PrimeFaces.ajax.AjaxRequest('/sigaa/ava/FrequenciaAluno/mapa.jsf',{formId:'formAcoesTurma',global:true},{'formAcoesTurma:botaoExibirOpcoes':'formAcoesTurma:botaoExibirOpcoes'});return false;" style="height:20px;margin:0px;border-radius:0px 5px 5px 0px;padding-left:0px;width:26px;" title="Opções" type="submit">pf-button</button><script type="text/javascript">widget_formAcoesTurma_botaoExibirOpcoes = new PrimeFaces.widget.CommandButton('formAcoesTurma:botaoExibirOpcoes', {text:false,icons:{primary:'botaoOpcoesTurma'}});</script><input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+<input id="auxEsconderSubMenu" onblur="setTimeout(function () {podeAlternarSubMenu=false;escondeSubMenu();}, 100);" style="width:1px;height:1px;border:none;background:none;color:none;"/>
+</div>
+</div>
+</div>
+<!-- INICIO bot&#227;o de sinfo-assistente -->
+<!-- FIM bot&#227;o de sinfo-assistente -->
+<script type="text/javascript">
+
+function imprimir() {
+
+	var conteudo = jQuery("#conteudo").html();
+	J('#baseLayout').css('display', 'none');
+	J('body').css("background", "#FFF");
+	
+	var cabecalhoImpressao = "<div style='background-color: #404E82;border-bottom: 3px solid #E1B26E;color: white;padding: 2px 4px 0 4px;'><span>UFRN - SIGAA -</span> Sistema Integrado de Gest&#227;o de Atividades Acad&#234;micas</div>";
+	var nomeTurma = "<div style='padding:10px;margin-bottom:10px;border-bottom:1px solid #99BBE8;font-weight:bold;font-size:10pt;background:#DFE8F6;'>Turma: DIM0549 - GRAFOS (2026.2 - T01)</div>";
+
+	var botaoCancelar = "<div class='naoImprimir' style='width:210px;margin: 0 auto;margin-bottom:30px;'>"+
+							"<label>"+
+								"<span class='botao-pequeno'style='text-align:center' onclick='cancelarPrint();'>"+
+									"<a style='margin-left:-12px;'>Voltar para Turma<a/>"+
+								"</span>"+
+							"</label></div>";						
+	
+	J('body').append("<div id='impressao' style='clear:both;background:#FFF;margin:0px;padding:0px;height:100%;width:100%;'></div>");
+	J('#impressao').css('display', 'block');
+	J('#impressao').html(cabecalhoImpressao + nomeTurma + botaoCancelar + conteudo);
+	window.print();
+	return false;
+} 
+
+function cancelarPrint() {
+	document.location.href = '/sigaa/ava/index.jsf'
+}
+
+
+var aviso = J("#MensagemCarregamento");
+aviso.hide();
+
+function permitirEscolhaTurma() {
+	
+	var turmas = J(".linkTurma");
+	
+	turmas.each(function() {
+		J(this).hide();
+	} );
+
+	aviso.show();
+}
+
+</script>
+<div class="ui-layout-center" id="conteudo">
+<div id="scroll-wrapper">
+<form action="/sigaa/ava/FrequenciaAluno/mapa.jsf" enctype="application/x-www-form-urlencoded" id="j_id_jsp_1662367986_297" method="post" name="j_id_jsp_1662367986_297">
+<input name="j_id_jsp_1662367986_297" type="hidden" value="j_id_jsp_1662367986_297"/>
+<fieldset>
+<legend> Mapa de Frequências </legend>
+<div class="descricaoOperacao">
+<b>Caro discente,</b>
+<br/><br/>
+					Segundo as normas vigentes do regulamento de graduação, o aluno será considerado aprovado, no que diz respeito à assiduidade, se satisfizer a qualquer uma das duas condições a seguir: 
+					<br/><br/>
+					- Tiver presença em um número de aulas igual ou superior a 75.0% da carga horária do componente curricular. 
+					<br/>
+					- Tiver presença em 75.0% ou mais das aulas ministradas (o professor deve lançar 90% da frequência).
+					<br/><br/>
+					A porcentagem é calculada levando em consideração que uma aula dura  50 minutos.
+				</div>
+<table class="listing" style="width: 300px">
+<thead>
+<tr><th style="text-align:center;">Data</th><th style="text-align:left;">Situação</th></tr>
+</thead>
+<tbody>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										10/08/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									2 Falta(s)
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										12/08/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										17/08/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										19/08/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										31/08/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										02/09/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										09/09/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									2 Falta(s)
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										14/09/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										16/09/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										21/09/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										23/09/2026
+									</td>
+<td style="text-align:left;" width="50%">
+<span style="color: red;">Não Registrada</span>
+</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										28/09/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										30/09/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										05/10/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										07/10/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										14/10/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										19/10/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										21/10/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										26/10/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										28/10/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										04/11/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										18/11/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									2 Falta(s)
+									
+									
+								</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										23/11/2026
+									</td>
+<td style="text-align:left;" width="50%">
+<span style="color: red;">Não Registrada</span>
+</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										25/11/2026
+									</td>
+<td style="text-align:left;" width="50%">
+<span style="color: red;">Não Registrada</span>
+</td>
+</tr>
+<tr class="linhaPar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										30/11/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+<tr class="linhaImpar">
+<td class="first" style="text-align:center;border-right: 1px solid #DEDFE3" width="50%">
+										02/12/2026
+									</td>
+<td style="text-align:left;" width="50%">
+									
+									Presente
+									
+									
+								</td>
+</tr>
+</tbody>
+</table>
+<div class="botoes-show">
+<b>Presenças Registradas:</b> 59<br/>
+<br/>
+<br/>
+<span><b>Número de Aulas com Registro de Frequência:</b> 65</span><br/>
+<b>Porcentagem de Frequência em relação as Aulas com Registro de Frequência:</b> 90%
+						
+						
+					
+					<br/>
+<br/>
+<b>Número de Aulas definidas pela CH do Componente:</b> 72<br/>
+<b>Porcentagem de Frequência em relação a CH:</b> 81%
+						
+					
+					
+				
+					
+				
+				
+				
+			</div>
+</fieldset>
+<input id="javax.faces.ViewState" name="javax.faces.ViewState" type="hidden" value="j_id13"/>
+</form>
+</div>
+</div>
+<div class="ui-layout-south" id="rodape">
+<p>	SIGAA | Superintendência de Tecnologia da Informação - (84) 3342 2210 | Copyright © 2006-2026 - UFRN - sigaa06-producao.info.ufrn.br.sigaa06-producao
+			
+			 
+				 - <a href="#" onclick="javascript:versao();return false;" style="color:#FFF;">v4.20.14</a>
+</p>
+</div>
+<script>
+			J(document).ready(function (){
+				esconderLoading();
+			});
+	
+			if (YAHOO.util.Event == null)
+				YAHOO.util.Event = YahooEvent;
+		</script>
+<div id="mensagem">
+<div class="x-window-header"></div>
+<div class="x-window-body"></div>
+</div>
+</div>
+<script charset="UTF-8" type="text/javascript">
+				function versao(){
+					var msg='';
+					msg+='SIGAA 4.20.14,  publicado em: 02/12/2026 02:34\n\n';
+					msg+='Depend\u00eancias:\n';
+					msg+='Arquitetura 5.4.0\n';
+					msg+='Entidades Comuns 3.3.0\n';
+					msg+='Servicos Integrados 3.3.0\n';
+					msg+='SharedResources 3.2.0\n';
+					msg+='Servicos Remoto Biblioteca null\n';
+					msg+='SIGAA Mobile Objects 1.0.0\n\n';
+					msg+='Copyright SINFO/UFRN';
+					alert(msg);
+				}
+			</script>
+<script>
+	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+	
+	  ga('create', 'UA-4564254-24', 'auto');
+	  ga('send', 'pageview');
+	
+	</script>
+<!-- MYFACES JAVASCRIPT -->
+</body>
+</html>
+<script src="/sigaa/ava/javascript/iscroll.js" type="application/javascript"></script>
+<script type="text/javascript">
+var ua = navigator.userAgent.toLowerCase();
+if (ua.indexOf('android') != -1 || ua.indexOf('ipad') != -1 || ua.indexOf('ipod') != -1 || ua.indexOf('iphone') != -1) { // identifica a requisi&#231;&#227;o atrav&#233;s de um dispositivo m&#243;vel (smartphone ou tablet)
+	var myScroll;
+	function loaded() {
+		setTimeout(function () {
+			myScroll = new IScroll('#conteudo', { zoom: true, preventDefault: false, eventPassthrough:false });
+		}, 100);
+	}
+	window.addEventListener('load', loaded, false);
+}
+</script>

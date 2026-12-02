@@ -1,0 +1,26 @@
+[
+  {
+    "file": "list.html",
+    "method": "POST",
+    "url": "https://sigaa.ufrn.br/sigaa/ava/index.jsf",
+    "params": [
+      [
+        "formMenu",
+        "formMenu"
+      ],
+      [
+        "formMenu:j_id_jsp_1879301362_71",
+        "formMenu:j_id_jsp_1879301362_125"
+      ],
+      [
+        "javax.faces.ViewState",
+        "j_id14"
+      ],
+      [
+        "formMenu:j_id_jsp_1879301362_128",
+        "formMenu:j_id_jsp_1879301362_128"
+      ]
+    ],
+    "title": "SIGAA - Sistema Integrado de Gestão de Atividades Acadêmicas"
+  }
+]

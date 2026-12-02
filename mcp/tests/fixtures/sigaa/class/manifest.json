@@ -1,0 +1,26 @@
+[
+  {
+    "file": "home.html",
+    "method": "POST",
+    "url": "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf",
+    "params": [
+      [
+        "form_acessarTurmaVirtual",
+        "form_acessarTurmaVirtual"
+      ],
+      [
+        "javax.faces.ViewState",
+        "j_id10"
+      ],
+      [
+        "form_acessarTurmaVirtual:j_id_jsp_340461267_483",
+        "form_acessarTurmaVirtual:j_id_jsp_340461267_483"
+      ],
+      [
+        "frontEndIdTurma",
+        "13472A842F5C7114B2C1E9DF8A9B1E80811987F4"
+      ]
+    ],
+    "title": "SIGAA - Sistema Integrado de Gestão de Atividades Acadêmicas"
+  }
+]

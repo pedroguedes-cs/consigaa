@@ -1,0 +1,50 @@
+[
+  {
+    "file": "list.html",
+    "method": "POST",
+    "url": "https://sigaa.ufrn.br/sigaa/ava/index.jsf",
+    "params": [
+      [
+        "formMenu",
+        "formMenu"
+      ],
+      [
+        "formMenu:j_id_jsp_1879301362_71",
+        "formMenu:j_id_jsp_1879301362_72"
+      ],
+      [
+        "javax.faces.ViewState",
+        "j_id5"
+      ],
+      [
+        "formMenu:j_id_jsp_1879301362_88",
+        "formMenu:j_id_jsp_1879301362_88"
+      ]
+    ],
+    "title": "SIGAA - Sistema Integrado de Gestão de Atividades Acadêmicas"
+  },
+  {
+    "file": "opened.html",
+    "method": "POST",
+    "url": "https://sigaa.ufrn.br/sigaa/ava/NoticiaTurma/listar.jsf",
+    "params": [
+      [
+        "j_id_jsp_1822169438_297",
+        "j_id_jsp_1822169438_297"
+      ],
+      [
+        "javax.faces.ViewState",
+        "j_id7"
+      ],
+      [
+        "j_id_jsp_1822169438_297:j_id_jsp_1822169438_300j_id_3",
+        "j_id_jsp_1822169438_297:j_id_jsp_1822169438_300j_id_3"
+      ],
+      [
+        "id",
+        "192490264"
+      ]
+    ],
+    "title": "SIGAA - Sistema Integrado de Gestão de Atividades Acadêmicas"
+  }
+]
