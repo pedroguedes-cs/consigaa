@@ -1,7 +1,7 @@
 """Turns a SIGAA HAR recording into HTML pages that are safe to publish as fixtures.
 
 Usage:
-    uv run python tools/sanitize_har.py recording.har --out tests/fixtures/sigaa/portal
+    uv run python recording/sanitize_har.py recording.har --out tests/fixtures/sigaa/portal
 
 Only SIGAA's HTML pages are written, plus a manifest.json describing the
 requests that produced them. Passwords, cookies and tokens never reach the
@@ -43,12 +43,14 @@ NAME_LABELS = {
     "discente:", "aluno:", "aluno(a):",
 }
 MATRICULA_LABELS = {"matrícula:"}
+CODE_LABELS = ("código de verificação",)
 INDICE_LABELS = {"mc:", "ira:", "mcn:", "iech:", "iepl:", "iea:", "iean:", "ispl:", "iechp:"}
 NAME_HEADERS = {"nome", "discente", "aluno", "aluno(a)"}
 MATRICULA_HEADERS = {"matrícula"}
 GRADE_HEADER = re.compile(
     r"^(unid\.?\s*\d+|\d+ª?\s*unid.*|reposição|resultado|média.*|nota.*|n\d+|recupera.*)$", re.I
 )
+STUDENT_MENU_FORM = "menu:form_menu_discente"
 ID_ATTRS = {"idusuario", "identrada", "idpessoa", "iddiscente", "cpf"}
 NAME_ATTRS = {"nome"}
 LOGIN_ATTRS = {"login"}
@@ -68,6 +70,7 @@ class Page:
     soup: BeautifulSoup
     grade_nodes: list[NavigableString] = field(default_factory=list)
     indice_nodes: list[NavigableString] = field(default_factory=list)
+    code_nodes: list[NavigableString] = field(default_factory=list)
     id_attrs: list[tuple[Tag, str]] = field(default_factory=list)
 
 
@@ -77,6 +80,7 @@ class Findings:
     logins: set[str] = field(default_factory=set)
     emails: set[str] = field(default_factory=set)
     matriculas: set[str] = field(default_factory=set)
+    ids: set[str] = field(default_factory=set)
 
 
 def norm(text: str) -> str:
@@ -201,6 +205,8 @@ def find_in_text(page: Page, found: Findings) -> None:
             found.matriculas.add(value)
         elif label in INDICE_LABELS and NUMBER.match(value):
             page.indice_nodes.append(following)
+        elif label.endswith(CODE_LABELS) and value:
+            page.code_nodes.append(following)
     for node in text_nodes(page.soup, include_code=True):
         find_patterns(str(node), found)
 
@@ -262,11 +268,15 @@ def find_in_tags(page: Page, found: Findings) -> None:
             elif attr in LOGIN_ATTRS and value.strip():
                 found.logins.add(value.strip())
             find_patterns(value, found)
+        if tag.name == "input" and tag.get("name") == "id" and tag.find_parent("form", id=STUDENT_MENU_FORM):
+            # The portal menu carries the Student's internal SIGAA id, and posts it back.
+            if tag.get("value", "").strip():
+                found.ids.add(tag["value"].strip())
         if tag.name in {"acronym", "abbr"} and LOGIN_TEXT.match(tag.get_text().strip()):
             found.logins.add(tag.get_text().strip())
             if looks_like_name(tag.get("title", "")):
                 found.names.add(" ".join(tag["title"].split()))
-        if "nome-orientador" in tag.get("class", []) or (tag.name == "span" and tag.find_parent("p", class_="usuario")):
+        if {"nome-orientador", "docente"} & set(tag.get("class", [])) or (tag.name == "span" and tag.find_parent("p", class_="usuario")):
             value = " ".join(tag.get_text().split())
             if looks_like_name(value):
                 found.names.add(value)
@@ -297,11 +307,15 @@ class Replacer:
             self.table[email.casefold()] = self.fake_email(email)
         for matricula in found.matriculas:
             self.table[matricula] = fakes.get("matricula", matricula)
+        for student_id in found.ids:
+            self.table[student_id] = fakes.get("id", student_id)
         for token in tokens:
             self.table.setdefault(token.casefold(), fakes.get("name_token", token))
         keys = sorted(self.table, key=len, reverse=True)
         self.pattern = re.compile(r"(?<![\w@.])(?:" + "|".join(map(re.escape, keys)) + r")(?![\w@])", re.I) if keys else None
         self.secrets = {k for k in self.table if len(k) >= 5 and k not in {t.casefold() for t in tokens}}
+        # Ids and matrículas are checked whatever their length, as whole numbers only.
+        self.numbers = found.ids | found.matriculas
 
     def fake_name(self, name: str) -> str:
         return " ".join(
@@ -329,7 +343,7 @@ def replace_node(node: NavigableString, new: str) -> None:
 
 
 def anonymize(page: Page, replace: Replacer, fakes: Pseudonyms) -> None:
-    for kind, nodes in (("grade", page.grade_nodes), ("indice", page.indice_nodes)):
+    for kind, nodes in (("grade", page.grade_nodes), ("indice", page.indice_nodes), ("code", page.code_nodes)):
         for node in nodes:
             value = node.strip()
             replace_node(node, str(node).replace(value, fakes.get(kind, value)))
@@ -367,6 +381,7 @@ def check_no_leaks(outputs: dict[str, str], replace: Replacer, secrets: list[str
     for filename, text in outputs.items():
         folded = text.casefold()
         leaks += [(filename, value) for value in replace.secrets if value in folded]
+        leaks += [(filename, value) for value in replace.numbers if re.search(rf"(?<!\d){re.escape(value)}(?!\d)", text)]
         leaks += [(filename, "a secret value") for value in secrets if value and value in text]
     if leaks:
         lines = "\n".join(f"  {f}: {v}" for f, v in leaks)

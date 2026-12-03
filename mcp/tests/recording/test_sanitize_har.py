@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 
 import fake_sigaa as real
 from pseudonyms import Pseudonyms
-from sanitize_har import abbreviate, main, sanitize
+from sanitize_har import Findings, LeakError, Replacer, abbreviate, check_no_leaks, main, sanitize
 
 
 @pytest.fixture
@@ -129,3 +129,32 @@ def test_cli_writes_pages_and_keeps_the_map_private(tmp_path, map_path, capsys):
     assert "2 pages written" in capsys.readouterr().out
     if sys.platform != "win32":  # Windows has no owner-only file mode
         assert map_path.stat().st_mode & 0o777 == 0o600
+
+
+def test_enrollment_certificate_loses_teachers_and_verification_code(tmp_path):
+    sanitize(real.certificate_har(), tmp_path / "out", fakes=Pseudonyms())
+    page = (tmp_path / "out" / "01-portais-discente-discente.html").read_text(encoding="utf-8")
+
+    for token in real.CERTIFICATE_TEACHER.split():
+        assert token not in page
+    assert real.CERTIFICATE_CODE not in page
+    teacher = BeautifulSoup(page, "html.parser").find("span", class_="docente").get_text()
+    assert len(teacher.split()) == 3
+
+
+def test_student_id_in_the_portal_menu_is_replaced_in_pages_and_requests(tmp_path):
+    sanitize(real.certificate_har(), tmp_path / "out", fakes=Pseudonyms())
+    portal = soup(tmp_path / "out", "00-portais-discente-discente.html")
+    manifest = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))
+
+    fake_id = portal.find("form", id="menu:form_menu_discente").find("input", attrs={"name": "id"})["value"]
+    assert fake_id != real.STUDENT_ID and fake_id.isdigit()
+    assert ["id", fake_id] in manifest[1]["params"]
+
+
+def test_leak_check_catches_a_short_student_id():
+    replace = Replacer(Findings(ids={"4815"}), Pseudonyms())
+
+    with pytest.raises(LeakError):
+        check_no_leaks({"page.html": '<input name="id" value="4815"/>'}, replace, [])
+    check_no_leaks({"page.html": "<p>Protocolo 948150</p>"}, replace, [])

@@ -88,6 +88,9 @@ class Pseudonyms:
     def _new_indice(self, real: str, used: set[str]) -> str:
         return self._random_digits(real)
 
+    def _new_code(self, real: str, used: set[str]) -> str:
+        return "".join(self.rng.choice("0123456789abcdef") for _ in real)
+
     def _random_digits(self, real: str) -> str:
         while True:
             fake = re.sub(r"\d", lambda _: str(self.rng.randint(0, 9)), real)

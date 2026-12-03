@@ -35,8 +35,7 @@ Code:
 - Python, packaged as an `uv`-type `.mcpb` so Claude Desktop installs Python itself. PyInstaller binaries are the fallback.
 - Official MCP Python SDK (FastMCP). No FastAPI.
 - One repository, 2 top-level folders: `mcp/` holds the extension (Python project, tests and the SIGAA recording tools) and is what gets packaged as the `.mcpb`; `web/` holds the landing page. Shared docs stay at the root.
-- One rule: the tools Claude calls never touch HTML or HTTP. Separate folders for reading SIGAA, UFRN's Regulations, the tools, and the startup file.
-- Everything UFRN-specific (SIGAA address, login, page differences, Regulations) stays isolated, so another Institution can be added later.
+- One module per subject (Classes, Attendance, grades...), each with its model, its SIGAA reader and its tool. One rule: the tools Claude calls never touch HTML or HTTP; that stays in the module's reader.
 - At most once a day, consigaa checks GitHub for a newer release, and Claude mentions it in its answer.
 
 Reverse engineering:
@@ -62,5 +61,5 @@ Reverse engineering:
 |---|---|
 | Where SIGAA shows a calendar, in general and per Class | Answered in [sigaa-facts.md](sigaa-facts.md#where-the-calendar-is) |
 | How long a SIGAA session lasts without activity | Answered in [sigaa-facts.md](sigaa-facts.md#how-long-a-session-lasts-without-activity): SIGAA declares 25 minutes |
-| Whether reinstalling a `.mcpb` keeps the saved username and password | First real install |
-| Whether `uv`-type extensions install lxml (or the chosen HTML parser) cleanly on Mac and Windows | First build |
+| Whether reinstalling a `.mcpb` keeps the saved username and password | Answered in [installing.md](installing.md#reinstalling): yes, an update to a newer version keeps both and the extension stays switched on |
+| Whether `uv`-type extensions install lxml (or the chosen HTML parser) cleanly on Mac and Windows | Avoided: consigaa reads pages with Beautiful Soup's built-in `html.parser`, which is pure Python, and CI runs the tests on macOS and Windows |

@@ -1,0 +1,106 @@
+"""A fake UFRN SIGAA that answers with the recorded fixtures.
+
+It plays the sign-in on autenticacao.ufrn.br and the student portal on
+sigaa.ufrn.br, so the extension can be exercised without the network.
+"""
+
+import threading
+from pathlib import Path
+from urllib.parse import parse_qs
+
+import httpx
+
+FIXTURES = Path(__file__).parent / "fixtures" / "sigaa"
+
+SIGN_IN_URL = "https://autenticacao.ufrn.br/sso-server/login?service=https%3A%2F%2Fsigaa.ufrn.br%2Fsigaa%2Flogin%2Fcas"
+PORTAL_URL = "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf"
+
+
+def page(name: str) -> str:
+    return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+class FakeSigaa:
+    def __init__(self, username: str, password: str, changed: dict[str, str] | None = None):
+        self.username = username
+        self.password = password
+        self.changed = changed or {}
+        self.sessions = 0
+        self._session: str | None = None
+        self._sign_in_forms = 0
+        self._execution: str | None = None
+        self._lock = threading.Lock()
+        self.sign_in_meeting: threading.Barrier | None = None
+        self.expire_after_next_portal = False
+        self._view_states: set[str] = set()
+        self.transport = httpx.MockTransport(self._handle)
+
+    def make_sign_ins_meet(self, parties: int) -> None:
+        """Holds each sign-in form until `parties` requests ask for one, or 1 second passes."""
+        self.sign_in_meeting = threading.Barrier(parties, timeout=1)
+
+    def expire_session(self) -> None:
+        self._session = None
+
+    def _handle(self, request: httpx.Request) -> httpx.Response:
+        host, path = request.url.host, request.url.path
+        if host == "autenticacao.ufrn.br" and path == "/sso-server/login":
+            if request.method == "GET":
+                return httpx.Response(200, html=self._sign_in_form())
+            form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
+            with self._lock:
+                # Like UFRN's SSO, only the most recent sign-in form is accepted.
+                signed_in = (
+                    form.get("username") == self.username
+                    and form.get("password") == self.password
+                    and form.get("lt")
+                    and form.get("execution") == self._execution
+                )
+            if not signed_in:
+                return httpx.Response(200, html=self._page("login/sign-in-form.html"))
+            return httpx.Response(302, headers={"Location": "https://sigaa.ufrn.br/sigaa/login/cas?ticket=ST-1"})
+        if host == "sigaa.ufrn.br" and path == "/sigaa/login/cas":
+            self.sessions += 1
+            self._session = f"S{self.sessions}"
+            self._view_states = set()
+            return httpx.Response(
+                302,
+                headers={"Location": PORTAL_URL, "Set-Cookie": f"JSESSIONID={self._session}; Path=/sigaa"},
+            )
+        if host == "sigaa.ufrn.br" and path == "/sigaa/portais/discente/discente.jsf":
+            if self._session is None or request.headers.get("Cookie") != f"JSESSIONID={self._session}":
+                return httpx.Response(302, headers={"Location": SIGN_IN_URL})
+            if request.method == "GET":
+                portal = self._portal()
+                if self.expire_after_next_portal:
+                    self.expire_after_next_portal = False
+                    self._session = None
+                return httpx.Response(200, html=portal)
+            form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
+            if form.get("javax.faces.ViewState") not in self._view_states:
+                # Like JSF, a form from another session is not run: the portal comes back.
+                return httpx.Response(200, html=self._portal())
+            if "portalDiscente.atestadoMatricula" in form.get("jscook_action", ""):
+                return httpx.Response(200, html=self._page("enrollment/certificate.html"))
+            return httpx.Response(500)
+        return httpx.Response(404)
+
+    def _page(self, name: str) -> str:
+        """The recorded page, or the version a test changed."""
+        return self.changed.get(name) or page(name)
+
+    def _portal(self) -> str:
+        view_state = f"{self._session}-{len(self._view_states) + 1}"
+        self._view_states.add(view_state)
+        return self._page("portal/home.html").replace('value="j_id10"', f'value="{view_state}"')
+
+    def _sign_in_form(self) -> str:
+        if self.sign_in_meeting is not None:
+            try:
+                self.sign_in_meeting.wait()
+            except threading.BrokenBarrierError:
+                pass
+        with self._lock:
+            self._sign_in_forms += 1
+            self._execution = f"e{self._sign_in_forms}s1"
+            return self._page("login/sign-in-form.html").replace('value="e5s1"', f'value="{self._execution}"')

@@ -1,0 +1,101 @@
+"""The connection to UFRN's SIGAA: keeps the session, signs in again when it expires."""
+
+import re
+import threading
+
+import httpx
+from bs4 import BeautifulSoup
+
+from sigaa.errors import PageChangedError, SigaaError, SignInError
+
+PORTAL_URL = "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf"
+SIGN_IN_HOST = "autenticacao.ufrn.br"
+SIGN_IN_URL = f"https://{SIGN_IN_HOST}/sso-server/login?service=https%3A%2F%2Fsigaa.ufrn.br%2Fsigaa%2Flogin%2Fcas"
+PORTAL_MENU_FORM = "menu:form_menu_discente"
+
+
+class SigaaSession:
+    def __init__(self, username: str, password: str, transport: httpx.BaseTransport | None = None):
+        self.username = username
+        self.password = password
+        self.http = httpx.Client(
+            # SIGAA's IPv6 address may not answer, and falling back to IPv4 takes a minute.
+            transport=transport or httpx.HTTPTransport(local_address="0.0.0.0", retries=1),
+            follow_redirects=True,
+            timeout=httpx.Timeout(30, connect=10),
+        )
+        # Claude may call tools in parallel; one sign-in at a time, or SIGAA refuses the second.
+        self._lock = threading.Lock()
+
+    def open_portal_menu(self, action: str) -> str:
+        """The page the portal menu opens for `action`, such as `portalDiscente.atestadoMatricula`."""
+        with self._lock:
+            try:
+                return self._open_portal_menu(action)
+            except _SessionRenewed:
+                # The menu form belonged to the session that just ended, so start over in the new one.
+                return self._open_portal_menu(action)
+
+    def _open_portal_menu(self, action: str) -> str:
+        fields = _menu_form(self._request("GET", PORTAL_URL).text, action)
+        return self._request("POST", PORTAL_URL, data=fields).text
+
+    def _request(self, method: str, url: str, data: dict[str, str] | None = None) -> httpx.Response:
+        try:
+            response = self.http.request(method, url, data=data)
+            if _is_sign_in_page(response):
+                self._sign_in()
+                if method != "GET":
+                    raise _SessionRenewed()
+                response = self.http.request(method, url, data=data)
+            response.raise_for_status()
+        except httpx.HTTPStatusError as error:
+            raise SigaaError(f"UFRN's SIGAA answered with error {error.response.status_code}; it may be down") from error
+        except httpx.TransportError as error:
+            raise SigaaError("could not reach UFRN's SIGAA; check the internet connection") from error
+        return response
+
+    def _sign_in(self) -> None:
+        """Signs in through UFRN's single sign-on (CAS) at autenticacao.ufrn.br."""
+        if not self.username or not self.password:
+            raise SignInError("the SIGAA username and password are not set in the extension's settings")
+        form_page = self.http.get(SIGN_IN_URL)
+        if not _is_sign_in_page(form_page):
+            # The single sign-on session is still open, so CAS went straight back to SIGAA.
+            return
+        form = BeautifulSoup(form_page.text, "html.parser").find("form", id="login-form")
+        if form is None or not form.get("action"):
+            raise PageChangedError("the sign-in page", "no sign-in form")
+        fields = _input_values(form)
+        fields.update(username=self.username, password=self.password, submit="Entrar")
+        if _is_sign_in_page(self.http.post(form_page.url.join(form["action"]), data=fields)):
+            raise SignInError(
+                "UFRN's SIGAA did not complete the sign-in; check the username and password in the "
+                "extension's settings, or sign in at sigaa.ufrn.br in the browser to see why"
+            )
+
+
+class _SessionRenewed(SigaaError):
+    def __init__(self):
+        super().__init__("UFRN's SIGAA ended the session twice in a row; try again")
+
+
+def _is_sign_in_page(response: httpx.Response) -> bool:
+    return response.url.host == SIGN_IN_HOST
+
+
+def _menu_form(html: str, action: str) -> dict[str, str]:
+    """The fields the portal menu posts to open the item that runs `action`."""
+    form = BeautifulSoup(html, "html.parser").find("form", id=PORTAL_MENU_FORM)
+    if form is None:
+        raise PageChangedError("the student portal", "no menu")
+    item = re.search(r"'([^']*#\{\s*" + re.escape(action) + r"\s*\}[^']*)'", html)
+    if item is None:
+        raise PageChangedError("the student portal", f"the menu has no {action}")
+    fields = _input_values(form)
+    fields["jscook_action"] = item.group(1)
+    return fields
+
+
+def _input_values(form) -> dict[str, str]:
+    return {field["name"]: field.get("value", "") for field in form.find_all("input") if field.get("name")}

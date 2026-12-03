@@ -18,6 +18,7 @@ Each folder is one recorded path, and each HTML file is one page SIGAA returned 
 | `announcements/opened.html` | 1 Announcement opened from the list, with title, date and text. |
 | `assessments/list.html` | Atividades > Avaliações. |
 | `assignments/list.html` | Atividades > Tarefas. |
+| `enrollment/certificate.html` | Ensino > Emitir Atestado de Matrícula, recorded on 2026-12-03. |
 
 All Class pages are POSTs that keep the address of the page they came from: entering a Class posts to `portais/discente/discente.jsf`, and every item of the Class menu posts to `ava/index.jsf`. Opening an Announcement posts its `id` to `ava/NoticiaTurma/listar.jsf`. Each `manifest.json` lists the form fields of the request.
 
@@ -27,7 +28,9 @@ All Class pages are POSTs that keep the address of the page they came from: ente
 2. `POST` to the same address with those fields (and `submit`) answers `302` to `sigaa.ufrn.br/sigaa/login/cas?ticket=...`.
 3. SIGAA redirects through `paginaInicial.do`, `telasPosSelecaoVinculos.jsf` and `verPortalDiscente.do` until `portais/discente/discente.jsf`, the student portal.
 
-A Student with more than one vínculo (enrollment link) probably stops at a selection page in step 3. This recording has a single vínculo.
+A refused sign-in was not recorded. A wrong password, a locked account and a captcha all bring the Student back to the sign-in form on `autenticacao.ufrn.br`, and the recorded form has no error message to tell them apart (its only alert is a fixed security notice). consigaa says the sign-in did not complete and points the Student to the browser to see why.
+
+A Student with more than one vínculo (enrollment link) probably stops at a selection page in step 3. This recording has a single vínculo, and consigaa does not handle that page yet: it reports that the portal page changed.
 
 ## Where the calendar is
 
@@ -44,8 +47,18 @@ A Teacher may also keep a calendar outside SIGAA, linked in the Class descriptio
 
 SIGAA declares 25 minutes. The student portal and the Class pages call `Relogio.init(25)`, which fills the "Tempo de Sessão" counter in the page header ("Tempo restante para a expiração da sessão.") with 25 minutes and counts it down to "Sessão Expirada".
 
-This was read from SIGAA, not measured. A partial run of `mcp/tools/measure_session.py` only showed the session still alive after 5 idle minutes, and it was stopped there. consigaa does not depend on the exact value: it must detect an expired session anyway (a page that comes back as the sign-in form) and sign in again, because a session can also end for other reasons, such as the Student signing in from a browser. The 25 minutes only tell it when to sign in again without trying first.
+This was read from SIGAA, not measured. A partial run of `mcp/recording/measure_session.py` only showed the session still alive after 5 idle minutes, and it was stopped there. consigaa does not depend on the exact value: it must detect an expired session anyway (a page that comes back as the sign-in form) and sign in again, because a session can also end for other reasons, such as the Student signing in from a browser. The 25 minutes only tell it when to sign in again without trying first.
+
+Without a session, `GET portais/discente/discente.jsf` answers `302` to the sign-in form on `autenticacao.ufrn.br` (seen on 2026-12-03). consigaa takes landing on that host as "signed out". An expired session was not recorded; if SIGAA shows its own expired page on `sigaa.ufrn.br` instead, consigaa reports that the page changed rather than signing in again.
 
 ## Network
 
 On the maintainer's network, `sigaa.ufrn.br` publishes an IPv6 address that does not answer, while IPv4 answers in about 0.1 s. `httpx` tries IPv6 first and only falls back to IPv4 after the connect timeout, so each new connection took about 1 extra minute. The extension's HTTP client should not wait that long on IPv6, for example by connecting over IPv4 or using a short connect timeout.
+
+## Where the Teacher of a Class is
+
+On the enrollment certificate. "Turmas do Semestre" on the student portal has no Teacher, but Ensino > Emitir Atestado de Matrícula (`enrollment/certificate.html`) lists every Class of the semester in one page: Course code and name, Teachers, class number, enrollment status, classroom and schedule. consigaa reads the Classes from there.
+
+The certificate opens with a POST to `portais/discente/discente.jsf` carrying the portal menu form (`menu:form_menu_discente`, its `id` and `javax.faces.ViewState`) and `jscook_action` set to the menu item `#{ portalDiscente.atestadoMatricula }`.
+
+Each Teacher is a `span.docente` inside the Course cell. The recording has 1 Teacher per Class; how SIGAA lists a Class with 2 Teachers is not recorded, so consigaa assumes one `span.docente` each.
