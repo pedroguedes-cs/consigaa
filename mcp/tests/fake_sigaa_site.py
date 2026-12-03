@@ -30,6 +30,8 @@ class FakeSigaa:
         self._execution: str | None = None
         self._lock = threading.Lock()
         self.sign_in_meeting: threading.Barrier | None = None
+        self.expire_after_next_portal = False
+        self._view_states: set[str] = set()
         self.transport = httpx.MockTransport(self._handle)
 
     def make_sign_ins_meet(self, parties: int) -> None:
@@ -59,6 +61,7 @@ class FakeSigaa:
         if host == "sigaa.ufrn.br" and path == "/sigaa/login/cas":
             self.sessions += 1
             self._session = f"S{self.sessions}"
+            self._view_states = set()
             return httpx.Response(
                 302,
                 headers={"Location": PORTAL_URL, "Set-Cookie": f"JSESSIONID={self._session}; Path=/sigaa"},
@@ -67,12 +70,24 @@ class FakeSigaa:
             if self._session is None or request.headers.get("Cookie") != f"JSESSIONID={self._session}":
                 return httpx.Response(302, headers={"Location": SIGN_IN_URL})
             if request.method == "GET":
-                return httpx.Response(200, html=page("portal/home.html"))
+                portal = self._portal()
+                if self.expire_after_next_portal:
+                    self.expire_after_next_portal = False
+                    self._session = None
+                return httpx.Response(200, html=portal)
             form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
-            if "portalDiscente.atestadoMatricula" in form.get("jscook_action", "") and form.get("javax.faces.ViewState"):
+            if form.get("javax.faces.ViewState") not in self._view_states:
+                # Like JSF, a form from another session is not run: the portal comes back.
+                return httpx.Response(200, html=self._portal())
+            if "portalDiscente.atestadoMatricula" in form.get("jscook_action", ""):
                 return httpx.Response(200, html=page("enrollment/certificate.html"))
             return httpx.Response(500)
         return httpx.Response(404)
+
+    def _portal(self) -> str:
+        view_state = f"{self._session}-{len(self._view_states) + 1}"
+        self._view_states.add(view_state)
+        return page("portal/home.html").replace('value="j_id10"', f'value="{view_state}"')
 
     def _sign_in_form(self) -> str:
         if self.sign_in_meeting is not None:

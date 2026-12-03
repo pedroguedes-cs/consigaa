@@ -30,14 +30,23 @@ class SigaaSession:
     def open_portal_menu(self, action: str) -> str:
         """The page the portal menu opens for `action`, such as `portalDiscente.atestadoMatricula`."""
         with self._lock:
-            fields = _menu_form(self._request("GET", PORTAL_URL).text, action)
-            return self._request("POST", PORTAL_URL, data=fields).text
+            try:
+                return self._open_portal_menu(action)
+            except _SessionRenewed:
+                # The menu form belonged to the session that just ended, so start over in the new one.
+                return self._open_portal_menu(action)
+
+    def _open_portal_menu(self, action: str) -> str:
+        fields = _menu_form(self._request("GET", PORTAL_URL).text, action)
+        return self._request("POST", PORTAL_URL, data=fields).text
 
     def _request(self, method: str, url: str, data: dict[str, str] | None = None) -> httpx.Response:
         try:
             response = self.http.request(method, url, data=data)
             if _is_sign_in_page(response):
                 self._sign_in()
+                if method != "GET":
+                    raise _SessionRenewed()
                 response = self.http.request(method, url, data=data)
             response.raise_for_status()
         except httpx.HTTPStatusError as error:
@@ -61,6 +70,11 @@ class SigaaSession:
         fields.update(username=self.username, password=self.password, submit="Entrar")
         if _is_sign_in_page(self.http.post(form_page.url.join(form["action"]), data=fields)):
             raise SignInError("UFRN's SIGAA did not accept the username and password")
+
+
+class _SessionRenewed(SigaaError):
+    def __init__(self):
+        super().__init__("UFRN's SIGAA ended the session twice in a row; try again")
 
 
 def _is_sign_in_page(response: httpx.Response) -> bool:

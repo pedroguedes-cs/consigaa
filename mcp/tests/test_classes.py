@@ -94,3 +94,14 @@ async def test_two_questions_at_once_sign_in_only_once():
 
     assert [r.structured_content for r in results] == [{"result": [GRAFOS, LFA]}] * 2
     assert sigaa.sessions == 1
+
+
+@pytest.mark.anyio
+async def test_starts_over_when_the_session_ends_between_the_portal_and_the_menu():
+    sigaa = FakeSigaa(USERNAME, PASSWORD)
+    async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
+        await client.call_tool("list_classes")
+        sigaa.expire_after_next_portal = True
+        result = await client.call_tool("list_classes")
+
+    assert result.structured_content == {"result": [GRAFOS, LFA]}
