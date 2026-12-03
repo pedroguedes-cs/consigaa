@@ -22,6 +22,7 @@ def test_tools_never_touch_html_or_http(tool):
     assert not imported(tool) & HTML_AND_HTTP
 
 
-def test_every_module_has_a_model_a_reader_and_a_tool():
-    for module in (p for p in MODULES.iterdir() if p.is_dir() and p.name != "__pycache__"):
+def test_every_subject_module_has_a_model_a_reader_and_a_tool():
+    # modules/sigaa is the connection the subject modules share, not a subject.
+    for module in (p for p in MODULES.iterdir() if p.is_dir() and p.name not in {"__pycache__", "sigaa"}):
         assert {"model.py", "reader.py", "tool.py"} <= {f.name for f in module.iterdir()}, module.name

@@ -3,11 +3,11 @@
 from bs4 import BeautifulSoup, Tag
 
 from modules.classes.model import Class
-from sigaa.errors import PageChangedError
-from sigaa.reader import SigaaReader
+from modules.sigaa.errors import PageChangedError
+from modules.sigaa.session import SigaaSession
 
 
-def semester_classes(sigaa: SigaaReader) -> list[Class]:
+def semester_classes(sigaa: SigaaSession) -> list[Class]:
     """The Classes of the semester, opening the certificate from the portal menu."""
     return enrolled_classes(sigaa.open_portal_menu("portalDiscente.atestadoMatricula"))
 

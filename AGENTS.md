@@ -13,9 +13,8 @@ Run the tests from `mcp/` with `uv run pytest`. CI runs them on Linux, macOS and
 ## Rules
 
 - Name domain concepts with the terms in [GLOSSARY.md](GLOSSARY.md), in code, tests, issues and PRs.
-- Code is grouped by subject in `mcp/src/modules/` (`classes/`, then `attendance/`, `grades/`...). Each module has `model.py` (the glossary terms), `reader.py` (SIGAA's HTML) and `tool.py` (what Claude calls). The SIGAA session lives in `mcp/src/sigaa/`, the Institutions in `mcp/src/institutions/`, and the startup file is `mcp/src/server.py`.
+- Code lives in `mcp/src/modules/`, one folder per subject (`classes/`, then `attendance/`, `grades/`...). Each subject module has `model.py` (the glossary terms), `reader.py` (SIGAA's HTML) and `tool.py` (what Claude calls). `modules/sigaa/` is the connection they all share: the session, the sign-in and the errors. The startup file is `mcp/src/server.py`.
 - A `tool.py` never imports `httpx` or `bs4`: HTML and HTTP stay in the `reader.py` next to it. `tests/test_modules.py` checks this.
-- Keep everything UFRN-specific (SIGAA address, login, page differences, Regulations) isolated, so another Institution can be added later.
 - Real SIGAA data stays off the repo: HAR files are gitignored, and only pages that went through `sanitize_har.py` become fixtures. See [docs/recording-guide.md](docs/recording-guide.md).
 
 ## Language

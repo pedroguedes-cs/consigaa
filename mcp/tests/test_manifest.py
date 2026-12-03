@@ -4,7 +4,7 @@ from pathlib import Path
 import anyio
 from mcp import Client
 
-from app import build_server
+from server import build_server
 
 MCP = Path(__file__).parent.parent
 manifest = json.loads((MCP / "manifest.json").read_text(encoding="utf-8"))

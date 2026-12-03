@@ -36,7 +36,6 @@ Code:
 - Official MCP Python SDK (FastMCP). No FastAPI.
 - One repository, 2 top-level folders: `mcp/` holds the extension (Python project, tests and the SIGAA recording tools) and is what gets packaged as the `.mcpb`; `web/` holds the landing page. Shared docs stay at the root.
 - One module per subject (Classes, Attendance, grades...), each with its model, its SIGAA reader and its tool. One rule: the tools Claude calls never touch HTML or HTTP; that stays in the module's reader.
-- Everything UFRN-specific (SIGAA address, login, page differences, Regulations) stays isolated, so another Institution can be added later.
 - At most once a day, consigaa checks GitHub for a newer release, and Claude mentions it in its answer.
 
 Reverse engineering:

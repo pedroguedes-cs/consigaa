@@ -5,11 +5,11 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from modules.classes.model import Class
 from modules.classes.reader import semester_classes
-from sigaa.errors import SigaaError
-from sigaa.reader import SigaaReader
+from modules.sigaa.errors import SigaaError
+from modules.sigaa.session import SigaaSession
 
 
-def register(server: MCPServer, sigaa: SigaaReader) -> None:
+def register(server: MCPServer, sigaa: SigaaSession) -> None:
     @server.tool(title="Turmas do semestre")
     def list_classes() -> list[Class]:
         """Lists the Student's Classes ("Turmas") of the current semester in SIGAA.
