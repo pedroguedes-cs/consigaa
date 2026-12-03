@@ -314,6 +314,8 @@ class Replacer:
         keys = sorted(self.table, key=len, reverse=True)
         self.pattern = re.compile(r"(?<![\w@.])(?:" + "|".join(map(re.escape, keys)) + r")(?![\w@])", re.I) if keys else None
         self.secrets = {k for k in self.table if len(k) >= 5 and k not in {t.casefold() for t in tokens}}
+        # Ids and matrículas are checked whatever their length, as whole numbers only.
+        self.numbers = found.ids | found.matriculas
 
     def fake_name(self, name: str) -> str:
         return " ".join(
@@ -379,6 +381,7 @@ def check_no_leaks(outputs: dict[str, str], replace: Replacer, secrets: list[str
     for filename, text in outputs.items():
         folded = text.casefold()
         leaks += [(filename, value) for value in replace.secrets if value in folded]
+        leaks += [(filename, value) for value in replace.numbers if re.search(rf"(?<!\d){re.escape(value)}(?!\d)", text)]
         leaks += [(filename, "a secret value") for value in secrets if value and value in text]
     if leaks:
         lines = "\n".join(f"  {f}: {v}" for f, v in leaks)

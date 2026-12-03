@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 
 import fake_sigaa as real
 from pseudonyms import Pseudonyms
-from sanitize_har import abbreviate, main, sanitize
+from sanitize_har import Findings, LeakError, Replacer, abbreviate, check_no_leaks, main, sanitize
 
 
 @pytest.fixture
@@ -150,3 +150,11 @@ def test_student_id_in_the_portal_menu_is_replaced_in_pages_and_requests(tmp_pat
     fake_id = portal.find("form", id="menu:form_menu_discente").find("input", attrs={"name": "id"})["value"]
     assert fake_id != real.STUDENT_ID and fake_id.isdigit()
     assert ["id", fake_id] in manifest[1]["params"]
+
+
+def test_leak_check_catches_a_short_student_id():
+    replace = Replacer(Findings(ids={"4815"}), Pseudonyms())
+
+    with pytest.raises(LeakError):
+        check_no_leaks({"page.html": '<input name="id" value="4815"/>'}, replace, [])
+    check_no_leaks({"page.html": "<p>Protocolo 948150</p>"}, replace, [])
