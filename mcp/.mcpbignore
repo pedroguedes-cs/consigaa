@@ -4,3 +4,4 @@ __pycache__/
 tests/
 recording/
 *.har
+*.mcpb

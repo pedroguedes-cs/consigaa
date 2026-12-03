@@ -4,3 +4,4 @@ __pycache__/
 *.har
 .claude/worktrees/
 .claude/settings.local.json
+*.mcpb
