@@ -20,6 +20,7 @@ Run the tests from `mcp/` with `uv run pytest`. CI runs them on Linux, macOS and
 ## Language
 
 - Code, comments and docs: English.
+- Text the Student reads in Claude Desktop is pt-BR: the manifest's descriptions and install-screen fields, and tool titles.
 - Issues and PRs: section headings in English, as the templates define them, and the text in pt-BR.
 - PR titles and commits: conventional commits (`feat(mcp): ...`, `docs: ...`).
 
