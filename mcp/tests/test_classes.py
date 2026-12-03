@@ -43,14 +43,17 @@ async def test_lists_the_classes_of_the_semester():
 
 
 @pytest.mark.anyio
-async def test_a_wrong_password_is_reported_without_the_password():
+async def test_a_refused_sign_in_is_reported_without_the_password():
     sigaa = FakeSigaa(USERNAME, PASSWORD)
     async with Client(build_server(USERNAME, "senha-errada", transport=sigaa.transport)) as client:
         result = await client.call_tool("list_classes")
 
     assert result.is_error
     message = result.content[0].text
-    assert "did not accept the username and password" in message
+    # A wrong password, a locked account and a captcha all land back on the sign-in page.
+    assert "UFRN's SIGAA did not complete the sign-in" in message
+    assert "check the username and password" in message
+    assert "sign in at sigaa.ufrn.br in the browser" in message
     assert "senha-errada" not in message
 
 

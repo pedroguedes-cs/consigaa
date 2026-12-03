@@ -6,7 +6,7 @@ class SigaaError(Exception):
 
 
 class SignInError(SigaaError):
-    """SIGAA did not accept the Student's username and password."""
+    """SIGAA did not complete the Student's sign-in."""
 
 
 class PageChangedError(SigaaError):

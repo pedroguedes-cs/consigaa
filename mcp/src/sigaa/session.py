@@ -69,7 +69,10 @@ class SigaaSession:
         fields = _input_values(form)
         fields.update(username=self.username, password=self.password, submit="Entrar")
         if _is_sign_in_page(self.http.post(form_page.url.join(form["action"]), data=fields)):
-            raise SignInError("UFRN's SIGAA did not accept the username and password")
+            raise SignInError(
+                "UFRN's SIGAA did not complete the sign-in; check the username and password in the "
+                "extension's settings, or sign in at sigaa.ufrn.br in the browser to see why"
+            )
 
 
 class _SessionRenewed(SigaaError):
