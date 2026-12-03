@@ -4,6 +4,7 @@ It plays the sign-in on autenticacao.ufrn.br and the student portal on
 sigaa.ufrn.br, so the extension can be exercised without the network.
 """
 
+import threading
 from pathlib import Path
 from urllib.parse import parse_qs
 
@@ -25,7 +26,15 @@ class FakeSigaa:
         self.password = password
         self.sessions = 0
         self._session: str | None = None
+        self._sign_in_forms = 0
+        self._execution: str | None = None
+        self._lock = threading.Lock()
+        self.sign_in_meeting: threading.Barrier | None = None
         self.transport = httpx.MockTransport(self._handle)
+
+    def make_sign_ins_meet(self, parties: int) -> None:
+        """Holds each sign-in form until `parties` requests ask for one, or 1 second passes."""
+        self.sign_in_meeting = threading.Barrier(parties, timeout=1)
 
     def expire_session(self) -> None:
         self._session = None
@@ -34,14 +43,16 @@ class FakeSigaa:
         host, path = request.url.host, request.url.path
         if host == "autenticacao.ufrn.br" and path == "/sso-server/login":
             if request.method == "GET":
-                return httpx.Response(200, html=page("login/sign-in-form.html"))
+                return httpx.Response(200, html=self._sign_in_form())
             form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
-            signed_in = (
-                form.get("username") == self.username
-                and form.get("password") == self.password
-                and form.get("lt")
-                and form.get("execution")
-            )
+            with self._lock:
+                # Like UFRN's SSO, only the most recent sign-in form is accepted.
+                signed_in = (
+                    form.get("username") == self.username
+                    and form.get("password") == self.password
+                    and form.get("lt")
+                    and form.get("execution") == self._execution
+                )
             if not signed_in:
                 return httpx.Response(200, html=page("login/sign-in-form.html"))
             return httpx.Response(302, headers={"Location": "https://sigaa.ufrn.br/sigaa/login/cas?ticket=ST-1"})
@@ -62,3 +73,14 @@ class FakeSigaa:
                 return httpx.Response(200, html=page("enrollment/certificate.html"))
             return httpx.Response(500)
         return httpx.Response(404)
+
+    def _sign_in_form(self) -> str:
+        if self.sign_in_meeting is not None:
+            try:
+                self.sign_in_meeting.wait()
+            except threading.BrokenBarrierError:
+                pass
+        with self._lock:
+            self._sign_in_forms += 1
+            self._execution = f"e{self._sign_in_forms}s1"
+            return page("login/sign-in-form.html").replace('value="e5s1"', f'value="{self._execution}"')

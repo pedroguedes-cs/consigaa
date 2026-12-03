@@ -1,3 +1,4 @@
+import anyio
 import httpx
 import pytest
 from mcp import Client
@@ -75,3 +76,21 @@ async def test_says_when_sigaa_cannot_be_reached():
 
     assert result.is_error
     assert "could not reach UFRN's SIGAA" in result.content[0].text
+
+
+@pytest.mark.anyio
+async def test_two_questions_at_once_sign_in_only_once():
+    sigaa = FakeSigaa(USERNAME, PASSWORD)
+    sigaa.make_sign_ins_meet(2)
+    results = []
+    async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
+
+        async def ask():
+            results.append(await client.call_tool("list_classes"))
+
+        async with anyio.create_task_group() as group:
+            group.start_soon(ask)
+            group.start_soon(ask)
+
+    assert [r.structured_content for r in results] == [{"result": [GRAFOS, LFA]}] * 2
+    assert sigaa.sessions == 1

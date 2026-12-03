@@ -1,6 +1,7 @@
 """The connection to UFRN's SIGAA: keeps the session, signs in again when it expires."""
 
 import re
+import threading
 
 import httpx
 from bs4 import BeautifulSoup
@@ -23,11 +24,14 @@ class SigaaSession:
             follow_redirects=True,
             timeout=httpx.Timeout(30, connect=10),
         )
+        # Claude may call tools in parallel; one sign-in at a time, or SIGAA refuses the second.
+        self._lock = threading.Lock()
 
     def open_portal_menu(self, action: str) -> str:
         """The page the portal menu opens for `action`, such as `portalDiscente.atestadoMatricula`."""
-        fields = _menu_form(self._request("GET", PORTAL_URL).text, action)
-        return self._request("POST", PORTAL_URL, data=fields).text
+        with self._lock:
+            fields = _menu_form(self._request("GET", PORTAL_URL).text, action)
+            return self._request("POST", PORTAL_URL, data=fields).text
 
     def _request(self, method: str, url: str, data: dict[str, str] | None = None) -> httpx.Response:
         try:
