@@ -24,7 +24,11 @@ Verified on macOS on 2026-12-03: Claude called `list_classes`, signed in through
 
 ## Reinstalling
 
-Not verified yet. To check it: install a build, fill in the username and password, then open a newer `.mcpb` over it and see whether Settings > Extensions > consigaa still has both values filled. Record the answer here and in [v1-plan.md](v1-plan.md).
+To ship a new build, raise `version` in `manifest.json` before packing. Claude Desktop does nothing when it opens a `.mcpb` with the version already installed: the log shows "Handling DXT/MCPB file" and no install.
+
+Opening a newer `.mcpb` shows the extension's screen with an "Update" button. The update keeps the username, the password and the switched-on state, so the Student types nothing again. The log shows "already exists, preserving settings and removing old version", then "Restoring settings".
+
+Verified on macOS on 2026-12-03: updating from 0.1.0 to 0.1.1 asked for nothing, and Claude listed the Student's Classes right after.
 
 ## What the HTML parser needs
 

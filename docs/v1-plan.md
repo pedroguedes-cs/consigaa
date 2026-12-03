@@ -61,5 +61,5 @@ Reverse engineering:
 |---|---|
 | Where SIGAA shows a calendar, in general and per Class | Answered in [sigaa-facts.md](sigaa-facts.md#where-the-calendar-is) |
 | How long a SIGAA session lasts without activity | Answered in [sigaa-facts.md](sigaa-facts.md#how-long-a-session-lasts-without-activity): SIGAA declares 25 minutes |
-| Whether reinstalling a `.mcpb` keeps the saved username and password | First real install, see [installing.md](installing.md#reinstalling) |
+| Whether reinstalling a `.mcpb` keeps the saved username and password | Answered in [installing.md](installing.md#reinstalling): yes, an update to a newer version keeps both and the extension stays switched on |
 | Whether `uv`-type extensions install lxml (or the chosen HTML parser) cleanly on Mac and Windows | Avoided: consigaa reads pages with Beautiful Soup's built-in `html.parser`, which is pure Python, and CI runs the tests on macOS and Windows |
