@@ -4,7 +4,7 @@ import pytest
 from mcp import Client
 
 from server import build_server
-from fake_sigaa_site import FakeSigaa
+from fake_sigaa_site import FakeSigaa, page
 
 USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"
@@ -105,3 +105,33 @@ async def test_starts_over_when_the_session_ends_between_the_portal_and_the_menu
         result = await client.call_tool("list_classes")
 
     assert result.structured_content == {"result": [GRAFOS, LFA]}
+
+
+@pytest.mark.anyio
+async def test_reads_a_certificate_without_tbody_tags():
+    certificate = page("enrollment/certificate.html").replace("<tbody>", "").replace("</tbody>", "")
+    sigaa = FakeSigaa(USERNAME, PASSWORD, changed={"enrollment/certificate.html": certificate})
+    async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
+        result = await client.call_tool("list_classes")
+
+    assert result.structured_content == {"result": [GRAFOS, LFA]}
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("fixture", "old", "new", "page_name"),
+    [
+        ("enrollment/certificate.html", "Letivo:", "Ano:", "the enrollment certificate"),
+        ("enrollment/certificate.html", 'id="matriculas"', 'id="turmas"', "the enrollment certificate"),
+        ("login/sign-in-form.html", 'action="/sso-server/login', 'data-action="/sso-server/login', "the sign-in page"),
+        ("portal/home.html", "portalDiscente.atestadoMatricula", "portalDiscente.outraCoisa", "the student portal"),
+    ],
+)
+async def test_says_clearly_when_sigaa_changed_a_page(fixture, old, new, page_name):
+    sigaa = FakeSigaa(USERNAME, PASSWORD, changed={fixture: page(fixture).replace(old, new)})
+    async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
+        result = await client.call_tool("list_classes")
+
+    assert result.is_error
+    assert f"UFRN's SIGAA changed {page_name}" in result.content[0].text
+    assert "consigaa needs an update" in result.content[0].text

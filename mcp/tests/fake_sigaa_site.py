@@ -21,9 +21,10 @@ def page(name: str) -> str:
 
 
 class FakeSigaa:
-    def __init__(self, username: str, password: str):
+    def __init__(self, username: str, password: str, changed: dict[str, str] | None = None):
         self.username = username
         self.password = password
+        self.changed = changed or {}
         self.sessions = 0
         self._session: str | None = None
         self._sign_in_forms = 0
@@ -56,7 +57,7 @@ class FakeSigaa:
                     and form.get("execution") == self._execution
                 )
             if not signed_in:
-                return httpx.Response(200, html=page("login/sign-in-form.html"))
+                return httpx.Response(200, html=self._page("login/sign-in-form.html"))
             return httpx.Response(302, headers={"Location": "https://sigaa.ufrn.br/sigaa/login/cas?ticket=ST-1"})
         if host == "sigaa.ufrn.br" and path == "/sigaa/login/cas":
             self.sessions += 1
@@ -80,14 +81,18 @@ class FakeSigaa:
                 # Like JSF, a form from another session is not run: the portal comes back.
                 return httpx.Response(200, html=self._portal())
             if "portalDiscente.atestadoMatricula" in form.get("jscook_action", ""):
-                return httpx.Response(200, html=page("enrollment/certificate.html"))
+                return httpx.Response(200, html=self._page("enrollment/certificate.html"))
             return httpx.Response(500)
         return httpx.Response(404)
+
+    def _page(self, name: str) -> str:
+        """The recorded page, or the version a test changed."""
+        return self.changed.get(name) or page(name)
 
     def _portal(self) -> str:
         view_state = f"{self._session}-{len(self._view_states) + 1}"
         self._view_states.add(view_state)
-        return page("portal/home.html").replace('value="j_id10"', f'value="{view_state}"')
+        return self._page("portal/home.html").replace('value="j_id10"', f'value="{view_state}"')
 
     def _sign_in_form(self) -> str:
         if self.sign_in_meeting is not None:
@@ -98,4 +103,4 @@ class FakeSigaa:
         with self._lock:
             self._sign_in_forms += 1
             self._execution = f"e{self._sign_in_forms}s1"
-            return page("login/sign-in-form.html").replace('value="e5s1"', f'value="{self._execution}"')
+            return self._page("login/sign-in-form.html").replace('value="e5s1"', f'value="{self._execution}"')

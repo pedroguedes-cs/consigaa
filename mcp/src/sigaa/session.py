@@ -64,8 +64,8 @@ class SigaaSession:
             # The single sign-on session is still open, so CAS went straight back to SIGAA.
             return
         form = BeautifulSoup(form_page.text, "html.parser").find("form", id="login-form")
-        if form is None:
-            raise PageChangedError("the sign-in page has no form")
+        if form is None or not form.get("action"):
+            raise PageChangedError("the sign-in page", "no sign-in form")
         fields = _input_values(form)
         fields.update(username=self.username, password=self.password, submit="Entrar")
         if _is_sign_in_page(self.http.post(form_page.url.join(form["action"]), data=fields)):
@@ -85,10 +85,10 @@ def _menu_form(html: str, action: str) -> dict[str, str]:
     """The fields the portal menu posts to open the item that runs `action`."""
     form = BeautifulSoup(html, "html.parser").find("form", id=PORTAL_MENU_FORM)
     if form is None:
-        raise PageChangedError("the portal has no menu")
+        raise PageChangedError("the student portal", "no menu")
     item = re.search(r"'([^']*#\{\s*" + re.escape(action) + r"\s*\}[^']*)'", html)
     if item is None:
-        raise PageChangedError(f"the portal menu has no {action}")
+        raise PageChangedError("the student portal", f"the menu has no {action}")
     fields = _input_values(form)
     fields["jscook_action"] = item.group(1)
     return fields

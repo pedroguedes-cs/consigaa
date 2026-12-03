@@ -6,6 +6,8 @@ from modules.classes.model import Class
 from sigaa.errors import PageChangedError
 from sigaa.session import SigaaSession
 
+PAGE = "the enrollment certificate"
+
 
 def semester_classes(sigaa: SigaaSession) -> list[Class]:
     """The Classes of the semester, opening the certificate from the portal menu."""
@@ -17,9 +19,10 @@ def enrolled_classes(html: str) -> list[Class]:
     soup = BeautifulSoup(html, "html.parser")
     table = soup.find("table", id="matriculas")
     if table is None:
-        raise PageChangedError("the enrollment certificate has no Classes table")
+        raise PageChangedError(PAGE, "no Classes table")
     semester = _semester(soup)
-    return [_class(row, semester) for row in table.find("tbody").find_all("tr", recursive=False)]
+    rows = (table.tbody or table).find_all("tr", recursive=False)
+    return [_class(row, semester) for row in rows if row.find("td", class_="codigo")]
 
 
 def _class(row: Tag, semester: str) -> Class:
@@ -38,9 +41,10 @@ def _class(row: Tag, semester: str) -> Class:
 
 def _semester(soup: BeautifulSoup) -> str:
     label = soup.find(string=lambda s: s and "Letivo:" in s)
-    value = label.find_parent("td").find_next_sibling("td") if label else None
+    cell = label.find_parent("td") if label else None
+    value = cell.find_next_sibling("td") if cell else None
     if value is None or value.strong is None:
-        raise PageChangedError("the enrollment certificate has no semester")
+        raise PageChangedError(PAGE, "no semester")
     return _text(value.strong)
 
 
