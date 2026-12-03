@@ -1,7 +1,7 @@
 """Turns a SIGAA HAR recording into HTML pages that are safe to publish as fixtures.
 
 Usage:
-    uv run python tools/sanitize_har.py recording.har --out tests/fixtures/sigaa/portal
+    uv run python recording/sanitize_har.py recording.har --out tests/fixtures/sigaa/portal
 
 Only SIGAA's HTML pages are written, plus a manifest.json describing the
 requests that produced them. Passwords, cookies and tokens never reach the

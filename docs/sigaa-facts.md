@@ -45,7 +45,7 @@ A Teacher may also keep a calendar outside SIGAA, linked in the Class descriptio
 
 SIGAA declares 25 minutes. The student portal and the Class pages call `Relogio.init(25)`, which fills the "Tempo de Sessão" counter in the page header ("Tempo restante para a expiração da sessão.") with 25 minutes and counts it down to "Sessão Expirada".
 
-This was read from SIGAA, not measured. A partial run of `mcp/tools/measure_session.py` only showed the session still alive after 5 idle minutes, and it was stopped there. consigaa does not depend on the exact value: it must detect an expired session anyway (a page that comes back as the sign-in form) and sign in again, because a session can also end for other reasons, such as the Student signing in from a browser. The 25 minutes only tell it when to sign in again without trying first.
+This was read from SIGAA, not measured. A partial run of `mcp/recording/measure_session.py` only showed the session still alive after 5 idle minutes, and it was stopped there. consigaa does not depend on the exact value: it must detect an expired session anyway (a page that comes back as the sign-in form) and sign in again, because a session can also end for other reasons, such as the Student signing in from a browser. The 25 minutes only tell it when to sign in again without trying first.
 
 Without a session, `GET portais/discente/discente.jsf` answers `302` to the sign-in form on `autenticacao.ufrn.br` (seen on 2026-12-03). consigaa takes landing on that host as "signed out". An expired session was not recorded; if SIGAA shows its own expired page on `sigaa.ufrn.br` instead, consigaa reports that the page changed rather than signing in again.
 

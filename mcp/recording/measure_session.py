@@ -1,7 +1,7 @@
 """Measures how long an idle SIGAA session lasts, using your own login.
 
 Run it only on your own computer, with the credentials in environment variables:
-    SIGAA_USER=... SIGAA_PASSWORD=... uv run python tools/measure_session.py
+    SIGAA_USER=... SIGAA_PASSWORD=... uv run python recording/measure_session.py
 
 It logs in, stays idle for growing intervals and checks whether the session is
 still alive after each one. Each check counts as activity, so every interval is

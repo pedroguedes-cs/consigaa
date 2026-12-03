@@ -32,14 +32,14 @@ A raw HAR holds your real name, matrícula and grades, and `login.har` also hold
 
 ## Sanitizing
 
-Both scripts live in [`mcp/tools/`](../mcp/tools/) and run from the `mcp/` folder.
+Both scripts live in [`mcp/recording/`](../mcp/recording/) and run from the `mcp/` folder.
 
 ```bash
 cd mcp
 ```
 
 ```bash
-uv run python tools/sanitize_har.py ~/Downloads/portal.har --out tests/fixtures/sigaa/portal
+uv run python recording/sanitize_har.py ~/Downloads/portal.har --out tests/fixtures/sigaa/portal
 ```
 
 The output folder (`mcp/tests/fixtures/sigaa/portal` here) gets one HTML file per SIGAA page and a `manifest.json` with the request behind each page (method, URL and form fields, with secrets redacted). The sanitizer names each page after its SIGAA address (`00-portais-discente-discente.html`). Before committing, rename each one after what it shows (`list.html`, `opened.html`) and update its `file` in `manifest.json`.
@@ -58,7 +58,7 @@ The sanitizer finds people by where SIGAA puts them (the "Nome" column, "Enviada
 ## Measuring how long a session lasts
 
 ```bash
-SIGAA_USER=your.login SIGAA_PASSWORD='your password' uv run python tools/measure_session.py
+SIGAA_USER=your.login SIGAA_PASSWORD='your password' uv run python recording/measure_session.py
 ```
 
 It logs in, stays idle for growing intervals (5, 10, 15, 20, 30, 45, 60, 90, 120, 180 and 240 minutes) and checks the portal after each one. When the session dies, it logs in again and narrows the gap down to 5 minutes. It can take several hours, so leave the terminal open. Use `--waits 10 20 40` to try other intervals.
