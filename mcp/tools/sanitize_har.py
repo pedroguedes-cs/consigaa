@@ -50,6 +50,7 @@ MATRICULA_HEADERS = {"matrícula"}
 GRADE_HEADER = re.compile(
     r"^(unid\.?\s*\d+|\d+ª?\s*unid.*|reposição|resultado|média.*|nota.*|n\d+|recupera.*)$", re.I
 )
+STUDENT_MENU_FORM = "menu:form_menu_discente"
 ID_ATTRS = {"idusuario", "identrada", "idpessoa", "iddiscente", "cpf"}
 NAME_ATTRS = {"nome"}
 LOGIN_ATTRS = {"login"}
@@ -79,6 +80,7 @@ class Findings:
     logins: set[str] = field(default_factory=set)
     emails: set[str] = field(default_factory=set)
     matriculas: set[str] = field(default_factory=set)
+    ids: set[str] = field(default_factory=set)
 
 
 def norm(text: str) -> str:
@@ -266,6 +268,10 @@ def find_in_tags(page: Page, found: Findings) -> None:
             elif attr in LOGIN_ATTRS and value.strip():
                 found.logins.add(value.strip())
             find_patterns(value, found)
+        if tag.name == "input" and tag.get("name") == "id" and tag.find_parent("form", id=STUDENT_MENU_FORM):
+            # The portal menu carries the Student's internal SIGAA id, and posts it back.
+            if tag.get("value", "").strip():
+                found.ids.add(tag["value"].strip())
         if tag.name in {"acronym", "abbr"} and LOGIN_TEXT.match(tag.get_text().strip()):
             found.logins.add(tag.get_text().strip())
             if looks_like_name(tag.get("title", "")):
@@ -301,6 +307,8 @@ class Replacer:
             self.table[email.casefold()] = self.fake_email(email)
         for matricula in found.matriculas:
             self.table[matricula] = fakes.get("matricula", matricula)
+        for student_id in found.ids:
+            self.table[student_id] = fakes.get("id", student_id)
         for token in tokens:
             self.table.setdefault(token.casefold(), fakes.get("name_token", token))
         keys = sorted(self.table, key=len, reverse=True)

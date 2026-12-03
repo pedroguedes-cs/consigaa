@@ -16,6 +16,7 @@ STUDENT_LOGIN = "maria.oliveira.7"
 STUDENT_EMAIL = "maria.eduarda.oliveira@gmail.com"
 MATRICULA = "20231234567"
 USER_ID = "918273"
+STUDENT_ID = "4815162"
 ADVISOR = "JOSE RICARDO NUNES BRAGANCA"
 ADVISOR_EMAIL = "jricardo@dimap.ufrn.br"
 FORUM_AUTHOR = "HELIO AUGUSTO PRATES"
@@ -28,7 +29,7 @@ CLASSMATE_GRADES = ["9,2", "8,8"]
 IRA = "7.4321"
 
 REAL_VALUES = [
-    STUDENT, STUDENT_SHORT, STUDENT_LOGIN, STUDENT_EMAIL, MATRICULA, ADVISOR, ADVISOR_EMAIL,
+    STUDENT_ID, STUDENT, STUDENT_SHORT, STUDENT_LOGIN, STUDENT_EMAIL, MATRICULA, ADVISOR, ADVISOR_EMAIL,
     FORUM_AUTHOR, FORUM_LOGIN, CLASSMATE, CLASSMATE_MATRICULA, DOCENTE,
 ]
 REAL_TOKENS = ["EDUARDA", "SOARES", "OLIVEIRA", "RICARDO", "BRAGANCA", "HELIO", "PRATES", "THIAGO", "VALADARES", "FAGUNDES"]
@@ -64,6 +65,11 @@ PORTAL = f"""<!DOCTYPE html>
   <tr><td><a href="/sigaa/verForum.jsf;jsessionid={SESSION_COOKIE}">Grupos de estudo</a></td>
       <td><acronym title="{FORUM_AUTHOR}"> {FORUM_LOGIN} </acronym></td><td>2</td></tr>
 </table>
+<form id="menu:form_menu_discente" action="/sigaa/portais/discente/discente.jsf" method="post">
+  <input type="hidden" name="menu:form_menu_discente" value="menu:form_menu_discente" />
+  <input type="hidden" name="id" value="{STUDENT_ID}" />
+  <input type="hidden" name="jscook_action" />
+</form>
 <form id="form_acessarTurmaVirtual" action="/sigaa/portais/discente/discente.jsf;jsessionid={SESSION_COOKIE}" method="post">
   <a href="#" onclick="jsfcljs(document.getElementById('form_acessarTurmaVirtual'),{{'frontEndIdTurma':'13472A842F5C7114'}},'');">GRAFOS</a>
   <input type="hidden" name="javax.faces.ViewState" value="j_id1" />
@@ -179,10 +185,17 @@ CERTIFICATE = f"""<!DOCTYPE html>
 
 
 def certificate_har() -> dict:
-    entry = _entry(
-        "POST",
-        "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf",
-        html=CERTIFICATE,
-        params=[("jscook_action", "menu_form_menu_discente_discente_menu:A]#{ portalDiscente.atestadoMatricula }")],
-    )
-    return {"log": {"version": "1.2", "entries": [entry]}}
+    portal_url = "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf"
+    entries = [
+        _entry("GET", portal_url, html=PORTAL),
+        _entry(
+            "POST",
+            portal_url,
+            html=CERTIFICATE,
+            params=[
+                ("id", STUDENT_ID),
+                ("jscook_action", "menu_form_menu_discente_discente_menu:A]#{ portalDiscente.atestadoMatricula }"),
+            ],
+        ),
+    ]
+    return {"log": {"version": "1.2", "entries": entries}}
