@@ -4,6 +4,7 @@ It plays the sign-in on autenticacao.ufrn.br and the student portal on
 sigaa.ufrn.br, so the extension can be exercised without the network.
 """
 
+import re
 import threading
 from pathlib import Path
 from urllib.parse import parse_qs
@@ -36,6 +37,10 @@ class FakeSigaa:
         self._open_class: str | None = None
         # Each Class's "Frequência" page, by the frontEndIdTurma that opens it.
         self.attendance: dict[str, str] = {}
+        # Each Class's "Notícias" list, by frontEndIdTurma, and each Announcement page, by its id.
+        self.announcement_lists: dict[str, str] = {}
+        self.announcements: dict[str, str] = {}
+        self.opened_announcements: list[str] = []
         self.transport = httpx.MockTransport(self._handle)
 
     def make_sign_ins_meet(self, parties: int) -> None:
@@ -96,12 +101,41 @@ class FakeSigaa:
             if self._open_class and "formMenu:j_id_jsp_1879301362_97" in form:
                 page_ = self.attendance.get(self._open_class) or self._page("attendance/table.html")
                 return httpx.Response(200, html=page_)
+            if self._open_class and "formMenu:j_id_jsp_1879301362_88" in form:
+                return httpx.Response(200, html=self._announcement_list())
             return httpx.Response(500)
+        if host == "sigaa.ufrn.br" and path == "/sigaa/ava/NoticiaTurma/listar.jsf" and request.method == "POST":
+            if self._session is None or request.headers.get("Cookie") != f"JSESSIONID={self._session}":
+                return httpx.Response(302, headers={"Location": SIGN_IN_URL})
+            form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
+            if "id" not in form:
+                return httpx.Response(500)
+            self.opened_announcements.append(form["id"])
+            return httpx.Response(200, html=self._announcement(form["id"]))
         return httpx.Response(404)
 
     def _page(self, name: str) -> str:
         """The recorded page, or the version a test changed."""
         return self.changed.get(name) or page(name)
+
+    def _announcement_list(self) -> str:
+        return self.announcement_lists.get(self._open_class or "") or self._page("announcements/list.html")
+
+    def _announcement(self, id_: str) -> str:
+        """The recorded Announcement, or the same page with the title and date the list shows for `id_`."""
+        if id_ in self.announcements:
+            return self.announcements[id_]
+        opened = self._page("announcements/opened.html")
+        row = re.search(
+            r'class="first">([^<]*)</td>\s*<td class="width75">([^<]*)</td>(?:(?!</tr>).)*' + rf"'id':'{id_}'",
+            self._announcement_list(),
+            re.S,
+        )
+        if row is None:
+            return opened
+        title, day = row.group(1).strip(), row.group(2).strip()
+        opened = opened.replace("\t\t\tRetorno de aula em 30/11\n", f"\t\t\t{title}\n", 1)
+        return opened.replace("\t\t\t24/11/2026 11:41 ", f"\t\t\t{day} 11:41 ", 1)
 
     def _portal(self) -> str:
         view_state = f"{self._session}-{len(self._view_states) + 1}"

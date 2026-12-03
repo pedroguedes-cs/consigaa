@@ -49,6 +49,10 @@
     {
       "name": "get_attendance",
       "description": "Mostra as faltas e a Carga horária de 1 Turma ou de todas, e avisa quando a Frequência ainda não foi lançada"
+    },
+    {
+      "name": "get_announcements",
+      "description": "Mostra as Notícias de 1 Turma ou de todas, com data, Docente e texto, de hoje, desta semana ou desde uma data"
     }
   ],
   "compatibility": {

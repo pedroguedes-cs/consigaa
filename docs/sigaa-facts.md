@@ -74,3 +74,15 @@ The page lists each class day as "Presente", "N Falta(s)" or "Não Registrada", 
 - "Presenças Registradas": periods present (59). Absences are the recorded periods minus these (6, the same as the 3 days of "2 Falta(s)").
 
 A Class with no Attendance recorded was not recorded. consigaa assumes its page shows 0 recorded periods and answers "not recorded yet" instead of 0 absences. If the line is missing, it reports that the page changed.
+
+## Where the Announcements of a Class are
+
+On the Class's "Notícias" page (Turma > Notícias, `announcements/list.html`), reached like the Attendance: the student portal, the Class's link, then the "Notícias" item of the Class menu. The list shows each Announcement's title and date (no time), newest first. Each row's link posts the list form with the Announcement's `id` to `ava/NoticiaTurma/listar.jsf`, which answers with "Visualização de Notícia" (`announcements/opened.html`): title, date with time and the text.
+
+consigaa filters by the list's dates first and only opens the Announcements inside the period asked for, so "today" costs one request per Announcement of the day.
+
+Not recorded, and assumed:
+
+- **Who wrote it**: neither page names the author. consigaa gives the Teachers of the Class, from the enrollment certificate.
+- **Opening several in a row**: consigaa posts the same list form (same `javax.faces.ViewState`) once per Announcement, without going back to the list in between. The recording opened only 1. If SIGAA refuses a reused view, the second Announcement comes back as some other page and consigaa reports that the page changed.
+- **A Class with no Announcements**: taken to show the "Notícias" form without a table, which gives an empty list.
