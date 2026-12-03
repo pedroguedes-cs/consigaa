@@ -6,6 +6,7 @@ import httpx
 from mcp.server.mcpserver import MCPServer
 
 import modules.announcements.tool
+import modules.assessments.tool
 import modules.attendance.tool
 import modules.classes.tool
 from sigaa.session import SigaaSession
@@ -17,6 +18,7 @@ def build_server(username: str, password: str, *, transport: httpx.BaseTransport
     modules.classes.tool.register(server, sigaa)
     modules.attendance.tool.register(server, sigaa)
     modules.announcements.tool.register(server, sigaa)
+    modules.assessments.tool.register(server, sigaa)
     return server
 
 

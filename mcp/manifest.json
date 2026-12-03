@@ -53,6 +53,10 @@
     {
       "name": "get_announcements",
       "description": "Mostra as Notícias de 1 Turma ou de todas, com data, Docente e texto, de hoje, desta semana ou desde uma data"
+    },
+    {
+      "name": "get_assessments",
+      "description": "Mostra as próximas Avaliações de 1 Turma ou de todas, em ordem de data, com dia e horário"
     }
   ],
   "compatibility": {
