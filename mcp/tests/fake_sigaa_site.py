@@ -55,5 +55,10 @@ class FakeSigaa:
         if host == "sigaa.ufrn.br" and path == "/sigaa/portais/discente/discente.jsf":
             if self._session is None or request.headers.get("Cookie") != f"JSESSIONID={self._session}":
                 return httpx.Response(302, headers={"Location": SIGN_IN_URL})
-            return httpx.Response(200, html=page("portal/home.html"))
+            if request.method == "GET":
+                return httpx.Response(200, html=page("portal/home.html"))
+            form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
+            if "portalDiscente.atestadoMatricula" in form.get("jscook_action", "") and form.get("javax.faces.ViewState"):
+                return httpx.Response(200, html=page("enrollment/certificate.html"))
+            return httpx.Response(500)
         return httpx.Response(404)

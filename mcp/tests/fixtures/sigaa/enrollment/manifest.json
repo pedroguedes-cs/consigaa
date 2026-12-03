@@ -1,0 +1,26 @@
+[
+  {
+    "file": "certificate.html",
+    "method": "POST",
+    "url": "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf",
+    "params": [
+      [
+        "menu:form_menu_discente",
+        "menu:form_menu_discente"
+      ],
+      [
+        "id",
+        "898829"
+      ],
+      [
+        "jscook_action",
+        "menu_form_menu_discente_discente_menu:A]#{ portalDiscente.atestadoMatricula }"
+      ],
+      [
+        "javax.faces.ViewState",
+        "j_id8"
+      ]
+    ],
+    "title": "Ensino > Atestado de Matrícula"
+  }
+]

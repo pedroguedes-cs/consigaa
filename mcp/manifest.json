@@ -44,7 +44,7 @@
   "tools": [
     {
       "name": "list_classes",
-      "description": "Lista as Turmas do semestre: Componente curricular, local e horário"
+      "description": "Lista as Turmas do semestre: Componente curricular, Docente, local e horário"
     }
   ],
   "compatibility": {

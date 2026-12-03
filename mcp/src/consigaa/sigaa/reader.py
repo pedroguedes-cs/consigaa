@@ -4,7 +4,7 @@ import httpx
 
 from consigaa.academic import Class
 from consigaa.institutions import Institution
-from consigaa.sigaa import portal
+from consigaa.sigaa import certificate, portal
 from consigaa.sigaa.errors import SigaaError, SignInError
 
 
@@ -27,14 +27,16 @@ class SigaaReader:
         )
 
     def semester_classes(self) -> list[Class]:
-        return portal.semester_classes(self._get(self.institution.portal_url).text)
+        url = self.institution.portal_url
+        fields = portal.menu_form(self._request("GET", url).text, "portalDiscente.atestadoMatricula")
+        return certificate.enrolled_classes(self._request("POST", url, data=fields).text)
 
-    def _get(self, url: str) -> httpx.Response:
+    def _request(self, method: str, url: str, data: dict[str, str] | None = None) -> httpx.Response:
         try:
-            response = self.http.get(url)
+            response = self.http.request(method, url, data=data)
             if self.institution.is_sign_in_page(response):
                 self._sign_in()
-                response = self.http.get(url)
+                response = self.http.request(method, url, data=data)
             response.raise_for_status()
         except httpx.HTTPStatusError as error:
             raise SigaaError(

@@ -18,8 +18,8 @@ def register(server: MCPServer, source: ClassesSource) -> None:
     def list_classes() -> list[Class]:
         """Lists the Student's Classes ("Turmas") of the current semester in SIGAA.
 
-        Each Class has its Course ("Componente Curricular"), the classroom ("Local")
-        and the schedule ("Horário") in SIGAA's code, such as 24M34: weekdays
+        Each Class has its Course code and name ("Componente Curricular"), its
+        Teachers ("Docentes"), the classroom ("Local") and the schedule ("Horário") in SIGAA's code, such as 24M34: weekdays
         (2 = Monday ... 7 = Saturday), shift (M morning, T afternoon, N night) and
         class periods of that shift, followed by the dates it applies to.
         """

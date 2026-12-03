@@ -9,13 +9,17 @@ USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"
 
 GRAFOS = {
+    "course_code": "DIM0549",
     "course": "GRAFOS",
+    "teachers": ["FERRAZ FARIAS MOURA"],
     "semester": "2026.2",
     "classroom": "Setor 3 - 3H4",
     "schedule": "24M34 (10/08/2026 - 11/12/2026), 247M34 (12/12/2026 - 19/12/2026)",
 }
 LFA = {
+    "course_code": "DIM0606",
     "course": "LINGUAGENS FORMAIS E AUTÔMATOS",
+    "teachers": ["CAMILA DA VASCONCELOS FABIO"],
     "semester": "2026.2",
     "classroom": "Setor 3 - 3E3",
     "schedule": "24M56 (10/08/2026 - 05/12/2026), 247M56 (06/12/2026 - 19/12/2026)",

@@ -18,6 +18,7 @@ Each folder is one recorded path, and each HTML file is one page SIGAA returned 
 | `announcements/opened.html` | 1 Announcement opened from the list, with title, date and text. |
 | `assessments/list.html` | Atividades > Avaliações. |
 | `assignments/list.html` | Atividades > Tarefas. |
+| `enrollment/certificate.html` | Ensino > Emitir Atestado de Matrícula, recorded on 2026-12-03. |
 
 All Class pages are POSTs that keep the address of the page they came from: entering a Class posts to `portais/discente/discente.jsf`, and every item of the Class menu posts to `ava/index.jsf`. Opening an Announcement posts its `id` to `ava/NoticiaTurma/listar.jsf`. Each `manifest.json` lists the form fields of the request.
 
@@ -54,4 +55,8 @@ On the maintainer's network, `sigaa.ufrn.br` publishes an IPv6 address that does
 
 ## Where the Teacher of a Class is
 
-Not in the recordings. "Turmas do Semestre" on the student portal lists each Class with its Course, classroom ("Local") and schedule ("Horário"), but no Teacher. The Class main page shows the Course code (`DIM0549 - GRAFOS`) and the class number (`T01`), and names people only as authors of topics ("Cadastrado por:"), which is not reliably the Teacher. The Class menu probably has a participants page that lists the Teacher; it needs a new recording before consigaa can show the Teacher.
+On the enrollment certificate. "Turmas do Semestre" on the student portal has no Teacher, but Ensino > Emitir Atestado de Matrícula (`enrollment/certificate.html`) lists every Class of the semester in one page: Course code and name, Teachers, class number, enrollment status, classroom and schedule. consigaa reads the Classes from there.
+
+The certificate opens with a POST to `portais/discente/discente.jsf` carrying the portal menu form (`menu:form_menu_discente`, its `id` and `javax.faces.ViewState`) and `jscook_action` set to the menu item `#{ portalDiscente.atestadoMatricula }`.
+
+Each Teacher is a `span.docente` inside the Course cell. The recording has 1 Teacher per Class; how SIGAA lists a Class with 2 Teachers is not recorded, so consigaa assumes one `span.docente` each.

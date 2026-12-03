@@ -1,35 +1,23 @@
 """Reads the student portal ("Portal do Discente")."""
 
-from bs4 import BeautifulSoup, Tag
+import re
 
-from consigaa.academic import Class
+from bs4 import BeautifulSoup
+
 from consigaa.sigaa.errors import PageChangedError
 
-
-def semester_classes(html: str) -> list[Class]:
-    """The Classes listed under "Turmas do Semestre"."""
-    panel = BeautifulSoup(html, "html.parser").find(id="turmas-portal")
-    if panel is None:
-        raise PageChangedError('the portal has no "Turmas do Semestre" panel')
-    table = next(
-        (t for t in panel.find_all("table") if "Componente Curricular" in _text(t.find("thead"))),
-        None,
-    )
-    if table is None:
-        raise PageChangedError('"Turmas do Semestre" has no Classes table')
-
-    classes = []
-    semester = ""
-    for row in table.find("tbody").find_all("tr", recursive=False):
-        cells = row.find_all("td", recursive=False)
-        if len(cells) == 1:
-            # A heading row names the semester; the hidden rows after each Class are empty.
-            semester = _text(cells[0]) or semester
-        elif row.find("td", class_="descricao"):
-            course, classroom, schedule = (_text(cell) for cell in cells[:3])
-            classes.append(Class(course=course, semester=semester, classroom=classroom, schedule=schedule))
-    return classes
+MENU_FORM = "menu:form_menu_discente"
 
 
-def _text(tag: Tag | None) -> str:
-    return " ".join(tag.get_text(" ").split()) if tag else ""
+def menu_form(html: str, action: str) -> dict[str, str]:
+    """The fields the portal menu posts to open the item that runs `action`."""
+    soup = BeautifulSoup(html, "html.parser")
+    form = soup.find("form", id=MENU_FORM)
+    if form is None:
+        raise PageChangedError("the portal has no menu")
+    item = re.search(r"'([^']*#\{\s*" + re.escape(action) + r"\s*\}[^']*)'", html)
+    if item is None:
+        raise PageChangedError(f"the portal menu has no {action}")
+    fields = {field["name"]: field.get("value", "") for field in form.find_all("input") if field.get("name")}
+    fields["jscook_action"] = item.group(1)
+    return fields
