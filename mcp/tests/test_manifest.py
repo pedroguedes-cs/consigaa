@@ -34,5 +34,13 @@ def test_lists_every_tool_the_server_offers():
     assert {tool["name"] for tool in manifest["tools"]} == anyio.run(tool_names)
 
 
+def test_every_tool_only_reads():
+    async def tools():
+        async with Client(build_server("", "")) as client:
+            return (await client.list_tools()).tools
+
+    assert all(tool.annotations and tool.annotations.read_only_hint for tool in anyio.run(tools))
+
+
 def test_installs_only_what_the_server_needs():
     assert "--no-dev" in manifest["server"]["mcp_config"]["args"]
