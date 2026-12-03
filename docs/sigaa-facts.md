@@ -27,7 +27,7 @@ All Class pages are POSTs that keep the address of the page they came from: ente
 2. `POST` to the same address with those fields (and `submit`) answers `302` to `sigaa.ufrn.br/sigaa/login/cas?ticket=...`.
 3. SIGAA redirects through `paginaInicial.do`, `telasPosSelecaoVinculos.jsf` and `verPortalDiscente.do` until `portais/discente/discente.jsf`, the student portal.
 
-A Student with more than one vínculo (enrollment link) probably stops at a selection page in step 3. This recording has a single vínculo.
+A Student with more than one vínculo (enrollment link) probably stops at a selection page in step 3. This recording has a single vínculo, and consigaa does not handle that page yet: it reports that the portal page changed.
 
 ## Where the calendar is
 
@@ -46,6 +46,12 @@ SIGAA declares 25 minutes. The student portal and the Class pages call `Relogio.
 
 This was read from SIGAA, not measured. A partial run of `mcp/tools/measure_session.py` only showed the session still alive after 5 idle minutes, and it was stopped there. consigaa does not depend on the exact value: it must detect an expired session anyway (a page that comes back as the sign-in form) and sign in again, because a session can also end for other reasons, such as the Student signing in from a browser. The 25 minutes only tell it when to sign in again without trying first.
 
+Without a session, `GET portais/discente/discente.jsf` answers `302` to the sign-in form on `autenticacao.ufrn.br` (seen on 2026-12-03). consigaa takes landing on that host as "signed out". An expired session was not recorded; if SIGAA shows its own expired page on `sigaa.ufrn.br` instead, consigaa reports that the page changed rather than signing in again.
+
 ## Network
 
 On the maintainer's network, `sigaa.ufrn.br` publishes an IPv6 address that does not answer, while IPv4 answers in about 0.1 s. `httpx` tries IPv6 first and only falls back to IPv4 after the connect timeout, so each new connection took about 1 extra minute. The extension's HTTP client should not wait that long on IPv6, for example by connecting over IPv4 or using a short connect timeout.
+
+## Where the Teacher of a Class is
+
+Not in the recordings. "Turmas do Semestre" on the student portal lists each Class with its Course, classroom ("Local") and schedule ("Horário"), but no Teacher. The Class main page shows the Course code (`DIM0549 - GRAFOS`) and the class number (`T01`), and names people only as authors of topics ("Cadastrado por:"), which is not reliably the Teacher. The Class menu probably has a participants page that lists the Teacher; it needs a new recording before consigaa can show the Teacher.

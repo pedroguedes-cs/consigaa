@@ -7,7 +7,7 @@ Ask Claude about your academic life in SIGAA, UFRN's academic system:
 - "Did any professor post something today?"
 - "When is my next exam?"
 
-A read-only MCP server, packaged as a Claude Desktop extension. It runs on your computer. Work in progress, no release yet.
+A read-only MCP server, packaged as a Claude Desktop extension. It runs on your computer. Work in progress, no release yet. To build and install it yourself, see [docs/installing.md](docs/installing.md).
 
 ## License
 

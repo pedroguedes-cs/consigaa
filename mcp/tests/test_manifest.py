@@ -1,0 +1,34 @@
+import json
+from pathlib import Path
+
+import anyio
+from mcp import Client
+
+from consigaa.app import build_server
+
+MCP = Path(__file__).parent.parent
+manifest = json.loads((MCP / "manifest.json").read_text(encoding="utf-8"))
+
+
+def test_asks_for_the_sigaa_username_and_password():
+    fields = manifest["user_config"]
+    assert fields["username"]["required"] and not fields["username"].get("sensitive")
+    assert fields["password"]["required"] and fields["password"]["sensitive"]
+
+
+def test_hands_the_credentials_to_the_startup_file():
+    server = manifest["server"]
+    assert server["type"] == "uv"
+    assert (MCP / server["entry_point"]).is_file()
+    assert server["mcp_config"]["env"] == {
+        "SIGAA_USERNAME": "${user_config.username}",
+        "SIGAA_PASSWORD": "${user_config.password}",
+    }
+
+
+def test_lists_every_tool_the_server_offers():
+    async def tool_names():
+        async with Client(build_server("", "")) as client:
+            return {tool.name for tool in (await client.list_tools()).tools}
+
+    assert {tool["name"] for tool in manifest["tools"]} == anyio.run(tool_names)
