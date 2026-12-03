@@ -1,4 +1,4 @@
-"""The Student's academic life, in the terms of GLOSSARY.md."""
+"""A Class ("Turma"), in the terms of GLOSSARY.md."""
 
 from dataclasses import dataclass
 

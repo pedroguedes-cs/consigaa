@@ -1,12 +1,12 @@
-"""Assembles the MCP server: SIGAA reader, Institution and tools."""
+"""Assembles the MCP server: SIGAA session, Institution and each subject's tools."""
 
 import httpx
 from mcp.server.mcpserver import MCPServer
 
 from institutions import Institution
 from institutions.ufrn import UFRN
+import modules.classes.tool
 from sigaa.reader import SigaaReader
-from tools import classes
 
 
 def build_server(
@@ -21,5 +21,5 @@ def build_server(
         "consigaa",
         instructions=f"Reads the Student's own academic data from {institution.name}'s SIGAA. Read only.",
     )
-    classes.register(server, reader)
+    modules.classes.tool.register(server, reader)
     return server

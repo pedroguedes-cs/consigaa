@@ -1,9 +1,15 @@
-"""Reads the enrollment certificate ("Atestado de Matrícula")."""
+"""Reads the Classes from the enrollment certificate ("Atestado de Matrícula")."""
 
 from bs4 import BeautifulSoup, Tag
 
-from academic import Class
+from modules.classes.model import Class
 from sigaa.errors import PageChangedError
+from sigaa.reader import SigaaReader
+
+
+def semester_classes(sigaa: SigaaReader) -> list[Class]:
+    """The Classes of the semester, opening the certificate from the portal menu."""
+    return enrolled_classes(sigaa.open_portal_menu("portalDiscente.atestadoMatricula"))
 
 
 def enrolled_classes(html: str) -> list[Class]:

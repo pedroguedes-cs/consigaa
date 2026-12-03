@@ -2,9 +2,8 @@
 
 import httpx
 
-from academic import Class
 from institutions import Institution
-from sigaa import certificate, portal
+from sigaa import portal
 from sigaa.errors import SigaaError, SignInError
 
 
@@ -26,10 +25,11 @@ class SigaaReader:
             timeout=httpx.Timeout(30, connect=10),
         )
 
-    def semester_classes(self) -> list[Class]:
+    def open_portal_menu(self, action: str) -> str:
+        """The page the portal menu opens for `action`, such as `portalDiscente.atestadoMatricula`."""
         url = self.institution.portal_url
-        fields = portal.menu_form(self._request("GET", url).text, "portalDiscente.atestadoMatricula")
-        return certificate.enrolled_classes(self._request("POST", url, data=fields).text)
+        fields = portal.menu_form(self._request("GET", url).text, action)
+        return self._request("POST", url, data=fields).text
 
     def _request(self, method: str, url: str, data: dict[str, str] | None = None) -> httpx.Response:
         try:
