@@ -49,6 +49,10 @@
     {
       "name": "get_attendance",
       "description": "Mostra as faltas e a Carga horária de 1 Turma ou de todas, e avisa quando a Frequência ainda não foi lançada"
+    },
+    {
+      "name": "get_grades",
+      "description": "Mostra as notas por Unidade e a Média parcial de 1 Turma ou de todas, separando nota não lançada de nota 0"
     }
   ],
   "compatibility": {

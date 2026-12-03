@@ -36,6 +36,8 @@ class FakeSigaa:
         self._open_class: str | None = None
         # Each Class's "Frequência" page, by the frontEndIdTurma that opens it.
         self.attendance: dict[str, str] = {}
+        # Each Class's "Ver Notas" page, by the frontEndIdTurma that opens it.
+        self.grades: dict[str, str] = {}
         self.transport = httpx.MockTransport(self._handle)
 
     def make_sign_ins_meet(self, parties: int) -> None:
@@ -95,6 +97,9 @@ class FakeSigaa:
             form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
             if self._open_class and "formMenu:j_id_jsp_1879301362_97" in form:
                 page_ = self.attendance.get(self._open_class) or self._page("attendance/table.html")
+                return httpx.Response(200, html=page_)
+            if self._open_class and "formMenu:j_id_jsp_1879301362_99" in form:
+                page_ = self.grades.get(self._open_class) or self._page("grades/table.html")
                 return httpx.Response(200, html=page_)
             return httpx.Response(500)
         return httpx.Response(404)
