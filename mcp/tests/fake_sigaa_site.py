@@ -33,6 +33,9 @@ class FakeSigaa:
         self.sign_in_meeting: threading.Barrier | None = None
         self.expire_after_next_portal = False
         self._view_states: set[str] = set()
+        self._open_class: str | None = None
+        # Each Class's "Frequência" page, by the frontEndIdTurma that opens it.
+        self.attendance: dict[str, str] = {}
         self.transport = httpx.MockTransport(self._handle)
 
     def make_sign_ins_meet(self, parties: int) -> None:
@@ -82,6 +85,17 @@ class FakeSigaa:
                 return httpx.Response(200, html=self._portal())
             if "portalDiscente.atestadoMatricula" in form.get("jscook_action", ""):
                 return httpx.Response(200, html=self._page("enrollment/certificate.html"))
+            if "frontEndIdTurma" in form:
+                self._open_class = form["frontEndIdTurma"]
+                return httpx.Response(200, html=self._page("class/home.html"))
+            return httpx.Response(500)
+        if host == "sigaa.ufrn.br" and path == "/sigaa/ava/index.jsf" and request.method == "POST":
+            if self._session is None or request.headers.get("Cookie") != f"JSESSIONID={self._session}":
+                return httpx.Response(302, headers={"Location": SIGN_IN_URL})
+            form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
+            if self._open_class and "formMenu:j_id_jsp_1879301362_97" in form:
+                page_ = self.attendance.get(self._open_class) or self._page("attendance/table.html")
+                return httpx.Response(200, html=page_)
             return httpx.Response(500)
         return httpx.Response(404)
 

@@ -1,10 +1,13 @@
-"""Reads the Classes from the enrollment certificate ("Atestado de Matrícula")."""
+"""Reads the Classes: from the enrollment certificate ("Atestado de Matrícula"), and the way into each one."""
+
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup, Tag
 
 from modules.classes.model import Class
 from sigaa.errors import PageChangedError
-from sigaa.session import SigaaSession
+from sigaa.forms import link_fields
+from sigaa.session import PORTAL_URL, Browser, SigaaSession
 
 PAGE = "the enrollment certificate"
 
@@ -50,3 +53,39 @@ def _semester(soup: BeautifulSoup) -> str:
 
 def _text(tag: Tag | None) -> str:
     return " ".join(tag.get_text(" ").split()) if tag else ""
+
+
+def open_class_menu(browser: Browser, course: str, item: str) -> str:
+    """The page that the menu item `item` (such as "Frequência") opens inside the Class of `course`."""
+    entries = {name: fields for name, fields in _portal_classes(browser.get(PORTAL_URL))}
+    if course not in entries:
+        raise PageChangedError("the student portal", f"no Class {course}")
+    class_page = browser.submit(PORTAL_URL, entries[course])
+    menu = BeautifulSoup(class_page, "html.parser").find("form", id="formMenu")
+    if menu is None or not menu.get("action"):
+        raise PageChangedError("the Class page", "no menu")
+    for link in menu.find_all("a"):
+        fields = link_fields(menu, link)
+        if fields is not None and _text(link) == item:
+            return browser.submit(urljoin(PORTAL_URL, menu["action"]), fields)
+    raise PageChangedError("the Class page", f"the menu has no {item}")
+
+
+def portal_courses(browser: Browser) -> list[str]:
+    """The Courses of the Classes listed in "Turmas do Semestre" on the student portal."""
+    return [name for name, _ in _portal_classes(browser.get(PORTAL_URL))]
+
+
+def _portal_classes(html: str) -> list[tuple[str, dict[str, str]]]:
+    """Each Class in "Turmas do Semestre", with the fields its link posts to open it."""
+    panel = BeautifulSoup(html, "html.parser").find("div", id="turmas-portal")
+    if panel is None:
+        raise PageChangedError("the student portal", "no Classes of the semester")
+    classes = []
+    for form in panel.find_all("form", id=lambda i: i and i.startswith("form_acessarTurmaVirtual")):
+        link = form.find("a")
+        fields = link_fields(form, link) if link else None
+        if fields is None or "frontEndIdTurma" not in fields:
+            raise PageChangedError("the student portal", "a Class without a link")
+        classes.append((_text(link), fields))
+    return classes

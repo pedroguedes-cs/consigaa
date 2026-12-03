@@ -62,3 +62,15 @@ On the enrollment certificate. "Turmas do Semestre" on the student portal has no
 The certificate opens with a POST to `portais/discente/discente.jsf` carrying the portal menu form (`menu:form_menu_discente`, its `id` and `javax.faces.ViewState`) and `jscook_action` set to the menu item `#{ portalDiscente.atestadoMatricula }`.
 
 Each Teacher is a `span.docente` inside the Course cell. The recording has 1 Teacher per Class; how SIGAA lists a Class with 2 Teachers is not recorded, so consigaa assumes one `span.docente` each.
+
+## Where the Attendance of a Class is
+
+On the Class's "Frequência" page (Alunos > Frequência, `attendance/table.html`). consigaa gets there in 3 steps: the student portal, the Class's link in "Turmas do Semestre" (a POST with its `frontEndIdTurma`), then the "Frequência" item of the Class menu (`formMenu`, posted to `ava/index.jsf`). It opens the portal again before each Class, so every form it posts comes from the page just read.
+
+The page lists each class day as "Presente", "N Falta(s)" or "Não Registrada", and ends with the counts consigaa reads, in class periods of 50 minutes:
+
+- "Número de Aulas definidas pela CH do Componente": the Workload (72 in the recording).
+- "Número de Aulas com Registro de Frequência": periods the Teacher recorded (65).
+- "Presenças Registradas": periods present (59). Absences are the recorded periods minus these (6, the same as the 3 days of "2 Falta(s)").
+
+A Class with no Attendance recorded was not recorded. consigaa assumes its page shows 0 recorded periods and answers "not recorded yet" instead of 0 absences. If the line is missing, it reports that the page changed.

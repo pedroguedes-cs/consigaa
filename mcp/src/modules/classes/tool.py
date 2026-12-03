@@ -2,6 +2,7 @@
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp_types import ToolAnnotations
 
 from modules.classes.model import Class
 from modules.classes.reader import semester_classes
@@ -10,7 +11,7 @@ from sigaa.session import SigaaSession
 
 
 def register(server: MCPServer, sigaa: SigaaSession) -> None:
-    @server.tool(title="Turmas do semestre")
+    @server.tool(title="Turmas do semestre", annotations=ToolAnnotations(readOnlyHint=True))
     def list_classes() -> list[Class]:
         """Lists the Student's Classes ("Turmas") of the current semester in SIGAA.
 

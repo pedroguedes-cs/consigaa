@@ -45,6 +45,10 @@
     {
       "name": "list_classes",
       "description": "Lista as Turmas do semestre: Componente curricular, Docente, local e horário"
+    },
+    {
+      "name": "get_attendance",
+      "description": "Mostra as faltas e a Carga horária de 1 Turma ou de todas, e avisa quando a Frequência ainda não foi lançada"
     }
   ],
   "compatibility": {
