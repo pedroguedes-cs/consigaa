@@ -2,10 +2,10 @@
 
 import httpx
 
-from consigaa.academic import Class
-from consigaa.institutions import Institution
-from consigaa.sigaa import certificate, portal
-from consigaa.sigaa.errors import SigaaError, SignInError
+from academic import Class
+from institutions import Institution
+from sigaa import certificate, portal
+from sigaa.errors import SigaaError, SignInError
 
 
 class SigaaReader:

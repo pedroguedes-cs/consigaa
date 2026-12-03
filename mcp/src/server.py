@@ -2,7 +2,7 @@
 
 import os
 
-from consigaa.app import build_server
+from app import build_server
 
 if __name__ == "__main__":
     build_server(os.environ.get("SIGAA_USERNAME", ""), os.environ.get("SIGAA_PASSWORD", "")).run()

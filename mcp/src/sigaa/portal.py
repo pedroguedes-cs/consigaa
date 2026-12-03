@@ -4,7 +4,7 @@ import re
 
 from bs4 import BeautifulSoup
 
-from consigaa.sigaa.errors import PageChangedError
+from sigaa.errors import PageChangedError
 
 MENU_FORM = "menu:form_menu_discente"
 

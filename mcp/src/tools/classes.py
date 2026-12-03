@@ -5,8 +5,8 @@ from typing import Protocol
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from consigaa.academic import Class
-from consigaa.sigaa.errors import SigaaError
+from academic import Class
+from sigaa.errors import SigaaError
 
 
 class ClassesSource(Protocol):

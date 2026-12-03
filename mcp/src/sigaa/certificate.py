@@ -2,8 +2,8 @@
 
 from bs4 import BeautifulSoup, Tag
 
-from consigaa.academic import Class
-from consigaa.sigaa.errors import PageChangedError
+from academic import Class
+from sigaa.errors import PageChangedError
 
 
 def enrolled_classes(html: str) -> list[Class]:

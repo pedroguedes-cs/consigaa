@@ -2,7 +2,7 @@ import httpx
 import pytest
 from mcp import Client
 
-from consigaa.app import build_server
+from app import build_server
 from fake_sigaa_site import FakeSigaa
 
 USERNAME = "usuario.1"

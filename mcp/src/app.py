@@ -3,10 +3,10 @@
 import httpx
 from mcp.server.mcpserver import MCPServer
 
-from consigaa.institutions import Institution
-from consigaa.institutions.ufrn import UFRN
-from consigaa.sigaa.reader import SigaaReader
-from consigaa.tools import classes
+from institutions import Institution
+from institutions.ufrn import UFRN
+from sigaa.reader import SigaaReader
+from tools import classes
 
 
 def build_server(
