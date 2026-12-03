@@ -129,3 +129,14 @@ def test_cli_writes_pages_and_keeps_the_map_private(tmp_path, map_path, capsys):
     assert "2 pages written" in capsys.readouterr().out
     if sys.platform != "win32":  # Windows has no owner-only file mode
         assert map_path.stat().st_mode & 0o777 == 0o600
+
+
+def test_enrollment_certificate_loses_teachers_and_verification_code(tmp_path):
+    sanitize(real.certificate_har(), tmp_path / "out", fakes=Pseudonyms())
+    page = (tmp_path / "out" / "00-portais-discente-discente.html").read_text(encoding="utf-8")
+
+    for token in real.CERTIFICATE_TEACHER.split():
+        assert token not in page
+    assert real.CERTIFICATE_CODE not in page
+    teacher = BeautifulSoup(page, "html.parser").find("span", class_="docente").get_text()
+    assert len(teacher.split()) == 3

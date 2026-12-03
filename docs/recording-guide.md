@@ -14,6 +14,7 @@ Record one HAR file per path, named after it (`login.har`, `portal.har`, ...). E
 | `attendance.har` | Inside a Class: Alunos > Frequência. |
 | `grades.har` | Inside a Class: Alunos > Ver Notas. |
 | `announcements.har` | Inside a Class: Turma > Notícias, then open 1 Announcement. |
+| `enrollment.har` | Ensino > Emitir Atestado de Matrícula. |
 | `calendar.har` | Anything that looks like a calendar. In the portal: "Calendário Acadêmico de Graduação" and the dates in "Minhas atividades". Inside a Class: Atividades > Avaliações, Atividades > Tarefas and Turma > Plano de Curso. |
 
 Repeat `class`, `attendance`, `grades` and `announcements` for a second Class if one of them looks different (for example, a Class with no grades yet).
@@ -52,7 +53,7 @@ What the sanitizer does:
 
 The same real name always becomes the same fake name, across pages and across runs, because the real-to-fake map is saved in `~/.consigaa/anon-map.json`. That file holds real data: keep it on your computer.
 
-The sanitizer finds people by where SIGAA puts them (the "Nome" column, "Enviada por:", "Cadastrado por:", the orientador, forum authors). Before committing, open the pages and look for anything it missed. If a name slipped through, run it again with `--name "FULL NAME"` (repeatable). Attendance is kept as recorded.
+The sanitizer finds people by where SIGAA puts them (the "Nome" column, "Enviada por:", "Cadastrado por:", the orientador, forum authors, the Teachers on the enrollment certificate). It also replaces the certificate's verification code. Before committing, open the pages and look for anything it missed. If a name slipped through, run it again with `--name "FULL NAME"` (repeatable). Attendance is kept as recorded.
 
 ## Measuring how long a session lasts
 

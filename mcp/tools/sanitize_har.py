@@ -43,6 +43,7 @@ NAME_LABELS = {
     "discente:", "aluno:", "aluno(a):",
 }
 MATRICULA_LABELS = {"matrícula:"}
+CODE_LABELS = ("código de verificação",)
 INDICE_LABELS = {"mc:", "ira:", "mcn:", "iech:", "iepl:", "iea:", "iean:", "ispl:", "iechp:"}
 NAME_HEADERS = {"nome", "discente", "aluno", "aluno(a)"}
 MATRICULA_HEADERS = {"matrícula"}
@@ -68,6 +69,7 @@ class Page:
     soup: BeautifulSoup
     grade_nodes: list[NavigableString] = field(default_factory=list)
     indice_nodes: list[NavigableString] = field(default_factory=list)
+    code_nodes: list[NavigableString] = field(default_factory=list)
     id_attrs: list[tuple[Tag, str]] = field(default_factory=list)
 
 
@@ -201,6 +203,8 @@ def find_in_text(page: Page, found: Findings) -> None:
             found.matriculas.add(value)
         elif label in INDICE_LABELS and NUMBER.match(value):
             page.indice_nodes.append(following)
+        elif label.endswith(CODE_LABELS) and value:
+            page.code_nodes.append(following)
     for node in text_nodes(page.soup, include_code=True):
         find_patterns(str(node), found)
 
@@ -266,7 +270,7 @@ def find_in_tags(page: Page, found: Findings) -> None:
             found.logins.add(tag.get_text().strip())
             if looks_like_name(tag.get("title", "")):
                 found.names.add(" ".join(tag["title"].split()))
-        if "nome-orientador" in tag.get("class", []) or (tag.name == "span" and tag.find_parent("p", class_="usuario")):
+        if {"nome-orientador", "docente"} & set(tag.get("class", [])) or (tag.name == "span" and tag.find_parent("p", class_="usuario")):
             value = " ".join(tag.get_text().split())
             if looks_like_name(value):
                 found.names.add(value)
@@ -329,7 +333,7 @@ def replace_node(node: NavigableString, new: str) -> None:
 
 
 def anonymize(page: Page, replace: Replacer, fakes: Pseudonyms) -> None:
-    for kind, nodes in (("grade", page.grade_nodes), ("indice", page.indice_nodes)):
+    for kind, nodes in (("grade", page.grade_nodes), ("indice", page.indice_nodes), ("code", page.code_nodes)):
         for node in nodes:
             value = node.strip()
             replace_node(node, str(node).replace(value, fakes.get(kind, value)))

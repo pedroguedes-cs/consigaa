@@ -150,3 +150,39 @@ def fake_har() -> dict:
         ),
     ]
     return {"log": {"version": "1.2", "entries": entries}}
+
+
+CERTIFICATE_TEACHER = "OSMAR TEODORICO BRASILEIRO"
+CERTIFICATE_CODE = "9f31c07a2b"
+
+CERTIFICATE = f"""<!DOCTYPE html>
+<html><head><title>Sistema Integrado de Gest&#227;o de Atividades Acad&#234;micas</title></head>
+<body>
+<h3>Atestado de Matr&#237;cula</h3>
+<table id="matriculas">
+<thead><tr><th>C&#243;d.</th><th>Componentes Curriculares/Docentes</th><th>Turma</th><th>Status</th><th>Hor&#225;rio</th></tr></thead>
+<tbody><tr>
+  <td class="codigo"> DIM0549 </td>
+  <td valign="top">
+    <span class="componente"> GRAFOS </span>
+    <span class="docente">{CERTIFICATE_TEACHER}</span>
+    <span class="local"><b>Local:</b> Setor 3 - 3H4</span>
+  </td>
+  <td class="turma">01</td><td class="status">MATRICULADO</td><td class="horario">24M34 (10/08/2026 - 11/12/2026) </td>
+</tr></tbody>
+</table>
+<p>Para verificar a autenticidade deste documento acesse
+  <span>https://sigaa.ufrn.br/sigaa/documentos/</span> informando a matr&#237;cula, a data de emiss&#227;o e
+  o c&#243;digo de verifica&#231;&#227;o <span>{CERTIFICATE_CODE}</span></p>
+</body></html>
+"""
+
+
+def certificate_har() -> dict:
+    entry = _entry(
+        "POST",
+        "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf",
+        html=CERTIFICATE,
+        params=[("jscook_action", "menu_form_menu_discente_discente_menu:A]#{ portalDiscente.atestadoMatricula }")],
+    )
+    return {"log": {"version": "1.2", "entries": [entry]}}
