@@ -19,7 +19,7 @@
     "entry_point": "src/server.py",
     "mcp_config": {
       "command": "uv",
-      "args": ["run", "--directory", "${__dirname}", "src/server.py"],
+      "args": ["run", "--no-dev", "--directory", "${__dirname}", "src/server.py"],
       "env": {
         "SIGAA_USERNAME": "${user_config.username}",
         "SIGAA_PASSWORD": "${user_config.password}"
