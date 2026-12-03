@@ -5,7 +5,7 @@ import re
 import httpx
 from bs4 import BeautifulSoup
 
-from modules.sigaa.errors import PageChangedError, SigaaError, SignInError
+from sigaa.errors import PageChangedError, SigaaError, SignInError
 
 PORTAL_URL = "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf"
 SIGN_IN_HOST = "autenticacao.ufrn.br"

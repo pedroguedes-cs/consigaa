@@ -3,8 +3,8 @@
 from bs4 import BeautifulSoup, Tag
 
 from modules.classes.model import Class
-from modules.sigaa.errors import PageChangedError
-from modules.sigaa.session import SigaaSession
+from sigaa.errors import PageChangedError
+from sigaa.session import SigaaSession
 
 
 def semester_classes(sigaa: SigaaSession) -> list[Class]:

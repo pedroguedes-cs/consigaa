@@ -5,8 +5,8 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from modules.classes.model import Class
 from modules.classes.reader import semester_classes
-from modules.sigaa.errors import SigaaError
-from modules.sigaa.session import SigaaSession
+from sigaa.errors import SigaaError
+from sigaa.session import SigaaSession
 
 
 def register(server: MCPServer, sigaa: SigaaSession) -> None:
