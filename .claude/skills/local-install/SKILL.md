@@ -51,6 +51,6 @@ A failed check goes to the maintainer with the line that shows it. `isEnabled` f
 
 ## 6. Hand over the questions
 
-Write 3 questions a Student would type, in pt-BR and everyday words, that exercise what changed since the previous version (the commits from step 1). Use names of the maintainer's real Classes: the consigaa `list_classes` tool gives them when this session has it, the maintainer otherwise. Under each question, say which SIGAA page to compare the answer with.
+Write 3 questions a Student would type, in pt-BR and everyday words, that exercise what changed since the previous version (the commits from step 1). Use names of the maintainer's real Classes: the consigaa `list_classes` tool gives them when this session has it, the maintainer otherwise.
 
-Give them as one list, ready to paste into a new Claude Desktop conversation.
+Give the 3 questions together in one `text` code block, one per line and nothing else in it, so the maintainer copies them in one go into a new Claude Desktop conversation. After the block, a list says, for each question, which SIGAA page to compare the answer with.
