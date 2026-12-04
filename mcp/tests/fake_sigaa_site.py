@@ -43,6 +43,8 @@ class FakeSigaa:
         self.opened_announcements: list[str] = []
         # Each Class's "Avaliações" page, by the frontEndIdTurma that opens it.
         self.assessments: dict[str, str] = {}
+        # Each Class's "Ver Notas" page, by the frontEndIdTurma that opens it.
+        self.grades: dict[str, str] = {}
         self.transport = httpx.MockTransport(self._handle)
 
     def make_sign_ins_meet(self, parties: int) -> None:
@@ -107,6 +109,9 @@ class FakeSigaa:
                 return httpx.Response(200, html=self._announcement_list())
             if self._open_class and "formMenu:j_id_jsp_1879301362_126" in form:
                 page_ = self.assessments.get(self._open_class) or self._page("assessments/list.html")
+                return httpx.Response(200, html=page_)
+            if self._open_class and "formMenu:j_id_jsp_1879301362_99" in form:
+                page_ = self.grades.get(self._open_class) or self._page("grades/table.html")
                 return httpx.Response(200, html=page_)
             return httpx.Response(500)
         if host == "sigaa.ufrn.br" and path == "/sigaa/ava/NoticiaTurma/listar.jsf" and request.method == "POST":
