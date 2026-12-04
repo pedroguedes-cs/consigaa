@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "consigaa",
   "display_name": "consigaa",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Pergunte ao Claude sobre sua vida acadêmica no SIGAA da UFRN. Somente leitura.",
   "long_description": "Projeto não oficial, sem vínculo com a UFRN. Roda no seu computador: seu usuário e sua senha do SIGAA ficam guardados pelo Claude Desktop e só são usados pra entrar no SIGAA.",
   "author": {
@@ -53,6 +53,10 @@
     {
       "name": "get_announcements",
       "description": "Mostra as Notícias de 1 Turma ou de todas, com data, Docente e texto, de hoje, desta semana ou desde uma data"
+    },
+    {
+      "name": "get_assessments",
+      "description": "Mostra as próximas Avaliações de 1 Turma ou de todas, em ordem de data, com dia e horário"
     }
   ],
   "compatibility": {
