@@ -1,7 +1,7 @@
 """Reads the Announcements from each Class's "Notícias" page (Turma > Notícias), opening each one for its text."""
 
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup, Tag
@@ -15,6 +15,8 @@ from sigaa.session import PORTAL_URL, Browser, SigaaSession
 
 LIST = "the Announcements list"
 OPENED = "an Announcement"
+# SIGAA shows Natal time; Brazil has had no daylight saving time since 2019.
+SIGAA_TIME = timezone(timedelta(hours=-3))
 TEXT_START = "<announcement-text>"
 TEXT_END = "</announcement-text>"
 # Any spelling of the markers a model might still read as one: case, spaces, a closing slash.
@@ -72,7 +74,7 @@ def announcement(course: str, teachers: tuple[str, ...], html: str) -> Announcem
         course=course,
         teachers=teachers,
         title=_MARKER.sub("", _text(fields["Título"])),
-        posted_at=_parse(_text(fields["Data"]), "%d/%m/%Y %H:%M", OPENED),
+        posted_at=_parse(_text(fields["Data"]), "%d/%m/%Y %H:%M", OPENED).replace(tzinfo=SIGAA_TIME),
         text=_third_party(_paragraphs(body)),
     )
 

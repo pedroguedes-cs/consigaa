@@ -1,5 +1,6 @@
 from datetime import date
 
+import jsonschema
 import pytest
 from mcp import Client
 
@@ -15,7 +16,7 @@ BACK_TO_CLASS = {
     "course": "GRAFOS",
     "teachers": ["FERRAZ FARIAS MOURA"],
     "title": "Retorno de aula em 30/11",
-    "posted_at": "2026-11-24T11:41:00",
+    "posted_at": "2026-11-24T11:41:00-03:00",
     "text": (
         "<announcement-text>\n"
         "Retomaremos as aulas no dia 30/11. Compareçam para que me apresentem o progresso da "
@@ -146,3 +147,12 @@ async def test_says_clearly_when_sigaa_changed_an_announcement():
 
     assert result.is_error
     assert "UFRN's SIGAA changed an Announcement" in result.content[0].text
+
+
+@pytest.mark.anyio
+async def test_the_answer_passes_the_output_schema_check_claude_desktop_runs():
+    async with Client(build_server(USERNAME, PASSWORD, transport=FakeSigaa(USERNAME, PASSWORD).transport)) as client:
+        tool = next(t for t in (await client.list_tools()).tools if t.name == "get_announcements")
+        result = await client.call_tool("get_announcements", {"class_name": "GRAFOS", "since": "2026-11-24"})
+
+    jsonschema.validate(result.structured_content, tool.output_schema, format_checker=jsonschema.FormatChecker())
