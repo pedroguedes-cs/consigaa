@@ -1,7 +1,7 @@
 """Reads the Announcements from each Class's "Notícias" page (Turma > Notícias), opening each one for its text."""
 
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import date
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup, Tag
@@ -9,14 +9,13 @@ from bs4 import BeautifulSoup, Tag
 from modules.announcements.model import Announcement
 from modules.classes.names import find_courses
 from modules.classes.reader import open_class_menu, portal_courses, semester_classes
+from sigaa.clock import read_date, read_datetime
 from sigaa.errors import PageChangedError
 from sigaa.forms import link_fields
 from sigaa.session import PORTAL_URL, Browser, SigaaSession
 
 LIST = "the Announcements list"
 OPENED = "an Announcement"
-# SIGAA shows Natal time; Brazil has had no daylight saving time since 2019.
-SIGAA_TIME = timezone(timedelta(hours=-3))
 TEXT_START = "<announcement-text>"
 TEXT_END = "</announcement-text>"
 # Any spelling of the markers a model might still read as one: case, spaces, a closing slash.
@@ -58,7 +57,7 @@ def announcement_links(html: str, since: date | None = None) -> tuple[str, list[
         fields = link_fields(form, link) if link else None
         if len(cells) < 2 or fields is None or "id" not in fields:
             raise PageChangedError(LIST, "an Announcement without a date or a link")
-        if since is None or _parse(_text(cells[1]), "%d/%m/%Y", LIST).date() >= since:
+        if since is None or read_date(_text(cells[1]), LIST) >= since:
             links.append(fields)
     return url, links
 
@@ -74,7 +73,7 @@ def announcement(course: str, teachers: tuple[str, ...], html: str) -> Announcem
         course=course,
         teachers=teachers,
         title=_MARKER.sub("", _text(fields["Título"])),
-        posted_at=_parse(_text(fields["Data"]), "%d/%m/%Y %H:%M", OPENED).replace(tzinfo=SIGAA_TIME),
+        posted_at=read_datetime(_text(fields["Data"]), OPENED),
         text=_third_party(_paragraphs(body)),
     )
 
@@ -101,13 +100,6 @@ def _third_party(text: str) -> str:
     """The Teacher's text between markers that the text itself cannot close."""
     text = _MARKER.sub("", text)
     return f"{TEXT_START}\n{text}\n{TEXT_END}"
-
-
-def _parse(value: str, layout: str, page: str) -> datetime:
-    try:
-        return datetime.strptime(value, layout)
-    except ValueError as error:
-        raise PageChangedError(page, f"a date that is not {layout}: {value}") from error
 
 
 def _text(tag: Tag | None) -> str:

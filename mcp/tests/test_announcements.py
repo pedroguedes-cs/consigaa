@@ -56,7 +56,7 @@ async def test_gives_the_announcements_of_a_class_since_a_date():
 @pytest.fixture
 def on(monkeypatch):
     def set_today(day: str):
-        monkeypatch.setattr("modules.announcements.tool.today", lambda: date.fromisoformat(day))
+        monkeypatch.setattr("sigaa.clock.today", lambda: date.fromisoformat(day))
 
     return set_today
 

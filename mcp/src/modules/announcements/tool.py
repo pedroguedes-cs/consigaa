@@ -9,13 +9,9 @@ from mcp_types import ToolAnnotations
 from modules.announcements.model import Announcement
 from modules.announcements.reader import semester_announcements
 from modules.classes.names import UnknownClassError
+from sigaa import clock
 from sigaa.errors import SigaaError
 from sigaa.session import SigaaSession
-
-
-def today() -> date:
-    """The date on the Student's computer."""
-    return date.today()
 
 
 def register(server: MCPServer, sigaa: SigaaSession) -> None:
@@ -48,9 +44,9 @@ def _start(since: str | None) -> date | None:
         return None
     since = since.strip().lower()
     if since == "today":
-        return today()
+        return clock.today()
     if since == "this_week":
-        day = today()
+        day = clock.today()
         return day - timedelta(days=day.weekday())
     try:
         return date.fromisoformat(since)
