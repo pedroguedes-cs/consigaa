@@ -33,6 +33,7 @@ class FakeSigaa:
         self._lock = threading.Lock()
         self.sign_in_meeting: threading.Barrier | None = None
         self.expire_after_next_portal = False
+        self._down: dict[str, int] = {}
         self._view_states: set[str] = set()
         self._open_class: str | None = None
         # Each Class's "Frequência" page, by the frontEndIdTurma that opens it.
@@ -51,11 +52,17 @@ class FakeSigaa:
         """Holds each sign-in form until `parties` requests ask for one, or 1 second passes."""
         self.sign_in_meeting = threading.Barrier(parties, timeout=1)
 
+    def go_down(self, host: str, status: int) -> None:
+        """Makes `host` answer every request with the HTTP error `status`."""
+        self._down[host] = status
+
     def expire_session(self) -> None:
         self._session = None
 
     def _handle(self, request: httpx.Request) -> httpx.Response:
         host, path = request.url.host, request.url.path
+        if host in self._down:
+            return httpx.Response(self._down[host])
         if host == "autenticacao.ufrn.br" and path == "/sso-server/login":
             if request.method == "GET":
                 return httpx.Response(200, html=self._sign_in_form())

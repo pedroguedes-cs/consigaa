@@ -53,8 +53,12 @@ def _rows(soup: BeautifulSoup) -> list[Tag]:
     table = soup.find("table", id="matriculas")
     if table is None:
         raise PageChangedError(PAGE, "no Classes table")
-    rows = (table.tbody or table).find_all("tr", recursive=False)
-    return [row for row in rows if row.find("td", class_="codigo")]
+    # A row of one cell is a heading or a note across the table, not a Class.
+    rows = [row for row in (table.tbody or table).find_all("tr", recursive=False) if len(row.find_all("td")) > 1]
+    if any(row.find("td", class_="codigo") is None for row in rows):
+        # Skipping a row it cannot read would tell the Student they are not enrolled in that Class.
+        raise PageChangedError(PAGE, "a Class without a Course code")
+    return rows
 
 
 def _class(row: Tag, semester: str) -> Class:
@@ -117,4 +121,7 @@ def _portal_classes(html: str) -> list[tuple[str, dict[str, str]]]:
         if fields is None or "frontEndIdTurma" not in fields:
             raise PageChangedError("the student portal", "a Class without a link")
         classes.append((_text(link), fields))
+    if not classes and "frontEndIdTurma" in str(panel):
+        # The panel still opens Classes, so reading none would tell the Student they have none.
+        raise PageChangedError("the student portal", "Classes it cannot read")
     return classes

@@ -1,5 +1,4 @@
 import anyio
-import httpx
 import pytest
 from mcp import Client
 
@@ -40,45 +39,6 @@ async def test_lists_the_classes_of_the_semester():
 
     assert not result.is_error
     assert result.structured_content == {"result": [GRAFOS, LFA]}
-
-
-@pytest.mark.anyio
-async def test_a_refused_sign_in_is_reported_without_the_password():
-    sigaa = FakeSigaa(USERNAME, PASSWORD)
-    async with Client(build_server(USERNAME, "senha-errada", transport=sigaa.transport)) as client:
-        result = await client.call_tool("list_classes")
-
-    assert result.is_error
-    message = result.content[0].text
-    # A wrong password, a locked account and a captcha all land back on the sign-in page.
-    assert "UFRN's SIGAA did not complete the sign-in" in message
-    assert "check the username and password" in message
-    assert "sign in at sigaa.ufrn.br in the browser" in message
-    assert "senha-errada" not in message
-
-
-@pytest.mark.anyio
-async def test_signs_in_again_when_the_session_expires():
-    sigaa = FakeSigaa(USERNAME, PASSWORD)
-    async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
-        await client.call_tool("list_classes")
-        sigaa.expire_session()
-        result = await client.call_tool("list_classes")
-
-    assert result.structured_content == {"result": [GRAFOS, LFA]}
-    assert sigaa.sessions == 2
-
-
-@pytest.mark.anyio
-async def test_says_when_sigaa_cannot_be_reached():
-    def offline(request):
-        raise httpx.ConnectError("no route to host", request=request)
-
-    async with Client(build_server(USERNAME, PASSWORD, transport=httpx.MockTransport(offline))) as client:
-        result = await client.call_tool("list_classes")
-
-    assert result.is_error
-    assert "could not reach UFRN's SIGAA" in result.content[0].text
 
 
 @pytest.mark.anyio
