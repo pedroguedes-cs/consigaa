@@ -74,7 +74,8 @@ class SigaaSession:
             status = error.response.status_code
             if status >= 500:
                 raise SigaaError(f"UFRN's SIGAA answered with error {status}; {DOWN}") from error
-            raise SigaaError(f"UFRN's SIGAA answered with error {status}; it may be down") from error
+            # SIGAA refused what consigaa asked for, so the address or the form it posts no longer exists.
+            raise PageChangedError(f"the page at {error.request.url.path}", f"error {status}") from error
         except httpx.TimeoutException as error:
             raise SigaaError(f"UFRN's SIGAA did not answer in time; {DOWN}") from error
         except httpx.TransportError as error:
@@ -96,7 +97,11 @@ class SigaaSession:
             raise PageChangedError("the sign-in page", "no sign-in form")
         fields = input_values(form)
         fields.update(username=self.username, password=self.password, submit="Entrar")
-        if _is_sign_in_page(self.http.post(form_page.url.join(form["action"]), data=fields).raise_for_status()):
+        answer = self.http.post(form_page.url.join(form["action"]), data=fields)
+        if answer.is_server_error:
+            answer.raise_for_status()
+        # A refused sign-in was not recorded: CAS may answer it with the form and a 401 or 403.
+        if _is_sign_in_page(answer):
             raise SignInError(
                 f"UFRN's SIGAA did not complete the sign-in; check the SIGAA username and password {SETTINGS}, "
                 "or sign in at sigaa.ufrn.br in the browser to see why"

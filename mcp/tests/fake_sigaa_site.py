@@ -33,7 +33,9 @@ class FakeSigaa:
         self._lock = threading.Lock()
         self.sign_in_meeting: threading.Barrier | None = None
         self.expire_after_next_portal = False
-        self._down: dict[str, int] = {}
+        self._errors: dict[str, int] = {}
+        # The status a refused sign-in comes back with: not recorded, and some CAS servers answer 401.
+        self.refused_sign_in_status = 200
         self._view_states: set[str] = set()
         self._open_class: str | None = None
         # Each Class's "Frequência" page, by the frontEndIdTurma that opens it.
@@ -52,17 +54,17 @@ class FakeSigaa:
         """Holds each sign-in form until `parties` requests ask for one, or 1 second passes."""
         self.sign_in_meeting = threading.Barrier(parties, timeout=1)
 
-    def go_down(self, host: str, status: int) -> None:
+    def answer_with_error(self, host: str, status: int) -> None:
         """Makes `host` answer every request with the HTTP error `status`."""
-        self._down[host] = status
+        self._errors[host] = status
 
     def expire_session(self) -> None:
         self._session = None
 
     def _handle(self, request: httpx.Request) -> httpx.Response:
         host, path = request.url.host, request.url.path
-        if host in self._down:
-            return httpx.Response(self._down[host])
+        if host in self._errors:
+            return httpx.Response(self._errors[host])
         if host == "autenticacao.ufrn.br" and path == "/sso-server/login":
             if request.method == "GET":
                 return httpx.Response(200, html=self._sign_in_form())
@@ -76,7 +78,7 @@ class FakeSigaa:
                     and form.get("execution") == self._execution
                 )
             if not signed_in:
-                return httpx.Response(200, html=self._page("login/sign-in-form.html"))
+                return httpx.Response(self.refused_sign_in_status, html=self._page("login/sign-in-form.html"))
             return httpx.Response(302, headers={"Location": "https://sigaa.ufrn.br/sigaa/login/cas?ticket=ST-1"})
         if host == "sigaa.ufrn.br" and path == "/sigaa/login/cas":
             self.sessions += 1

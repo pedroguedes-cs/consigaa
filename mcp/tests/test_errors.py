@@ -36,6 +36,17 @@ async def test_a_wrong_password_points_to_the_extension_settings(tool):
 
 
 @pytest.mark.anyio
+@pytest.mark.parametrize("status", [401, 403])
+async def test_a_wrong_password_refused_with_an_http_error_is_still_a_wrong_password(status):
+    sigaa = FakeSigaa(USERNAME, PASSWORD)
+    sigaa.refused_sign_in_status = status
+    result = await ask("list_classes", sigaa.transport, password="senha-errada")
+
+    assert result.is_error
+    assert f"check the SIGAA username and password {SETTINGS}" in result.content[0].text
+
+
+@pytest.mark.anyio
 @pytest.mark.parametrize("tool", TOOLS)
 async def test_a_missing_password_points_to_the_extension_settings(tool):
     sigaa = FakeSigaa(USERNAME, PASSWORD)
@@ -52,7 +63,7 @@ async def test_a_missing_password_points_to_the_extension_settings(tool):
 @pytest.mark.parametrize("host", ["sigaa.ufrn.br", "autenticacao.ufrn.br"])
 async def test_sigaa_down_is_not_the_students_problem(tool, status, host):
     sigaa = FakeSigaa(USERNAME, PASSWORD)
-    sigaa.go_down(host, status)
+    sigaa.answer_with_error(host, status)
     result = await ask(tool, sigaa.transport)
 
     assert result.is_error
@@ -139,3 +150,17 @@ async def test_a_portal_whose_classes_it_does_not_recognize_is_not_an_empty_seme
 
     assert result.is_error
     assert "UFRN's SIGAA changed the student portal" in result.content[0].text
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("tool", TOOLS)
+@pytest.mark.parametrize("status", [403, 404, 410])
+async def test_a_page_sigaa_refuses_to_open_asks_for_an_update(tool, status):
+    sigaa = FakeSigaa(USERNAME, PASSWORD)
+    sigaa.answer_with_error("sigaa.ufrn.br", status)
+    result = await ask(tool, sigaa.transport)
+
+    assert result.is_error
+    message = result.content[0].text
+    assert f"UFRN's SIGAA changed the page at /sigaa/portais/discente/discente.jsf (error {status})" in message
+    assert "consigaa needs an update to read it" in message
