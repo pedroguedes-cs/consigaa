@@ -20,12 +20,34 @@ def semester_classes(sigaa: SigaaSession) -> list[Class]:
 def enrolled_classes(html: str) -> list[Class]:
     """The Classes the Student is enrolled in, as the certificate lists them."""
     soup = BeautifulSoup(html, "html.parser")
+    semester = _semester(soup)
+    return [_class(row, semester) for row in _rows(soup)]
+
+
+def semester_course_types(sigaa: SigaaSession) -> dict[str, str]:
+    """The type of each Course of the semester ("DISCIPLINA", "MÓDULO", "ATIVIDADE"...), by Course name."""
+    return enrolled_course_types(sigaa.open_portal_menu("portalDiscente.atestadoMatricula"))
+
+
+def enrolled_course_types(html: str) -> dict[str, str]:
+    """The "Tipo" the certificate gives each Course, by Course name."""
+    types = {}
+    for row in _rows(BeautifulSoup(html, "html.parser")):
+        label = row.find("span", class_="tipoComponente")
+        if label is None or label.b is None:
+            raise PageChangedError(PAGE, "a Class without a type")
+        label.b.extract()  # the "Tipo:" label
+        words = _text(label).split()
+        types[_text(row.find("span", class_="componente"))] = words[0] if words else ""
+    return types
+
+
+def _rows(soup: BeautifulSoup) -> list[Tag]:
     table = soup.find("table", id="matriculas")
     if table is None:
         raise PageChangedError(PAGE, "no Classes table")
-    semester = _semester(soup)
     rows = (table.tbody or table).find_all("tr", recursive=False)
-    return [_class(row, semester) for row in rows if row.find("td", class_="codigo")]
+    return [row for row in rows if row.find("td", class_="codigo")]
 
 
 def _class(row: Tag, semester: str) -> Class:
