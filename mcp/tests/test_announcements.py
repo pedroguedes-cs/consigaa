@@ -146,7 +146,7 @@ async def test_says_clearly_when_sigaa_changed_an_announcement():
     result = await announcements(sigaa, class_name="GRAFOS", since="2026-12-02")
 
     assert result.is_error
-    assert "UFRN's SIGAA changed an Announcement" in result.content[0].text
+    assert "UFRN's SIGAA showed an Announcement in a way consigaa does not recognize" in result.content[0].text
 
 
 @pytest.mark.anyio

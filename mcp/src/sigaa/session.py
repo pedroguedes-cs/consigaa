@@ -8,13 +8,15 @@ from typing import TypeVar
 import httpx
 from bs4 import BeautifulSoup
 
-from sigaa.errors import PageChangedError, SigaaError, SignInError
+from sigaa.errors import NoClassesFoundError, PageChangedError, SigaaError, SignInError
 from sigaa.forms import input_values
 
 PORTAL_URL = "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf"
 SIGN_IN_HOST = "autenticacao.ufrn.br"
 SIGN_IN_URL = f"https://{SIGN_IN_HOST}/sso-server/login?service=https%3A%2F%2Fsigaa.ufrn.br%2Fsigaa%2Flogin%2Fcas"
 PORTAL_MENU_FORM = "menu:form_menu_discente"
+SETTINGS = "in Claude Desktop, under Settings > Plugins > consigaa > Settings"
+DOWN = "SIGAA is down or overloaded, on UFRN's side: nothing the Student did or can fix; try again later"
 
 T = TypeVar("T")
 
@@ -54,10 +56,16 @@ class SigaaSession:
             except _SessionRenewed:
                 # The forms on the path belonged to the session that just ended, so start over in the new one.
                 return path(browser)
+            except (PageChangedError, NoClassesFoundError):
+                # A page SIGAA shows wrong while in trouble comes back right the second time; a changed one does not.
+                return path(browser)
 
-    def open_portal_menu(self, action: str) -> str:
-        """The page the portal menu opens for `action`, such as `portalDiscente.atestadoMatricula`."""
-        return self.visit(lambda browser: browser.submit(PORTAL_URL, _menu_form(browser.get(PORTAL_URL), action)))
+    def open_portal_menu(self, action: str, read: Callable[[str], T]) -> T:
+        """What `read` finds on the page the portal menu opens for `action`.
+
+        An `action` is the menu item's JSF action, such as `portalDiscente.atestadoMatricula`.
+        """
+        return self.visit(lambda browser: read(browser.submit(PORTAL_URL, _menu_form(browser.get(PORTAL_URL), action))))
 
     def _request(self, method: str, url: str, data: dict[str, str] | None = None) -> httpx.Response:
         try:
@@ -69,16 +77,24 @@ class SigaaSession:
                 response = self.http.request(method, url, data=data)
             response.raise_for_status()
         except httpx.HTTPStatusError as error:
-            raise SigaaError(f"UFRN's SIGAA answered with error {error.response.status_code}; it may be down") from error
+            status = error.response.status_code
+            if status >= 500:
+                raise SigaaError(f"UFRN's SIGAA answered with error {status}; {DOWN}") from error
+            # SIGAA refused what consigaa asked for, so the address or the form it posts no longer exists.
+            raise PageChangedError(f"the page at {error.request.url.path}", f"error {status}") from error
+        except httpx.TimeoutException as error:
+            raise SigaaError(f"UFRN's SIGAA did not answer in time; {DOWN}") from error
         except httpx.TransportError as error:
-            raise SigaaError("could not reach UFRN's SIGAA; check the internet connection") from error
+            raise SigaaError(
+                f"could not reach UFRN's SIGAA; check the internet connection, and if it works, {DOWN}"
+            ) from error
         return response
 
     def _sign_in(self) -> None:
         """Signs in through UFRN's single sign-on (CAS) at autenticacao.ufrn.br."""
         if not self.username or not self.password:
-            raise SignInError("the SIGAA username and password are not set in the extension's settings")
-        form_page = self.http.get(SIGN_IN_URL)
+            raise SignInError(f"the SIGAA username and password are not set; fill them in {SETTINGS}")
+        form_page = self.http.get(SIGN_IN_URL).raise_for_status()
         if not _is_sign_in_page(form_page):
             # The single sign-on session is still open, so CAS went straight back to SIGAA.
             return
@@ -87,10 +103,14 @@ class SigaaSession:
             raise PageChangedError("the sign-in page", "no sign-in form")
         fields = input_values(form)
         fields.update(username=self.username, password=self.password, submit="Entrar")
-        if _is_sign_in_page(self.http.post(form_page.url.join(form["action"]), data=fields)):
+        answer = self.http.post(form_page.url.join(form["action"]), data=fields)
+        if answer.is_server_error:
+            answer.raise_for_status()
+        # A refused sign-in was not recorded: CAS may answer it with the form and a 401 or 403.
+        if _is_sign_in_page(answer):
             raise SignInError(
-                "UFRN's SIGAA did not complete the sign-in; check the username and password in the "
-                "extension's settings, or sign in at sigaa.ufrn.br in the browser to see why"
+                f"UFRN's SIGAA did not complete the sign-in; check the SIGAA username and password {SETTINGS}, "
+                "or sign in at sigaa.ufrn.br in the browser to see why"
             )
 
 

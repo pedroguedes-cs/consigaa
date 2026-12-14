@@ -107,7 +107,7 @@ async def test_says_clearly_when_sigaa_changed_the_grades_page():
     result = await grades(sigaa, class_name="LFA")
 
     assert result.is_error
-    assert "UFRN's SIGAA changed the grades page" in result.content[0].text
+    assert "UFRN's SIGAA showed the grades page in a way consigaa does not recognize" in result.content[0].text
 
 
 @pytest.mark.anyio

@@ -5,7 +5,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup, Tag
 
 from modules.classes.model import Class
-from sigaa.errors import PageChangedError
+from sigaa.errors import NoClassesFoundError, PageChangedError
 from sigaa.forms import link_fields
 from sigaa.session import PORTAL_URL, Browser, SigaaSession
 
@@ -14,19 +14,20 @@ PAGE = "the enrollment certificate"
 
 def semester_classes(sigaa: SigaaSession) -> list[Class]:
     """The Classes of the semester, opening the certificate from the portal menu."""
-    return enrolled_classes(sigaa.open_portal_menu("portalDiscente.atestadoMatricula"))
+    return sigaa.open_portal_menu("portalDiscente.atestadoMatricula", enrolled_classes)
 
 
 def enrolled_classes(html: str) -> list[Class]:
     """The Classes the Student is enrolled in, as the certificate lists them."""
     soup = BeautifulSoup(html, "html.parser")
+    rows = _rows(soup)
     semester = _semester(soup)
-    return [_class(row, semester) for row in _rows(soup)]
+    return [_class(row, semester) for row in rows]
 
 
 def semester_course_types(sigaa: SigaaSession) -> dict[str, str]:
     """The type of each Course of the semester ("DISCIPLINA", "MÓDULO", "ATIVIDADE"...), by Course name."""
-    return enrolled_course_types(sigaa.open_portal_menu("portalDiscente.atestadoMatricula"))
+    return sigaa.open_portal_menu("portalDiscente.atestadoMatricula", enrolled_course_types)
 
 
 def enrolled_course_types(html: str) -> dict[str, str]:
@@ -50,11 +51,15 @@ def course_type_of(types: dict[str, str], course: str) -> str:
 
 
 def _rows(soup: BeautifulSoup) -> list[Tag]:
+    """The certificate's Class rows. An empty semester was never recorded, so reading none is not taken as one."""
     table = soup.find("table", id="matriculas")
-    if table is None:
-        raise PageChangedError(PAGE, "no Classes table")
-    rows = (table.tbody or table).find_all("tr", recursive=False)
-    return [row for row in rows if row.find("td", class_="codigo")]
+    rows = [row for row in (table.tbody or table).find_all("tr", recursive=False) if row.find("td")] if table else []
+    classes = [row for row in rows if row.find("td", class_="codigo")]
+    if not classes:
+        raise NoClassesFoundError()
+    if len(classes) < len(rows):
+        raise PageChangedError(PAGE, "a Class without a Course code")
+    return classes
 
 
 def _class(row: Tag, semester: str) -> Class:
@@ -102,14 +107,18 @@ def open_class_menu(browser: Browser, course: str, item: str) -> str:
 
 def portal_courses(browser: Browser) -> list[str]:
     """The Courses of the Classes listed in "Turmas do Semestre" on the student portal."""
-    return [name for name, _ in _portal_classes(browser.get(PORTAL_URL))]
+    courses = [name for name, _ in _portal_classes(browser.get(PORTAL_URL))]
+    if not courses:
+        # An empty semester was never recorded, so a portal without Classes may be one SIGAA changed.
+        raise NoClassesFoundError()
+    return courses
 
 
 def _portal_classes(html: str) -> list[tuple[str, dict[str, str]]]:
     """Each Class in "Turmas do Semestre", with the fields its link posts to open it."""
     panel = BeautifulSoup(html, "html.parser").find("div", id="turmas-portal")
     if panel is None:
-        raise PageChangedError("the student portal", "no Classes of the semester")
+        return []
     classes = []
     for form in panel.find_all("form", id=lambda i: i and i.startswith("form_acessarTurmaVirtual")):
         link = form.find("a")

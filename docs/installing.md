@@ -14,11 +14,13 @@ npx @anthropic-ai/mcpb pack . consigaa.mcpb
 
 ## Installing
 
-1. Open `consigaa.mcpb` with Claude Desktop (double-click, or drag it to Settings > Extensions).
+1. Open `consigaa.mcpb` with Claude Desktop (double-click, or drag it to Settings > Plugins).
 2. Accept the warning about extensions from outside Claude's directory.
 3. Fill in "Usuário do SIGAA" and "Senha do SIGAA". The password field is marked sensitive, so Claude Desktop keeps it in the computer's keychain.
-4. In Settings > Extensions > consigaa, check that the extension is switched on. If it was installed before the username and password were filled in, Claude Desktop leaves it off ("missing required configuration, not enabling automatically" in `~/Library/Logs/Claude/main.log`), and filling them in later does not switch it on. While it is off, Claude does not see consigaa and may read "Turmas" as Google Classroom.
+4. In Settings > Plugins > consigaa, check that the extension is switched on. If it was installed before the username and password were filled in, Claude Desktop leaves it off ("missing required configuration, not enabling automatically" in `~/Library/Logs/Claude/main.log`), and filling them in later does not switch it on. While it is off, Claude does not see consigaa and may read "Turmas" as Google Classroom.
 5. In a new conversation, ask "quais são minhas Turmas no SIGAA?".
+
+To change the username or password later: Settings > Plugins > consigaa > Settings. Seen on macOS on 2026-12-14; on 2026-12-03 the section was called Extensions.
 
 Verified on macOS on 2026-12-03: Claude called `list_classes`, signed in through UFRN's SSO and listed the Student's 2 real Classes with Course code, Teachers, classroom and schedule.
 

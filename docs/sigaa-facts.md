@@ -28,7 +28,7 @@ All Class pages are POSTs that keep the address of the page they came from: ente
 2. `POST` to the same address with those fields (and `submit`) answers `302` to `sigaa.ufrn.br/sigaa/login/cas?ticket=...`.
 3. SIGAA redirects through `paginaInicial.do`, `telasPosSelecaoVinculos.jsf` and `verPortalDiscente.do` until `portais/discente/discente.jsf`, the student portal.
 
-A refused sign-in was not recorded. A wrong password, a locked account and a captcha all bring the Student back to the sign-in form on `autenticacao.ufrn.br`, and the recorded form has no error message to tell them apart (its only alert is a fixed security notice). consigaa says the sign-in did not complete and points the Student to the browser to see why.
+A refused sign-in was not recorded. A wrong password, a locked account and a captcha all bring the Student back to the sign-in form on `autenticacao.ufrn.br`, and the recorded form has no error message to tell them apart (its only alert is a fixed security notice). consigaa says the sign-in did not complete and points the Student to the browser to see why. Its HTTP status was not recorded either: consigaa takes any answer that lands back on `autenticacao.ufrn.br` as refused, whether it comes with 200, 401 or 403.
 
 A Student with more than one vínculo (enrollment link) probably stops at a selection page in step 3. This recording has a single vínculo, and consigaa does not handle that page yet: it reports that the portal page changed.
 
@@ -62,6 +62,8 @@ On the enrollment certificate. "Turmas do Semestre" on the student portal has no
 The certificate opens with a POST to `portais/discente/discente.jsf` carrying the portal menu form (`menu:form_menu_discente`, its `id` and `javax.faces.ViewState`) and `jscook_action` set to the menu item `#{ portalDiscente.atestadoMatricula }`.
 
 Each Teacher is a `span.docente` inside the Course cell. The recording has 1 Teacher per Class; how SIGAA lists a Class with 2 Teachers is not recorded, so consigaa assumes one `span.docente` each.
+
+A semester without Classes was not recorded, neither on the certificate nor in "Turmas do Semestre". consigaa does not guess how it looks: when it reads no Class on either page, it says it found none and that, if the Student has Classes, it needs an update. It never answers that the Student has no Classes.
 
 ## Where the Attendance of a Class is
 
