@@ -7,7 +7,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 
 from modules.announcements.model import Announcement
-from modules.announcements.reader import semester_announcements
+from modules.announcements.scraper import semester_announcements
 from modules.classes.names import UnknownClassError
 from sigaa import clock
 from sigaa.errors import SigaaError

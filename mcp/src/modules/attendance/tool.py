@@ -5,7 +5,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 
 from modules.attendance.model import Attendance
-from modules.attendance.reader import semester_attendance
+from modules.attendance.scraper import semester_attendance
 from modules.classes.names import UnknownClassError
 from sigaa.errors import SigaaError
 from sigaa.session import SigaaSession

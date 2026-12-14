@@ -5,7 +5,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 
 from modules.assessments.model import Assessment
-from modules.assessments.reader import upcoming_assessments
+from modules.assessments.scraper import upcoming_assessments
 from modules.classes.names import UnknownClassError
 from sigaa import clock
 from sigaa.errors import SigaaError

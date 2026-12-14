@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 
 from modules.attendance.model import Attendance
 from modules.classes.names import find_courses
-from modules.classes.reader import open_class_menu, portal_courses
+from modules.classes.scraper import open_class_menu, portal_courses
 from sigaa.errors import PageChangedError
 from sigaa.session import Browser, SigaaSession
 

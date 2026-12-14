@@ -5,7 +5,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import ToolAnnotations
 
 from modules.classes.model import Class
-from modules.classes.reader import semester_classes
+from modules.classes.scraper import semester_classes
 from sigaa.errors import SigaaError
 from sigaa.session import SigaaSession
 

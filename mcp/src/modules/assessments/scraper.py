@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup, Tag
 
 from modules.assessments.model import Assessment
 from modules.classes.names import find_courses
-from modules.classes.reader import open_class_menu, portal_courses
+from modules.classes.scraper import open_class_menu, portal_courses
 from sigaa.clock import read_date
 from sigaa.errors import PageChangedError
 from sigaa.session import Browser, SigaaSession

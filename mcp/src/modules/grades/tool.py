@@ -6,7 +6,7 @@ from mcp_types import ToolAnnotations
 
 from modules.classes.names import UnknownClassError
 from modules.grades.model import Grades
-from modules.grades.reader import semester_grades
+from modules.grades.scraper import semester_grades
 from sigaa.errors import SigaaError
 from sigaa.session import SigaaSession
 
