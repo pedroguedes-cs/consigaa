@@ -42,6 +42,13 @@ def enrolled_course_types(html: str) -> dict[str, str]:
     return types
 
 
+def course_type_of(types: dict[str, str], course: str) -> str:
+    """The type of `course` in `types`, as `semester_course_types` gives them."""
+    if course not in types:
+        raise PageChangedError(PAGE, f"no Class {course}")
+    return types[course]
+
+
 def _rows(soup: BeautifulSoup) -> list[Tag]:
     table = soup.find("table", id="matriculas")
     if table is None:
