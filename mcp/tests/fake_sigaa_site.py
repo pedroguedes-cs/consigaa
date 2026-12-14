@@ -26,6 +26,7 @@ class FakeSigaa:
         self.username = username
         self.password = password
         self.changed = changed or {}
+        self._glitches: dict[str, str] = {}
         self.sessions = 0
         self._session: str | None = None
         self._sign_in_forms = 0
@@ -53,6 +54,10 @@ class FakeSigaa:
     def make_sign_ins_meet(self, parties: int) -> None:
         """Holds each sign-in form until `parties` requests ask for one, or 1 second passes."""
         self.sign_in_meeting = threading.Barrier(parties, timeout=1)
+
+    def glitch(self, name: str, html: str) -> None:
+        """Shows `html` in place of the page `name` the next time it is opened, and only then."""
+        self._glitches[name] = html
 
     def answer_with_error(self, host: str, status: int) -> None:
         """Makes `host` answer every request with the HTTP error `status`."""
@@ -135,6 +140,8 @@ class FakeSigaa:
 
     def _page(self, name: str) -> str:
         """The recorded page, or the version a test changed."""
+        if name in self._glitches:
+            return self._glitches.pop(name)
         return self.changed.get(name) or page(name)
 
     def _announcement_list(self) -> str:

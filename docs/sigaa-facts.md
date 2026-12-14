@@ -63,6 +63,8 @@ The certificate opens with a POST to `portais/discente/discente.jsf` carrying th
 
 Each Teacher is a `span.docente` inside the Course cell. The recording has 1 Teacher per Class; how SIGAA lists a Class with 2 Teachers is not recorded, so consigaa assumes one `span.docente` each.
 
+A semester without Classes was not recorded, neither on the certificate nor in "Turmas do Semestre". consigaa does not guess how it looks: when it reads no Class on either page, it says it found none and that, if the Student has Classes, it needs an update. It never answers that the Student has no Classes.
+
 ## Where the Attendance of a Class is
 
 On the Class's "Frequência" page (Alunos > Frequência, `attendance/table.html`). consigaa gets there in 3 steps: the student portal, the Class's link in "Turmas do Semestre" (a POST with its `frontEndIdTurma`), then the "Frequência" item of the Class menu (`formMenu`, posted to `ava/index.jsf`). It opens the portal again before each Class, so every form it posts comes from the page just read.

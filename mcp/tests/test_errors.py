@@ -9,6 +9,12 @@ from fake_sigaa_site import FakeSigaa, page
 
 USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"
+UNKNOWN = "in a way consigaa does not recognize"
+NO_CLASSES = (
+    "consigaa found no Classes of the Student this semester in UFRN's SIGAA; "
+    "if the Student has Classes, consigaa needs an update to read them"
+)
+TRY_AGAIN_OR_UPDATE = "SIGAA may be having trouble, so try again in a few minutes; if it keeps happening, consigaa needs an update"
 TOOLS = ["list_classes", "get_attendance", "get_announcements", "get_assessments", "get_grades"]
 SETTINGS = "in Claude Desktop, under Settings > Plugins > consigaa > Settings"
 
@@ -127,29 +133,46 @@ async def test_a_page_it_does_not_recognize_is_an_error_never_data(tool):
 
     assert result.is_error
     assert result.structured_content is None
-    assert "UFRN's SIGAA changed the student portal" in result.content[0].text
-    assert "consigaa needs an update to read it" in result.content[0].text
+    assert "consigaa needs an update" in result.content[0].text
 
 
 @pytest.mark.anyio
-async def test_a_certificate_whose_rows_it_does_not_recognize_is_not_an_empty_semester():
-    certificate = page("enrollment/certificate.html").replace('class="codigo"', 'class="cod"')
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [('class="codigo"', 'class="cod"'), ('id="matriculas"', 'id="turmas"')],
+)
+async def test_a_certificate_without_classes_it_can_read_does_not_claim_an_empty_semester(old, new):
+    certificate = page("enrollment/certificate.html").replace(old, new)
     sigaa = FakeSigaa(USERNAME, PASSWORD, changed={"enrollment/certificate.html": certificate})
     result = await ask("list_classes", sigaa.transport)
 
     assert result.is_error
-    assert "UFRN's SIGAA changed the enrollment certificate" in result.content[0].text
+    assert NO_CLASSES in result.content[0].text
+
+
+@pytest.mark.anyio
+async def test_a_certificate_with_one_class_it_cannot_read_has_changed():
+    certificate = page("enrollment/certificate.html").replace('class="codigo"', 'class="cod"', 1)
+    sigaa = FakeSigaa(USERNAME, PASSWORD, changed={"enrollment/certificate.html": certificate})
+    result = await ask("list_classes", sigaa.transport)
+
+    assert result.is_error
+    assert "UFRN's SIGAA showed the enrollment certificate in a way consigaa does not recognize" in result.content[0].text
 
 
 @pytest.mark.anyio
 @pytest.mark.parametrize("tool", ["get_attendance", "get_announcements", "get_assessments", "get_grades"])
-async def test_a_portal_whose_classes_it_does_not_recognize_is_not_an_empty_semester(tool):
-    portal = page("portal/home.html").replace("form_acessarTurmaVirtual", "form_turma")
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [("form_acessarTurmaVirtual", "form_turma"), ('id="turmas-portal"', 'id="turmas"')],
+)
+async def test_a_portal_without_classes_it_can_read_does_not_claim_an_empty_semester(tool, old, new):
+    portal = page("portal/home.html").replace(old, new)
     sigaa = FakeSigaa(USERNAME, PASSWORD, changed={"portal/home.html": portal})
     result = await ask(tool, sigaa.transport)
 
     assert result.is_error
-    assert "UFRN's SIGAA changed the student portal" in result.content[0].text
+    assert NO_CLASSES in result.content[0].text
 
 
 @pytest.mark.anyio
@@ -162,5 +185,22 @@ async def test_a_page_sigaa_refuses_to_open_asks_for_an_update(tool, status):
 
     assert result.is_error
     message = result.content[0].text
-    assert f"UFRN's SIGAA changed the page at /sigaa/portais/discente/discente.jsf (error {status})" in message
-    assert "consigaa needs an update to read it" in message
+    assert f"UFRN's SIGAA showed the page at /sigaa/portais/discente/discente.jsf {UNKNOWN} (error {status})" in message
+    assert TRY_AGAIN_OR_UPDATE in message
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("tool", "name"),
+    [(tool, "portal/home.html") for tool in TOOLS]
+    + [(tool, "enrollment/certificate.html") for tool in TOOLS if tool != "get_assessments"]
+    + [(tool, "class/home.html") for tool in TOOLS if tool != "list_classes"],
+)
+async def test_a_page_sigaa_shows_wrong_only_once_goes_unnoticed(tool, name):
+    sigaa = FakeSigaa(USERNAME, PASSWORD)
+    expected = await ask(tool, sigaa.transport)
+    sigaa.glitch(name, UNEXPECTED)
+    result = await ask(tool, sigaa.transport)
+
+    assert not result.is_error
+    assert result.structured_content == expected.structured_content

@@ -8,7 +8,7 @@ from typing import TypeVar
 import httpx
 from bs4 import BeautifulSoup
 
-from sigaa.errors import PageChangedError, SigaaError, SignInError
+from sigaa.errors import NoClassesFoundError, PageChangedError, SigaaError, SignInError
 from sigaa.forms import input_values
 
 PORTAL_URL = "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf"
@@ -56,10 +56,16 @@ class SigaaSession:
             except _SessionRenewed:
                 # The forms on the path belonged to the session that just ended, so start over in the new one.
                 return path(browser)
+            except (PageChangedError, NoClassesFoundError):
+                # A page SIGAA shows wrong while in trouble comes back right the second time; a changed one does not.
+                return path(browser)
 
-    def open_portal_menu(self, action: str) -> str:
-        """The page the portal menu opens for `action`, such as `portalDiscente.atestadoMatricula`."""
-        return self.visit(lambda browser: browser.submit(PORTAL_URL, _menu_form(browser.get(PORTAL_URL), action)))
+    def open_portal_menu(self, action: str, read: Callable[[str], T]) -> T:
+        """What `read` finds on the page the portal menu opens for `action`.
+
+        An `action` is the menu item's JSF action, such as `portalDiscente.atestadoMatricula`.
+        """
+        return self.visit(lambda browser: read(browser.submit(PORTAL_URL, _menu_form(browser.get(PORTAL_URL), action))))
 
     def _request(self, method: str, url: str, data: dict[str, str] | None = None) -> httpx.Response:
         try:

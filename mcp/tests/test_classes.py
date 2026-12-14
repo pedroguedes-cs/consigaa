@@ -7,6 +7,7 @@ from fake_sigaa_site import FakeSigaa, page
 
 USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"
+TRY_AGAIN_OR_UPDATE = "SIGAA may be having trouble, so try again in a few minutes; if it keeps happening, consigaa needs an update"
 
 GRAFOS = {
     "course_code": "DIM0549",
@@ -85,7 +86,6 @@ async def test_reads_a_certificate_without_tbody_tags():
     ("fixture", "old", "new", "page_name"),
     [
         ("enrollment/certificate.html", "Letivo:", "Ano:", "the enrollment certificate"),
-        ("enrollment/certificate.html", 'id="matriculas"', 'id="turmas"', "the enrollment certificate"),
         ("login/sign-in-form.html", 'action="/sso-server/login', 'data-action="/sso-server/login', "the sign-in page"),
         ("portal/home.html", "portalDiscente.atestadoMatricula", "portalDiscente.outraCoisa", "the student portal"),
     ],
@@ -96,5 +96,5 @@ async def test_says_clearly_when_sigaa_changed_a_page(fixture, old, new, page_na
         result = await client.call_tool("list_classes")
 
     assert result.is_error
-    assert f"UFRN's SIGAA changed {page_name}" in result.content[0].text
-    assert "consigaa needs an update" in result.content[0].text
+    assert f"UFRN's SIGAA showed {page_name} in a way consigaa does not recognize" in result.content[0].text
+    assert TRY_AGAIN_OR_UPDATE in result.content[0].text
