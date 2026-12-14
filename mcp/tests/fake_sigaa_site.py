@@ -45,6 +45,7 @@ class FakeSigaa:
         self.announcement_lists: dict[str, str] = {}
         self.announcements: dict[str, str] = {}
         self.opened_announcements: list[str] = []
+        self.certificates_opened = 0
         # Each Class's "Avaliações" page, by the frontEndIdTurma that opens it.
         self.assessments: dict[str, str] = {}
         # Each Class's "Ver Notas" page, by the frontEndIdTurma that opens it.
@@ -107,6 +108,7 @@ class FakeSigaa:
                 # Like JSF, a form from another session is not run: the portal comes back.
                 return httpx.Response(200, html=self._portal())
             if "portalDiscente.atestadoMatricula" in form.get("jscook_action", ""):
+                self.certificates_opened += 1
                 return httpx.Response(200, html=self._page("enrollment/certificate.html"))
             if "frontEndIdTurma" in form:
                 self._open_class = form["frontEndIdTurma"]
