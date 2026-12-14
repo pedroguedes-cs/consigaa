@@ -12,7 +12,13 @@ PASSWORD = "senha-de-teste"
 
 LFA = "LINGUAGENS FORMAIS E AUTÔMATOS"
 LFA_ID = "0E540764D5318538264191D3F026E8365B60388F"
-GRAFOS = {"course": "GRAFOS", "workload": 72, "recorded_periods": 65, "absences": 6}
+GRAFOS = {
+    "course": "GRAFOS",
+    "workload": 72,
+    "recorded_periods": 65,
+    "absences": 6,
+    "absence_limit": {"limit": 18, "rounded_down": False, "absences_left": 12, "near_limit": False, "over_limit": False},
+}
 
 
 @pytest.fixture
@@ -42,7 +48,36 @@ async def test_gives_every_class_of_the_semester_when_none_is_named():
 
     result = await attendance(sigaa)
 
-    assert result.structured_content == {"result": [GRAFOS, {**GRAFOS, "course": LFA, "absences": 0}]}
+    lfa = {**GRAFOS, "course": LFA, "absences": 0, "absence_limit": {**GRAFOS["absence_limit"], "absences_left": 18}}
+    assert result.structured_content == {"result": [GRAFOS, lfa]}
+
+
+@pytest.mark.anyio
+async def test_warns_when_the_student_is_near_the_absence_limit():
+    sigaa = FakeSigaa(USERNAME, PASSWORD)
+    sigaa.attendance[LFA_ID] = page("attendance/table.html").replace(
+        "Presenças Registradas:</b> 59", "Presenças Registradas:</b> 51"
+    )
+
+    result = await attendance(sigaa, class_name="LFA")
+
+    assert result.structured_content["result"][0]["absence_limit"] == {
+        "limit": 18,
+        "rounded_down": False,
+        "absences_left": 4,
+        "near_limit": True,
+        "over_limit": False,
+    }
+
+
+@pytest.mark.anyio
+async def test_a_course_outside_the_regulations_gets_its_absences_without_a_limit():
+    certificate = page("enrollment/certificate.html").replace("MÓDULO", "ATIVIDADE", 1)
+    sigaa = FakeSigaa(USERNAME, PASSWORD, changed={"enrollment/certificate.html": certificate})
+
+    result = await attendance(sigaa, class_name="GRAFOS")
+
+    assert result.structured_content == {"result": [{**GRAFOS, "absence_limit": None}]}
 
 
 def not_recorded() -> str:
@@ -61,14 +96,33 @@ async def test_attendance_not_recorded_yet_is_not_zero_absences():
     result = await attendance(sigaa, class_name="LFA")
 
     assert result.structured_content == {
-        "result": [{"course": LFA, "workload": 72, "recorded_periods": 0, "absences": None}]
+        "result": [
+            {
+                "course": LFA,
+                "workload": 72,
+                "recorded_periods": 0,
+                "absences": None,
+                "absence_limit": {
+                    "limit": 18,
+                    "rounded_down": False,
+                    "absences_left": None,
+                    "near_limit": False,
+                    "over_limit": False,
+                },
+            }
+        ]
     }
 
 
 def with_calculus() -> FakeSigaa:
     """A semester with CÁLCULO II (in place of GRAFOS) and CÁLCULO I (in place of LFA)."""
     portal = page("portal/home.html").replace(">GRAFOS</a>", ">CÁLCULO II</a>").replace(f">{LFA}</a>", ">CÁLCULO I</a>")
-    return FakeSigaa(USERNAME, PASSWORD, changed={"portal/home.html": portal})
+    certificate = (
+        page("enrollment/certificate.html")
+        .replace(" GRAFOS </span>", " CÁLCULO II </span>")
+        .replace(f" {LFA} </span>", " CÁLCULO I </span>")
+    )
+    return FakeSigaa(USERNAME, PASSWORD, changed={"portal/home.html": portal, "enrollment/certificate.html": certificate})
 
 
 @pytest.mark.anyio
@@ -127,3 +181,14 @@ async def test_says_clearly_when_sigaa_changed_the_attendance_page():
 
     assert result.is_error
     assert "UFRN's SIGAA changed the Attendance page" in result.content[0].text
+
+
+@pytest.mark.anyio
+async def test_says_clearly_when_a_class_is_missing_from_the_enrollment_certificate():
+    certificate = page("enrollment/certificate.html").replace(" GRAFOS </span>", " GRAFOS II </span>")
+    sigaa = FakeSigaa(USERNAME, PASSWORD, changed={"enrollment/certificate.html": certificate})
+
+    result = await attendance(sigaa, class_name="GRAFOS")
+
+    assert result.is_error
+    assert "UFRN's SIGAA changed the enrollment certificate" in result.content[0].text
