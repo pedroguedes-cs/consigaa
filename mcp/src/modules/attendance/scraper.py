@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 
 from modules.attendance.model import Attendance
 from modules.classes.names import find_courses
-from modules.classes.scraper import open_class_menu, portal_courses, semester_course_types
+from modules.classes.scraper import course_type_of, open_class_menu, portal_courses, semester_course_types
 from sigaa.errors import PageChangedError
 from sigaa.session import Browser, SigaaSession
 
@@ -22,7 +22,7 @@ def semester_attendance(sigaa: SigaaSession, class_name: str | None = None) -> l
         if class_name and class_name.strip():
             courses = find_courses(class_name, courses)
         return [
-            class_attendance(course, _course_type(types, course), open_class_menu(browser, course, "Frequência"))
+            class_attendance(course, course_type_of(types, course), open_class_menu(browser, course, "Frequência"))
             for course in courses
         ]
 
@@ -46,12 +46,6 @@ def class_attendance(course: str, course_type: str, html: str) -> Attendance:
     if present is None:
         raise PageChangedError(PAGE, "no count of presences")
     return Attendance.of(course, course_type, workload, recorded_periods=recorded, absences=recorded - present)
-
-
-def _course_type(types: dict[str, str], course: str) -> str:
-    if course not in types:
-        raise PageChangedError("the enrollment certificate", f"no Class {course}")
-    return types[course]
 
 
 def _count(text: str, label: str) -> int | None:
