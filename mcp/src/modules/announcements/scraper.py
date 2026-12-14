@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup, Tag
 
 from modules.announcements.model import Announcement
 from modules.classes.names import find_courses
-from modules.classes.reader import open_class_menu, portal_courses, semester_classes
+from modules.classes.scraper import open_class_menu, portal_courses, semester_classes
 from sigaa.clock import read_date, read_datetime
 from sigaa.errors import PageChangedError
 from sigaa.forms import link_fields

@@ -22,6 +22,6 @@ def test_tools_never_touch_html_or_http(tool):
     assert not imported(tool) & HTML_AND_HTTP
 
 
-def test_every_module_has_a_model_a_reader_and_a_tool():
+def test_every_module_has_a_model_a_scraper_and_a_tool():
     for module in (p for p in MODULES.iterdir() if p.is_dir() and p.name != "__pycache__"):
-        assert {"model.py", "reader.py", "tool.py"} <= {f.name for f in module.iterdir()}, module.name
+        assert {"model.py", "scraper.py", "tool.py"} <= {f.name for f in module.iterdir()}, module.name
