@@ -75,6 +75,17 @@ The page lists each class day as "Presente", "N Falta(s)" or "Não Registrada", 
 
 A Class with no Attendance recorded was not recorded. consigaa assumes its page shows 0 recorded periods and answers "not recorded yet" instead of 0 absences. If the line is missing, it reports that the page changed.
 
+The page itself states the attendance rule of the Regulations: present in at least 75% of the Workload, or in 75% of the class periods given when the Teacher recorded 90% of the Attendance, counting periods of 50 minutes. consigaa gives the limit from the Workload: at most 25% of it in absences, rounded down.
+
+## Which Classes get no absence limit
+
+The Regulations' calculations cover in-person Courses only. consigaa tells them apart by the "Tipo" each Class has on the enrollment certificate (`span.tipoComponente`, "MÓDULO" for both Classes in the recording) and calculates only for "DISCIPLINA" and "MÓDULO". Any other type, such as "ATIVIDADE" (internships, final papers) or "BLOCO", gets its absences without a limit.
+
+Not recorded, and assumed:
+
+- **Other types**: the recording only has "MÓDULO". The other names are SIGAA's component types, not seen on a page.
+- **EaD Classes**: no recorded page says whether a Class is distance learning. consigaa cannot tell them apart yet and calculates their limit like any in-person Class.
+
 ## Where the Announcements of a Class are
 
 On the Class's "Notícias" page (Turma > Notícias, `announcements/list.html`), reached like the Attendance: the student portal, the Class's link, then the "Notícias" item of the Class menu. The list shows each Announcement's title and date (no time), newest first. Each row's link posts the list form with the Announcement's `id` to `ava/NoticiaTurma/listar.jsf`, which answers with "Visualização de Notícia" (`announcements/opened.html`): title, date with time and the text.
