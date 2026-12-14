@@ -15,7 +15,7 @@ PORTAL_URL = "https://sigaa.ufrn.br/sigaa/portais/discente/discente.jsf"
 SIGN_IN_HOST = "autenticacao.ufrn.br"
 SIGN_IN_URL = f"https://{SIGN_IN_HOST}/sso-server/login?service=https%3A%2F%2Fsigaa.ufrn.br%2Fsigaa%2Flogin%2Fcas"
 PORTAL_MENU_FORM = "menu:form_menu_discente"
-SETTINGS = "in Claude Desktop, under Settings > Extensions > consigaa"
+SETTINGS = "in Claude Desktop, under Settings > Plugins > consigaa > Settings"
 DOWN = "SIGAA is down or overloaded, on UFRN's side: nothing the Student did or can fix; try again later"
 
 T = TypeVar("T")

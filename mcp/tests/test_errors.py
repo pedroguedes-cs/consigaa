@@ -10,7 +10,7 @@ from fake_sigaa_site import FakeSigaa, page
 USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"
 TOOLS = ["list_classes", "get_attendance", "get_announcements", "get_assessments", "get_grades"]
-SETTINGS = "in Claude Desktop, under Settings > Extensions > consigaa"
+SETTINGS = "in Claude Desktop, under Settings > Plugins > consigaa > Settings"
 
 
 @pytest.fixture

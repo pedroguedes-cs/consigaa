@@ -47,7 +47,7 @@ Check all 3, reading only `LOG` lines after the time from step 4:
 - `LOG` has "preserving settings" and "Restoring settings" for consigaa, then "Connected to consigaa (N tools)" with N equal to the tools in `mcp/manifest.json`.
 - `SETTINGS` has `"isEnabled": true`. Read that key alone: the file also holds the SIGAA username.
 
-A failed check goes to the maintainer with the line that shows it. `isEnabled` false means switching consigaa on in Settings > Extensions.
+A failed check goes to the maintainer with the line that shows it. `isEnabled` false means switching consigaa on in Settings > Plugins > consigaa.
 
 ## 6. Hand over the questions
 
