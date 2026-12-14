@@ -1,8 +1,10 @@
 """Reads the Classes: from the enrollment certificate ("Atestado de Matrícula"), and the way into each one."""
 
+import threading
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup, Tag
+from cachetools import TTLCache, cached
 
 from modules.classes.model import Class
 from sigaa.errors import NoClassesFoundError, PageChangedError
@@ -10,8 +12,11 @@ from sigaa.forms import link_fields
 from sigaa.session import PORTAL_URL, Browser, SigaaSession
 
 PAGE = "the enrollment certificate"
+# The certificate changes a few times a semester, and every tool needs it.
+KEPT_FOR = 6 * 60 * 60
 
 
+@cached(TTLCache(maxsize=1, ttl=KEPT_FOR), lock=threading.Lock())
 def semester_classes(sigaa: SigaaSession) -> list[Class]:
     """The Classes of the semester, opening the certificate from the portal menu."""
     return sigaa.open_portal_menu("portalDiscente.atestadoMatricula", enrolled_classes)
@@ -25,6 +30,7 @@ def enrolled_classes(html: str) -> list[Class]:
     return [_class(row, semester) for row in rows]
 
 
+@cached(TTLCache(maxsize=1, ttl=KEPT_FOR), lock=threading.Lock())
 def semester_course_types(sigaa: SigaaSession) -> dict[str, str]:
     """The type of each Course of the semester ("DISCIPLINA", "MÓDULO", "ATIVIDADE"...), by Course name."""
     return sigaa.open_portal_menu("portalDiscente.atestadoMatricula", enrolled_course_types)

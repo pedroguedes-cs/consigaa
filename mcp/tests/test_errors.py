@@ -4,6 +4,7 @@ import httpx
 import pytest
 from mcp import Client
 
+from modules.classes.scraper import semester_classes
 from server import build_server
 from fake_sigaa_site import FakeSigaa, page
 
@@ -114,6 +115,8 @@ async def test_signs_in_again_without_a_word_when_the_session_expires(tool):
     async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
         first = await client.call_tool(tool, {})
         sigaa.expire_session()
+        # Without the kept Classes, list_classes would not go back to SIGAA at all.
+        semester_classes.cache_clear()
         second = await client.call_tool(tool, {})
 
     assert not second.is_error

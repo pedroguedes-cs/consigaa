@@ -1,7 +1,10 @@
+import time
+
 import anyio
 import pytest
 from mcp import Client
 
+from modules.classes.scraper import KEPT_FOR, semester_classes
 from server import build_server
 from fake_sigaa_site import FakeSigaa, page
 
@@ -63,9 +66,8 @@ async def test_two_questions_at_once_sign_in_only_once():
 @pytest.mark.anyio
 async def test_starts_over_when_the_session_ends_between_the_portal_and_the_menu():
     sigaa = FakeSigaa(USERNAME, PASSWORD)
+    sigaa.expire_after_next_portal = True
     async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
-        await client.call_tool("list_classes")
-        sigaa.expire_after_next_portal = True
         result = await client.call_tool("list_classes")
 
     assert result.structured_content == {"result": [GRAFOS, LFA]}
@@ -98,3 +100,50 @@ async def test_says_clearly_when_sigaa_changed_a_page(fixture, old, new, page_na
     assert result.is_error
     assert f"UFRN's SIGAA showed {page_name} in a way consigaa does not recognize" in result.content[0].text
     assert TRY_AGAIN_OR_UPDATE in result.content[0].text
+
+
+@pytest.mark.anyio
+async def test_asking_again_does_not_open_the_certificate_again():
+    sigaa = FakeSigaa(USERNAME, PASSWORD)
+    async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
+        await client.call_tool("list_classes")
+        result = await client.call_tool("list_classes")
+        await client.call_tool("get_announcements", {"since": "today"})
+
+    assert result.structured_content == {"result": [GRAFOS, LFA]}
+    assert sigaa.certificates_opened == 1
+
+
+@pytest.mark.anyio
+async def test_tools_that_need_the_course_types_open_the_certificate_once():
+    sigaa = FakeSigaa(USERNAME, PASSWORD)
+    async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
+        await client.call_tool("get_attendance")
+        await client.call_tool("get_grades")
+
+    assert sigaa.certificates_opened == 1
+
+
+@pytest.mark.anyio
+async def test_opens_the_certificate_again_once_it_is_too_old():
+    sigaa = FakeSigaa(USERNAME, PASSWORD)
+    async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
+        await client.call_tool("list_classes")
+        semester_classes.cache.expire(time.monotonic() + KEPT_FOR)
+        result = await client.call_tool("list_classes")
+
+    assert result.structured_content == {"result": [GRAFOS, LFA]}
+    assert sigaa.certificates_opened == 2
+
+
+@pytest.mark.anyio
+async def test_a_certificate_it_could_not_read_is_not_kept():
+    broken = page("enrollment/certificate.html").replace("Letivo:", "Ano:")
+    sigaa = FakeSigaa(USERNAME, PASSWORD, changed={"enrollment/certificate.html": broken})
+    async with Client(build_server(USERNAME, PASSWORD, transport=sigaa.transport)) as client:
+        failed = await client.call_tool("list_classes")
+        sigaa.changed.clear()
+        result = await client.call_tool("list_classes")
+
+    assert failed.is_error
+    assert result.structured_content == {"result": [GRAFOS, LFA]}
