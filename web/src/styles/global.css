@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* Tokens and their rules are documented in docs/design-system.md. */
+
+/* Light theme only: shadcn's dark: styles apply under a .dark class, which nothing sets. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Palette */
+  --caju: #ffc83d;
+  --cream: #fffaf0;
+  --ink: #1b1712;
+  --red: #e5482f;
+  --stone: #57534e;
+  --sand: #eadfca;
+
+  /* shadcn's names, so its components pick up the palette */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--caju);
+  --secondary: #ffffff;
+  --secondary-foreground: var(--ink);
+  --muted: #f5ecd9;
+  --muted-foreground: var(--stone);
+  --accent: #f5ecd9;
+  --accent-foreground: var(--ink);
+  --destructive: var(--red);
+  --border: var(--sand);
+  --input: var(--sand);
+  --ring: var(--ink);
+  --radius: 1rem;
+
+  /* consigaa's own */
+  --highlight: var(--red);
+  --hero: var(--caju);
+  --hero-foreground: var(--ink);
+  --footer: var(--ink);
+  --footer-foreground: var(--cream);
+  --section-y: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+  --content-max: 70rem;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --text-display--line-height: 1.05;
+  --text-display--font-weight: 800;
+  --text-section: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --text-section--line-height: 1.1;
+  --text-section--font-weight: 800;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.25;
+  --text-title--font-weight: 800;
+  --text-mark: 1.4375rem;
+  --text-mark--line-height: 1;
+  --text-mark--font-weight: 800;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+
+  --spacing-section: var(--section-y);
+  --container-content: var(--content-max);
+}
+
+/* A full-width band's inner column: content width with side gutters. */
+@utility content {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * clamp(1rem, 4vw, 2rem));
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-body text-foreground antialiased;
+  }
+}
