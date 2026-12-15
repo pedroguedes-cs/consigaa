@@ -26,7 +26,7 @@ Verified on macOS on 2026-12-03: Claude called `list_classes`, signed in through
 
 ## Reinstalling
 
-To ship a new build, raise `version` in `manifest.json` before packing. Claude Desktop does nothing when it opens a `.mcpb` with the version already installed: the log shows "Handling DXT/MCPB file" and no install.
+To ship a new build to Students, follow [releasing.md](releasing.md). Whether you pack it yourself or the Release workflow does, raise `version` in `manifest.json` first. Claude Desktop does nothing when it opens a `.mcpb` with the version already installed: the log shows "Handling DXT/MCPB file" and no install.
 
 Opening a newer `.mcpb` shows the extension's screen with an "Update" button. The update keeps the username, the password and the switched-on state, so the Student types nothing again. The log shows "already exists, preserving settings and removing old version", then "Restoring settings".
 
