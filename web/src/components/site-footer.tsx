@@ -19,7 +19,7 @@ function SiteFooter({ className, ...props }: React.ComponentProps<"footer">) {
       className={cn("bg-footer py-7 text-small text-footer-foreground", className)}
       {...props}
     >
-      <div className="content flex flex-col items-center gap-5 text-center md:flex-row md:justify-between md:text-left">
+      <div className="content flex flex-col items-center gap-5 text-center md:flex-row md:items-baseline md:justify-between md:text-left">
         {/* Baseline, not center: "consigaa" has almost no tall letters, so centering its box sets it visibly low. */}
         <div className="flex flex-col items-center gap-3.5 md:flex-row md:items-baseline md:gap-4">
           <Wordmark className="text-mark" />
