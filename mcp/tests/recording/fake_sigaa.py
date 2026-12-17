@@ -13,12 +13,12 @@ PHOTO_KEY = "fotoChaveSecretaXYZ123"
 STUDENT = "MARIA EDUARDA SOARES LIMA DE OLIVEIRA"
 STUDENT_SHORT = "MARIA EDUARDA S. L. DE OLIVEIRA"
 STUDENT_LOGIN = "maria.oliveira.7"
-STUDENT_EMAIL = "maria.eduarda.oliveira@gmail.com"
+STUDENT_EMAIL = "maria.eduarda.oliveira@example.com"
 MATRICULA = "20231234567"
 USER_ID = "918273"
 STUDENT_ID = "4815162"
 ADVISOR = "JOSE RICARDO NUNES BRAGANCA"
-ADVISOR_EMAIL = "jricardo@dimap.ufrn.br"
+ADVISOR_EMAIL = "jricardo@example.com"
 FORUM_AUTHOR = "HELIO AUGUSTO PRATES"
 FORUM_LOGIN = "helio.prates"
 CLASSMATE = "THIAGO HENRIQUE VALADARES"
@@ -50,7 +50,7 @@ PORTAL = f"""<!DOCTYPE html>
     <h4> Dados Institucionais </h4>
     <table>
       <tr><td> Matr&#237;cula: </td><td> {MATRICULA} </td></tr>
-      <tr><td> E-Mail: </td><td> maria.eduarda.oliveira@gmail... </td></tr>
+      <tr><td> E-Mail: </td><td> maria.eduarda.oliveira@example... </td></tr>
       <tr><td> Orientador Acad&#234;mico: </td><td><span class="nome-orientador"> {ADVISOR} </span>
         <div class="popUp" id="tooltip"><strong>{ADVISOR_EMAIL}</strong></div></td></tr>
     </table>
