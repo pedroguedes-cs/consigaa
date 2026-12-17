@@ -1,16 +1,8 @@
-"""consigaa's own version and how to tell a newer one."""
+"""How to tell a newer version."""
 
-import json
 import re
-from pathlib import Path
 
-MANIFEST = Path(__file__).parent.parent.parent / "manifest.json"
 VERSION = re.compile(r"v?(\d+)\.(\d+)\.(\d+)")
-
-
-def installed_version() -> str:
-    """The version Claude Desktop installed, from the manifest packed with this code."""
-    return json.loads(MANIFEST.read_text(encoding="utf-8"))["version"]
 
 
 def is_newer(latest: str, installed: str) -> bool:

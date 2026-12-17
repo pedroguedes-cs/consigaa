@@ -1,6 +1,7 @@
 import * as React from "react"
 import { ArrowUp, Check, MessageCircle, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { siteConfig } from "@/config/site"
 
 type Message =
   | { kind: "student"; text: string }
@@ -10,13 +11,13 @@ type Message =
 // A made-up Student, with the tools' own titles (mcp/src/modules/*/tool.py).
 const CONVERSATION: Message[] = [
   { kind: "student", text: "Quantas faltas eu ainda posso ter em Grafos?" },
-  { kind: "tool", text: "consigaa · Frequência nas Turmas" },
+  { kind: "tool", text: `${siteConfig.name} · Frequência nas Turmas` },
   {
     kind: "claude",
     text: "Você tem 6 faltas em Grafos. A turma tem 72 aulas e o mínimo é 75% de frequência, então o limite é 18. Ainda dá pra faltar 12 aulas.",
   },
   { kind: "student", text: "E quando é a próxima prova?" },
-  { kind: "tool", text: "consigaa · Próximas Avaliações" },
+  { kind: "tool", text: `${siteConfig.name} · Próximas Avaliações` },
   { kind: "claude", text: "Na quinta, às 10h30: a avaliação da Unidade 2 de Grafos." },
 ]
 

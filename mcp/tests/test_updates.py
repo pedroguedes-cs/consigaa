@@ -3,7 +3,6 @@
 import json
 import threading
 import time
-from pathlib import Path
 
 import httpx
 import pytest
@@ -11,15 +10,16 @@ from mcp import Client
 
 from fake_github import FakeGitHub
 from fake_sigaa_site import FakeSigaa
+from product import DOWNLOAD_PAGE, NAME
 from server import build_server
-from updates.check import DOWNLOAD_PAGE, UpdateCheck
+from updates.check import UpdateCheck
 from updates.github import LatestRelease
-from updates.versions import installed_version, is_newer
+from updates.versions import is_newer
 
 USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"
 INSTALLED = "0.8.0"
-NEWER = "Há uma versão nova do consigaa"
+NEWER = f"Há uma versão nova do {NAME}"
 
 
 @pytest.fixture
@@ -50,7 +50,7 @@ async def test_a_newer_release_is_announced_with_both_versions_and_the_link():
     assert not result.is_error
     assert result.structured_content is not None
     assert warnings(result) == [
-        f"Há uma versão nova do consigaa (0.9.0, você tem a 0.8.0). "
+        f"Há uma versão nova do {NAME} (0.9.0, você tem a 0.8.0). "
         f"Avise o Discente e passe este link pra baixar: {DOWNLOAD_PAGE}"
     ]
 
@@ -176,7 +176,3 @@ def test_waits_a_day_between_checks():
 def test_newer_compares_the_3_numbers(latest, installed, newer):
     assert is_newer(latest, installed) is newer
 
-
-def test_the_installed_version_is_the_manifests():
-    manifest = json.loads((Path(__file__).parent.parent / "manifest.json").read_text(encoding="utf-8"))
-    assert installed_version() == manifest["version"]

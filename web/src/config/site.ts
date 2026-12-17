@@ -1,6 +1,6 @@
 // The brand's facts, in one place: every page and component reads them from here.
 export const siteConfig = {
-  name: "consigaa",
+  name: "Consigaa",
   description: "Pergunte ao Claude sobre suas faltas e notas no SIGAA.",
   author: "Pedro Guedes",
   links: {

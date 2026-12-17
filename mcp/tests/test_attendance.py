@@ -6,6 +6,7 @@ from mcp import Client
 
 from server import build_server
 from fake_sigaa_site import FakeSigaa, page
+from product import NAME
 
 USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"
@@ -180,7 +181,7 @@ async def test_says_clearly_when_sigaa_changed_the_attendance_page():
     result = await attendance(sigaa, class_name="LFA")
 
     assert result.is_error
-    assert "UFRN's SIGAA showed the Attendance page in a way consigaa does not recognize" in result.content[0].text
+    assert f"UFRN's SIGAA showed the Attendance page in a way {NAME} does not recognize" in result.content[0].text
 
 
 @pytest.mark.anyio
@@ -191,4 +192,4 @@ async def test_says_clearly_when_a_class_is_missing_from_the_enrollment_certific
     result = await attendance(sigaa, class_name="GRAFOS")
 
     assert result.is_error
-    assert "UFRN's SIGAA showed the enrollment certificate in a way consigaa does not recognize" in result.content[0].text
+    assert f"UFRN's SIGAA showed the enrollment certificate in a way {NAME} does not recognize" in result.content[0].text

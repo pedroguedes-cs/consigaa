@@ -5,6 +5,7 @@ from mcp import Client
 
 from server import build_server
 from fake_sigaa_site import FakeSigaa, page
+from product import NAME
 
 USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"
@@ -103,4 +104,4 @@ async def test_says_clearly_when_sigaa_changed_the_assessments_page(on):
     result = await assessments(sigaa, class_name="LFA")
 
     assert result.is_error
-    assert "UFRN's SIGAA showed the Assessments page in a way consigaa does not recognize" in result.content[0].text
+    assert f"UFRN's SIGAA showed the Assessments page in a way {NAME} does not recognize" in result.content[0].text

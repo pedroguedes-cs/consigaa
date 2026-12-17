@@ -5,11 +5,10 @@ from typing import Any
 
 from mcp.server.context import CallNext, HandlerResult, ServerRequestContext
 
+from product import DOWNLOAD_PAGE, NAME
 from updates.github import LatestRelease
 from updates.versions import is_newer
 
-# The landing page, not the release page: its button and install steps are made for the Student.
-DOWNLOAD_PAGE = "https://consigaa.pages.dev"
 DAY = 24 * 60 * 60
 
 
@@ -51,7 +50,7 @@ class UpdateCheck:
                 return None
             self._warned = True
             return (
-                f"Há uma versão nova do consigaa ({self._newer}, você tem a {self.installed}). "
+                f"Há uma versão nova do {NAME} ({self._newer}, você tem a {self.installed}). "
                 f"Avise o Discente e passe este link pra baixar: {DOWNLOAD_PAGE}"
             )
 

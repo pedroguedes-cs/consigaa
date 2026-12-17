@@ -44,3 +44,5 @@ def test_every_tool_only_reads():
 
 def test_installs_only_what_the_server_needs():
     assert "--no-dev" in manifest["server"]["mcp_config"]["args"]
+
+
