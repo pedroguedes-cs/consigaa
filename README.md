@@ -1,24 +1,18 @@
 # consigaa
 
-[![The consigaa landing page: "Pergunte ao Claude sobre suas faltas e notas do SIGAA"](docs/images/hero-desktop.png)](https://consigaa.pages.dev)
+A Claude Desktop extension that lets you ask Claude about your academic life in SIGAA, UFRN's academic system. It runs on your computer and only reads.
 
-Ask Claude about your academic life in SIGAA, UFRN's academic system:
+[![The consigaa landing page](docs/images/hero-desktop.png)](https://consigaa.pages.dev)
+
+<a href="https://consigaa.pages.dev"><img src="docs/images/qr-code.svg" alt="QR code for consigaa.pages.dev" width="140" align="right"></a>
+
+Ask things like:
 
 - "What do I need on the next exam to pass Calculus II?"
 - "How many more classes can I miss?"
 - "Did any professor post something today?"
 - "When is my next exam?"
 
-A read-only MCP server, packaged as a Claude Desktop extension. It runs on your computer.
+**[Download it at consigaa.pages.dev](https://consigaa.pages.dev)**, or scan the code on your phone.
 
-## Get it
-
-Download it and follow the install steps at **[consigaa.pages.dev](https://consigaa.pages.dev)**, or scan the code on your phone:
-
-<a href="https://consigaa.pages.dev"><img src="docs/images/qr-code.svg" alt="QR code for consigaa.pages.dev" width="160"></a>
-
-To build and install it from source instead, see [docs/installing.md](docs/installing.md).
-
-## License
-
-[MIT](LICENSE). Unofficial and not affiliated with UFRN.
+<sub>To build from source, see [docs/installing.md](docs/installing.md). [MIT](LICENSE). Unofficial and not affiliated with UFRN.</sub>
