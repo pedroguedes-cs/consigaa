@@ -1,10 +1,29 @@
 ---
 import Base from "@/layouts/base.astro"
-import { Wordmark } from "@/components/wordmark"
+import { getImage } from "astro:assets"
+import pedroPhoto from "@/assets/pedro-guedes.png"
+import { SiteHeader } from "@/components/layout/site-header"
+import { SiteFooter } from "@/components/layout/site-footer"
+import { Hero } from "@/components/sections/hero/hero"
+import { Capabilities } from "@/components/sections/capabilities/capabilities"
+import { Steps } from "@/components/sections/steps/steps"
+import { Testimonial } from "@/components/sections/testimonial/testimonial"
+import { Closing } from "@/components/sections/closing/closing"
+
+// The author's photo at twice the avatar's 44px, as WebP.
+const photo = await getImage({ src: pedroPhoto, width: 88, height: 88, format: "webp" })
 ---
 
 <Base>
-  <main class="content py-section">
-    <Wordmark className="text-display" />
+  <div class="bg-hero text-hero-foreground">
+    <SiteHeader />
+  </div>
+  <main>
+    <Hero />
+    <Capabilities />
+    <Steps />
+    <Testimonial photo={photo.src} />
+    <Closing />
   </main>
+  <SiteFooter />
 </Base>

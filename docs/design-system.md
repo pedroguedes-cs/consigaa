@@ -8,8 +8,8 @@ The tokens live as CSS variables in [`web/src/styles/global.css`](../web/src/sty
 
 | Token | Value | Where it goes |
 |---|---|---|
-| `--hero` (caju) | `#ffc83d` | The hero's background, and nowhere else as a background. |
-| `--background` (cream) | `#fffaf0` | The body of the page, between the hero and the footer. |
+| `--hero` (caju) | `#ffc83d` | The background of the hero and of the closing band before the footer. |
+| `--background` (cream) | `#fffaf0` | The body of the page, between the hero and the closing band. |
 | `--foreground` (ink) | `#1b1712` | Text. |
 | `--card` | `#ffffff` | Cards on the cream background. |
 | `--muted` | `#f5ecd9` | Soft surfaces, such as placeholders. |
@@ -21,7 +21,7 @@ The tokens live as CSS variables in [`web/src/styles/global.css`](../web/src/sty
 
 Rules:
 
-- Yellow appears as a background only in the hero. After it, it comes back only as the main button's text.
+- Yellow is a full-width background only in the hero and the closing band, so the page opens and closes on it. Between them it appears only in small surfaces: the main button's text, the attendance card, the author's avatar.
 - Red is never used for body text or small labels: it doesn't reach 4.5:1 contrast on cream or white. At 24px and up it passes the 3:1 that large text needs.
 - Light theme only. shadcn's `dark:` styles only apply under a `.dark` class, which nothing sets.
 
@@ -53,9 +53,9 @@ Each class sets the size, line height and weight together. These names are regis
 
 In [`web/src/components/`](../web/src/components/). They render to plain HTML at build time: the site ships no JavaScript.
 
-- `ui/button.tsx`: the button, from shadcn, a pill at least 44px tall. `default` is ink with caju text, for the hero. `outline` is an ink border with ink text, for buttons inside a card. Pass `href` to render a link.
+- `ui/button.tsx`: the button, from shadcn, a pill at least 44px tall. `default` is ink with caju text, for the hero. `outline` is an ink border with ink text, for every action besides downloading consigaa in the hero and the closing band. Sizes: `sm` (36px, inside a step), `default` and `lg`. Pass `href` to render a link.
 - `site-header.tsx`: the navbar. The wordmark on the left, linking home, and the download button on the right. It has no background of its own and sits on top of the hero. On a phone the button reads just "Baixar".
-- `site-footer.tsx`: an ink stripe. On the left, the wordmark and "© year. Feito por Pedro Guedes.", aligned by their baseline. On the right, text links to LinkedIn, GitHub and e-mail. On a phone everything is stacked and centered.
+- `site-footer.tsx`: an ink band. A line about the product and 2 groups of links (Projeto, Contato) on top, the wordmark across the whole content column, and a small-print row: author, that the project is independent from UFRN, and the license.
 - `wordmark.tsx`: "consigaa" followed by the red dot.
 
 The brand's facts (name, description, author, links) live in [`web/src/config/site.ts`](../web/src/config/site.ts). Components and pages read them from there instead of writing them out.

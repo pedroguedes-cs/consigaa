@@ -5,7 +5,8 @@ export const siteConfig = {
   author: "Pedro Guedes",
   links: {
     repo: "https://github.com/pedroguedes-cs/consigaa",
-    download: "https://github.com/pedroguedes-cs/consigaa/releases/latest",
+    // The file itself: release.yml names it the same in every release. Works once the first release exists.
+    download: "https://github.com/pedroguedes-cs/consigaa/releases/latest/download/consigaa.mcpb",
     github: "https://github.com/pedroguedes-cs",
     linkedin: "https://www.linkedin.com/in/pedroguedes-cs/",
     email: "pedroguedescs@gmail.com",
