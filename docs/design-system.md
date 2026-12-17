@@ -53,9 +53,10 @@ Each class sets the size, line height and weight together. These names are regis
 
 In [`web/src/components/`](../web/src/components/). They render to plain HTML at build time: the site ships no JavaScript.
 
-- `ui/button.tsx`: the button, from shadcn, a pill at least 44px tall. `default` is ink with caju text, for the hero. `outline` is an ink border with ink text, for buttons inside a card. Pass `href` to render a link.
+- `ui/button.tsx`: the button, from shadcn, a pill at least 44px tall. `default` is ink with caju text, for the hero. `outline` is an ink border with ink text, for every action besides downloading consigaa in the hero and the closing band. Sizes: `sm` (36px, inside a step), `default` and `lg`. Pass `href` to render a link.
 - `site-header.tsx`: the navbar. The wordmark on the left, linking home, and the download button on the right. It has no background of its own and sits on top of the hero. On a phone the button reads just "Baixar".
 - `site-footer.tsx`: an ink stripe. On the left, the wordmark and "© year. Feito por Pedro Guedes.", aligned by their baseline. On the right, text links to LinkedIn, GitHub and e-mail. On a phone everything is stacked and centered.
+- `site-footer-large.tsx`: the footer of the v2 page. A line about the product and 2 groups of links (Projeto, Contato) on top, the wordmark across the whole content column, and a small-print row: author, that the project is independent from UFRN, and the license.
 - `wordmark.tsx`: "consigaa" followed by the red dot.
 
 The brand's facts (name, description, author, links) live in [`web/src/config/site.ts`](../web/src/config/site.ts). Components and pages read them from there instead of writing them out.

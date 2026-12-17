@@ -1,0 +1,30 @@
+---
+// A second version of the landing page, built from index.astro, to compare the two before choosing.
+import Base from "@/layouts/base.astro"
+import { getImage } from "astro:assets"
+import pedroPhoto from "@/assets/pedro-guedes.png"
+import { SiteHeader } from "@/components/layout/site-header"
+import { SiteFooterLarge } from "@/components/layout/site-footer-large"
+import { Hero } from "@/components/sections/hero/hero"
+import { Capabilities } from "@/components/sections/capabilities/capabilities"
+import { StepsCompact } from "@/components/sections/steps/steps-compact"
+import { Testimonial } from "@/components/sections/testimonial/testimonial"
+import { Closing } from "@/components/sections/closing/closing"
+
+// The author's photo at twice the avatar's 44px, as WebP.
+const photo = await getImage({ src: pedroPhoto, width: 88, height: 88, format: "webp" })
+---
+
+<Base>
+  <div class="bg-hero text-hero-foreground">
+    <SiteHeader />
+  </div>
+  <main>
+    <Hero />
+    <Capabilities />
+    <StepsCompact />
+    <Testimonial photo={photo.src} />
+    <Closing />
+  </main>
+  <SiteFooterLarge />
+</Base>

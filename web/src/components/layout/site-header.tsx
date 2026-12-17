@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Wordmark } from "@/components/wordmark"
+import { Wordmark } from "@/components/layout/wordmark"
 import { siteConfig } from "@/config/site"
 
 // No background of its own: it sits on top of the hero.

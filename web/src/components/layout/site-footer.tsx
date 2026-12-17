@@ -1,6 +1,6 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { Wordmark } from "@/components/wordmark"
+import { Wordmark } from "@/components/layout/wordmark"
 import { siteConfig } from "@/config/site"
 
 const LINKS = [

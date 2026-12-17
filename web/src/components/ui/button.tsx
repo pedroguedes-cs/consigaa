@@ -12,6 +12,7 @@ const buttonVariants = cva(
         outline: "border border-primary text-primary hover:bg-primary/5",
       },
       size: {
+        sm: "h-9 px-4 text-small",
         default: "h-11 px-5 text-[0.9375rem]",
         lg: "h-13 px-7 text-base",
       },
