@@ -23,6 +23,6 @@ If the workflow fails, fix the cause, delete the tag (`git push --delete origin 
 ## What the release changes for Students
 
 - The landing page's download button points to `https://github.com/pedroguedes-cs/consigaa/releases/latest/download/consigaa.mcpb`, which now serves the new file. The site needs no new deploy.
-- consigaa asks GitHub for the latest release when Claude Desktop opens and every 24 hours while it stays open. When the release is newer than the installed version, the first tool answer of the session tells Claude, who passes the warning and the download link on to the Student. The request sends nothing about the Student.
+- consigaa asks GitHub for the latest release when Claude Desktop opens and every 24 hours while it stays open. When the release is newer than the installed version, the first tool answer of the session tells Claude, who passes the warning and a link to the landing page, `https://consigaa.pages.dev`, on to the Student. The request sends nothing about the Student.
 
 Tags must be 3 numbers, `vX.Y.Z`. consigaa compares them as numbers, so `v0.10.0` comes after `v0.9.0`, and it ignores drafts, pre-releases and tags it cannot read.
