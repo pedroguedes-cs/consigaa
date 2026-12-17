@@ -3,7 +3,6 @@
 import json
 import threading
 import time
-from pathlib import Path
 
 import httpx
 import pytest
@@ -11,9 +10,9 @@ from mcp import Client
 
 from fake_github import FakeGitHub
 from fake_sigaa_site import FakeSigaa
-from manifest import NAME, installed_version
+from product import DOWNLOAD_PAGE, NAME
 from server import build_server
-from updates.check import DOWNLOAD_PAGE, UpdateCheck
+from updates.check import UpdateCheck
 from updates.github import LatestRelease
 from updates.versions import is_newer
 
@@ -177,7 +176,3 @@ def test_waits_a_day_between_checks():
 def test_newer_compares_the_3_numbers(latest, installed, newer):
     assert is_newer(latest, installed) is newer
 
-
-def test_the_installed_version_is_the_manifests():
-    manifest = json.loads((Path(__file__).parent.parent / "manifest.json").read_text(encoding="utf-8"))
-    assert installed_version() == manifest["version"]

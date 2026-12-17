@@ -1,6 +1,6 @@
 """What can go wrong while reading SIGAA, in words the Student can act on."""
 
-from manifest import NAME
+from product import NAME
 
 
 class SigaaError(Exception):

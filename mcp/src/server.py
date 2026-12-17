@@ -10,7 +10,7 @@ import modules.assessments.tool
 import modules.attendance.tool
 import modules.classes.tool
 import modules.grades.tool
-from manifest import installed_version
+from product import VERSION
 from sigaa.session import SigaaSession
 from updates.check import UpdateCheck
 from updates.github import LatestRelease
@@ -38,6 +38,6 @@ def build_server(
 
 
 if __name__ == "__main__":
-    updates = UpdateCheck(installed_version(), LatestRelease())
+    updates = UpdateCheck(VERSION, LatestRelease())
     updates.start()
     build_server(os.environ.get("SIGAA_USERNAME", ""), os.environ.get("SIGAA_PASSWORD", ""), updates=updates).run()

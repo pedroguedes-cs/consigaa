@@ -8,7 +8,7 @@ from typing import TypeVar
 import httpx
 from bs4 import BeautifulSoup
 
-from manifest import NAME
+from product import NAME
 from sigaa.errors import NoClassesFoundError, PageChangedError, SigaaError, SignInError
 from sigaa.forms import input_values
 

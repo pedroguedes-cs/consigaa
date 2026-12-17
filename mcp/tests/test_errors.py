@@ -7,7 +7,7 @@ from mcp import Client
 from modules.classes.scraper import semester_classes
 from server import build_server
 from fake_sigaa_site import FakeSigaa, page
-from manifest import NAME
+from product import NAME
 
 USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"

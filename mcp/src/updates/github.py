@@ -4,7 +4,9 @@ import logging
 
 import httpx
 
-LATEST_RELEASE_URL = "https://api.github.com/repos/pedroguedes-cs/consigaa/releases/latest"
+from product import GITHUB_REPO
+
+LATEST_RELEASE_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 
 logger = logging.getLogger(__name__)
 

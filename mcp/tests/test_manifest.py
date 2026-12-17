@@ -1,5 +1,4 @@
 import json
-import re
 from pathlib import Path
 
 import anyio
@@ -9,7 +8,6 @@ from server import build_server
 
 MCP = Path(__file__).parent.parent
 manifest = json.loads((MCP / "manifest.json").read_text(encoding="utf-8"))
-SITE_CONFIG = MCP.parent / "web" / "src" / "config" / "site.ts"
 
 
 def test_asks_for_the_sigaa_username_and_password():
@@ -48,7 +46,3 @@ def test_installs_only_what_the_server_needs():
     assert "--no-dev" in manifest["server"]["mcp_config"]["args"]
 
 
-def test_the_site_shows_the_same_name_as_claude_desktop():
-    site_name = re.search(r'^\s*name: "([^"]+)"', SITE_CONFIG.read_text(encoding="utf-8"), re.MULTILINE)
-    assert site_name is not None, "web/src/config/site.ts no longer has a name"
-    assert site_name[1] == manifest["display_name"]

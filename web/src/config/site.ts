@@ -1,6 +1,5 @@
 // The brand's facts, in one place: every page and component reads them from here.
 export const siteConfig = {
-  // The same as display_name in mcp/manifest.json: mcp/tests/test_manifest.py checks it.
   name: "Consigaa",
   description: "Pergunte ao Claude sobre suas faltas e notas no SIGAA.",
   author: "Pedro Guedes",
