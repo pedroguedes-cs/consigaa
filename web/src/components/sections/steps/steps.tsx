@@ -1,85 +1,57 @@
-import { Download, Lock } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { ArrowUpRight, Download, Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/config/site"
-import { claudeDownload, hero, passwordNote, steps } from "@/content/landing"
-import { SCENES, SceneStyles } from "./scenes"
+import { claudeDownload, hero, steps } from "@/content/landing"
 
-const link =
-  "font-semibold underline underline-offset-4 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-
-// What each step adds besides its text: a link, the download button or the password note.
-function StepExtra({ index, button = false }: { index: number; button?: boolean }) {
+// What each step adds besides its text. Only the download in the hero and the closing is a filled button.
+function StepExtra({ index }: { index: number }) {
   if (index === 0) {
     return (
-      <a href={claudeDownload} className={link}>
-        Baixar o Claude Desktop
-      </a>
+      <Button href={claudeDownload} variant="outline" size="sm">
+        Baixar o Claude Desktop <ArrowUpRight />
+      </Button>
     )
   }
   if (index === 1) {
-    return button ? (
-      <Button href={siteConfig.links.download} variant="outline" className="self-start">
+    return (
+      <Button href={siteConfig.links.download} variant="outline" size="sm">
         <Download /> {hero.cta}
       </Button>
-    ) : (
-      <a href={siteConfig.links.download} className={link}>
-        {hero.cta}
-      </a>
     )
   }
   if (index === 2) {
     return (
-      <p className="flex gap-2 text-small text-muted-foreground">
-        <Lock className="mt-0.5 size-4 shrink-0" /> {passwordNote}
+      <p className="flex items-center gap-1.5 text-small text-muted-foreground">
+        <Lock className="size-3.5 shrink-0" /> A senha fica no seu computador.
       </p>
     )
   }
   return null
 }
 
-function Heading({ className }: { className?: string }) {
-  return (
-    <h2 id="passos" className={cn("text-section tracking-tight", className)}>
-      Pronto em 4 passos
-    </h2>
-  )
-}
-
-// The steps zigzag. Each big number inks in as its step reaches the middle of the screen, and each
-// window grows in as it scrolls into view, then plays that step's moment in a loop.
+// Installing is support information, so the 4 steps share one row instead of a screen each.
 function Steps() {
   return (
-    <section aria-labelledby="passos" className="content py-section">
-      <SceneStyles />
-      <Heading className="mb-16 text-center" />
-      <ol className="flex flex-col gap-16 md:gap-24">
-        {steps.map((s, i) => {
-          const flip = i % 2 === 1
-          const Scene = SCENES[i]
-          return (
-            <li
-              key={s.title}
-              className={cn(
-                "grid items-center gap-8 md:gap-16",
-                flip ? "md:grid-cols-[1.2fr_1fr]" : "md:grid-cols-[1fr_1.2fr]",
-              )}
-            >
-              <div className={cn("scroll-rise flex flex-col items-start gap-3", flip && "md:order-2")}>
-                <span aria-hidden="true" className="scroll-ink text-display leading-none font-extrabold tabular-nums">
-                  0{i + 1}
-                </span>
-                <h3 className="text-section tracking-tight">{s.title}</h3>
-                <p className="max-w-[26rem] text-muted-foreground">{s.text}</p>
-                <StepExtra index={i} button />
-              </div>
-              <div className={cn("scroll-grow", flip && "md:order-1")}>
-                <Scene />
-              </div>
+    <section aria-labelledby="passos" className="border-y bg-muted">
+      <div className="content py-section">
+        <h2 id="passos" className="mb-12 text-section tracking-tight">
+          {steps.title}
+        </h2>
+        <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {/* The line that joins the numbers, behind them. */}
+          <span aria-hidden="true" className="absolute top-5 right-8 left-5 hidden h-px bg-foreground/20 lg:block" />
+          {steps.items.map((s, i) => (
+            <li key={s.title} className="scroll-rise relative flex flex-col items-start gap-3">
+              <span className="flex size-10 items-center justify-center rounded-full bg-primary font-extrabold text-primary-foreground tabular-nums ring-8 ring-muted">
+                {i + 1}
+              </span>
+              <h3 className="mt-2 text-title">{s.title}</h3>
+              <p className="text-muted-foreground">{s.text}</p>
+              <StepExtra index={i} />
             </li>
-          )
-        })}
-      </ol>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }

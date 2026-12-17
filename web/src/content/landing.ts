@@ -1,4 +1,4 @@
-// The landing page's copy, shared by every version of a section so they differ only in layout.
+// The landing page's copy.
 
 export const hero = {
   subtitle: "O consigaa liga o Claude ao seu SIGAA. Você pergunta, ele responde com os seus dados.",
@@ -6,27 +6,6 @@ export const hero = {
 }
 
 export const claudeDownload = "https://claude.ai/download"
-
-export const passwordNote = "Sua senha fica guardada no seu computador. Ninguém mais tem acesso."
-
-export const steps = [
-  {
-    title: "Instale o Claude Desktop",
-    text: "Baixe o app do Claude pro Mac ou Windows e entre com a sua conta.",
-  },
-  {
-    title: "Baixe o consigaa",
-    text: "É um arquivo só, o consigaa.mcpb.",
-  },
-  {
-    title: "Abra o arquivo e entre",
-    text: "O Claude Desktop abre a instalação. Coloque o seu usuário e a sua senha do SIGAA.",
-  },
-  {
-    title: "Pergunte",
-    text: "Abra uma conversa e pergunte sobre suas faltas, notas, avaliações e notícias das turmas.",
-  },
-]
 
 // Draft: Pedro writes the real one.
 export const testimonial = {
@@ -37,7 +16,7 @@ export const testimonial = {
   initials: "PG",
 }
 
-// v2: one card per part of SIGAA the consigaa reads, a title and one picture each.
+// One card per part of SIGAA the consigaa reads, a title and one picture each.
 export const capabilities = {
   title: "Pergunte do jeito que você falaria",
   classes: "Turmas",
@@ -49,10 +28,10 @@ export const capabilities = {
   privacyNote: ["Só consulta, nunca altera nada.", "Sua senha não sai do seu computador."],
 }
 
-// v2: the same 4 steps, cut to one short line each.
-export const stepsCompact = {
+// The 4 steps, one short line each.
+export const steps = {
   title: "Instale uma vez, pergunte sempre",
-  steps: [
+  items: [
     { title: "Instale o Claude Desktop", text: "No Mac ou no Windows." },
     { title: "Baixe o consigaa", text: "Um arquivo só: consigaa.mcpb." },
     { title: "Abra o arquivo", text: "Entre com seu usuário e senha do SIGAA." },
@@ -68,7 +47,7 @@ export const closing = {
   source: "Ver o código no GitHub",
 }
 
-// v2's footer: a line about the product, 2 groups of links and the small print.
+// The footer: a line about the product, 2 groups of links and the small print.
 export const footer = {
   tagline: "Você pergunta, ele responde com os seus dados.",
   project: "Projeto",

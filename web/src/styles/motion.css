@@ -115,7 +115,7 @@
   opacity: 1;
 }
 
-/* Steps: as each step scrolls into view its parts come in, where the browser supports it. */
+/* Sections: cards and steps rise in as they scroll into view, where the browser supports it. */
 
 @keyframes scroll-rise {
   from {
@@ -123,52 +123,12 @@
     transform: translateY(2rem);
   }
 }
-@keyframes scroll-from-left {
-  from {
-    opacity: 0;
-    transform: translateX(-3rem);
-  }
-}
-@keyframes scroll-from-right {
-  from {
-    opacity: 0;
-    transform: translateX(3rem);
-  }
-}
-@keyframes scroll-grow {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-}
-@keyframes scroll-ink {
-  from {
-    color: var(--border);
-  }
-}
 
 @supports (animation-timeline: view()) {
-  .scroll-rise,
-  .scroll-from-left,
-  .scroll-from-right,
-  .scroll-grow {
+  .scroll-rise {
     animation: scroll-rise linear both;
     animation-timeline: view();
     animation-range: entry 10% cover 35%;
-  }
-  .scroll-from-left {
-    animation-name: scroll-from-left;
-  }
-  .scroll-from-right {
-    animation-name: scroll-from-right;
-  }
-  .scroll-grow {
-    animation-name: scroll-grow;
-  }
-  .scroll-ink {
-    animation: scroll-ink linear both;
-    animation-timeline: view();
-    animation-range: cover 25% cover 45%;
   }
 }
 
@@ -178,11 +138,7 @@
   .hero-slot,
   .hero-slot-inner,
   .hero-icon-layer,
-  .scroll-rise,
-  .scroll-from-left,
-  .scroll-from-right,
-  .scroll-grow,
-  .scroll-ink {
+  .scroll-rise {
     animation: none;
   }
 }
