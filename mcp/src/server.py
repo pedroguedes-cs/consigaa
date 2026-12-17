@@ -10,10 +10,10 @@ import modules.assessments.tool
 import modules.attendance.tool
 import modules.classes.tool
 import modules.grades.tool
+from manifest import installed_version
 from sigaa.session import SigaaSession
 from updates.check import UpdateCheck
 from updates.github import LatestRelease
-from updates.versions import installed_version
 
 
 def build_server(

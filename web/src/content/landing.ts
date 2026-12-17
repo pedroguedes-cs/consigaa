@@ -1,8 +1,12 @@
 // The landing page's copy.
 
+import { siteConfig } from "@/config/site"
+
+const name = siteConfig.name
+
 export const hero = {
-  subtitle: "O consigaa liga o Claude ao seu SIGAA. Você pergunta, ele responde com os seus dados.",
-  cta: "Baixar consigaa",
+  subtitle: `O ${name} liga o Claude ao seu SIGAA. Você pergunta, ele responde com os seus dados.`,
+  cta: `Baixar ${name}`,
 }
 
 export const claudeDownload = "https://claude.ai/download"
@@ -10,13 +14,13 @@ export const claudeDownload = "https://claude.ai/download"
 // Draft: Pedro writes the real one.
 export const testimonial = {
   quote:
-    "Eu entrava no SIGAA toda semana só pra contar quantas faltas ainda podia ter. Fiz o consigaa pra perguntar isso ao Claude e pronto.",
+    `Eu entrava no SIGAA toda semana só pra contar quantas faltas ainda podia ter. Fiz o ${name} pra perguntar isso ao Claude e pronto.`,
   name: "Pedro Guedes",
-  role: "Criador do consigaa",
+  role: `Criador do ${name}`,
   initials: "PG",
 }
 
-// One card per part of SIGAA the consigaa reads, a title and one picture each.
+// One card per part of SIGAA the Consigaa reads, a title and one picture each.
 export const capabilities = {
   title: "Pergunte do jeito que você falaria",
   classes: "Turmas",
@@ -33,7 +37,7 @@ export const steps = {
   title: "Instale uma vez, pergunte sempre",
   items: [
     { title: "Instale o Claude Desktop", text: "No Mac ou no Windows." },
-    { title: "Baixe o consigaa", text: "Um arquivo só: consigaa.mcpb." },
+    { title: `Baixe o ${name}`, text: "Um arquivo só: consigaa.mcpb." },
     { title: "Abra o arquivo", text: "Entre com seu usuário e senha do SIGAA." },
     { title: "Pergunte", text: "Sobre faltas, notas, provas e avisos." },
   ],

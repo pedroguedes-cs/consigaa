@@ -5,6 +5,7 @@ from typing import Any
 
 from mcp.server.context import CallNext, HandlerResult, ServerRequestContext
 
+from manifest import NAME
 from updates.github import LatestRelease
 from updates.versions import is_newer
 
@@ -51,7 +52,7 @@ class UpdateCheck:
                 return None
             self._warned = True
             return (
-                f"Há uma versão nova do consigaa ({self._newer}, você tem a {self.installed}). "
+                f"Há uma versão nova do {NAME} ({self._newer}, você tem a {self.installed}). "
                 f"Avise o Discente e passe este link pra baixar: {DOWNLOAD_PAGE}"
             )
 

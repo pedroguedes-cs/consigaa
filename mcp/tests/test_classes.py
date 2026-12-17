@@ -7,10 +7,11 @@ from mcp import Client
 from modules.classes.scraper import KEPT_FOR, semester_classes
 from server import build_server
 from fake_sigaa_site import FakeSigaa, page
+from manifest import NAME
 
 USERNAME = "usuario.1"
 PASSWORD = "senha-de-teste"
-TRY_AGAIN_OR_UPDATE = "SIGAA may be having trouble, so try again in a few minutes; if it keeps happening, consigaa needs an update"
+TRY_AGAIN_OR_UPDATE = f"SIGAA may be having trouble, so try again in a few minutes; if it keeps happening, {NAME} needs an update"
 
 GRAFOS = {
     "course_code": "DIM0549",
@@ -98,7 +99,7 @@ async def test_says_clearly_when_sigaa_changed_a_page(fixture, old, new, page_na
         result = await client.call_tool("list_classes")
 
     assert result.is_error
-    assert f"UFRN's SIGAA showed {page_name} in a way consigaa does not recognize" in result.content[0].text
+    assert f"UFRN's SIGAA showed {page_name} in a way {NAME} does not recognize" in result.content[0].text
     assert TRY_AGAIN_OR_UPDATE in result.content[0].text
 
 

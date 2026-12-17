@@ -1,5 +1,7 @@
 """What can go wrong while reading SIGAA, in words the Student can act on."""
 
+from manifest import NAME
+
 
 class SigaaError(Exception):
     """SIGAA could not be read."""
@@ -14,8 +16,8 @@ class PageChangedError(SigaaError):
 
     def __init__(self, page: str, detail: str):
         super().__init__(
-            f"UFRN's SIGAA showed {page} in a way consigaa does not recognize ({detail}); SIGAA may be having "
-            "trouble, so try again in a few minutes; if it keeps happening, consigaa needs an update to read it"
+            f"UFRN's SIGAA showed {page} in a way {NAME} does not recognize ({detail}); SIGAA may be having "
+            f"trouble, so try again in a few minutes; if it keeps happening, {NAME} needs an update to read it"
         )
 
 
@@ -24,6 +26,6 @@ class NoClassesFoundError(SigaaError):
 
     def __init__(self):
         super().__init__(
-            "consigaa found no Classes of the Student this semester in UFRN's SIGAA; "
-            "if the Student has Classes, consigaa needs an update to read them"
+            f"{NAME} found no Classes of the Student this semester in UFRN's SIGAA; "
+            f"if the Student has Classes, {NAME} needs an update to read them"
         )
