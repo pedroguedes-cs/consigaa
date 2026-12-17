@@ -8,8 +8,8 @@ from mcp.server.context import CallNext, HandlerResult, ServerRequestContext
 from updates.github import LatestRelease
 from updates.versions import is_newer
 
-# Switches to the landing page once it is live (#16).
-DOWNLOAD_PAGE = "https://github.com/pedroguedes-cs/consigaa/releases/latest"
+# The landing page, not the release page: its button and install steps are made for the Student.
+DOWNLOAD_PAGE = "https://consigaa.pages.dev"
 DAY = 24 * 60 * 60
 
 
